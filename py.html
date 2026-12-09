@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Learning Portal | AI Future Leaders Academy</title>
+<meta name="claude:search" content="AI Future Leaders Academy Python learning portal. Learners read 13 short lessons, run code in a browser playground powered by Pyodide, solve 15 auto-checked exercises, take quizzes and build four mini projects, earning XP and badges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+/* Layout idea: fixed left rail for navigation, one wide content column; code is the hero. */
+:root{
+  --bg:#0c1322; --panel:#131c31; --panel2:#18233d; --line:#25335a;
+  --text:#e8edf8; --muted:#98a5c3; --blue:#5ba0d8; --yellow:#ffd43b;
+  --good:#4cc38a; --bad:#ff6b6b; --code:#0a101e;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--blue)}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);border:1px solid var(--line);padding:.1em .4em;border-radius:5px;color:var(--yellow)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
+.rail{position:sticky;top:0;height:100vh;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--text);padding:0 6px}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue) 50%,var(--yellow) 50%);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--panel2);color:var(--text)}
+.nav a[aria-current="page"]{background:var(--panel2);color:var(--yellow);box-shadow:inset 3px 0 0 var(--yellow)}
+.nav small{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.xpbox{margin-top:auto;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.xpbox b{font-family:var(--display);font-size:1.05rem}
+.bar{height:8px;background:var(--code);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:99px;transition:width .4s}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.75rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--code);color:var(--muted)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip[data-s="loading"]::before{background:var(--yellow)}
+.chip[data-s="ready"]::before{background:var(--good)}
+.chip[data-s="error"]::before{background:var(--bad)}
+.topbar{display:none}
+main{padding:32px clamp(16px,4vw,48px) 80px;max-width:1040px;width:100%}
+.kicker{font-family:var(--mono);font-size:.8rem;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;color:var(--text);text-decoration:none}
+a.card:hover,button.card:hover{border-color:var(--blue);background:var(--panel2)}
+.card.done{border-color:#2d6a53}
+.num{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--code);border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--good);border-color:#2d6a53}
+.tag.warn{color:var(--yellow);border-color:#6b5a14}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:20px 0 28px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.85rem}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:500}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--yellow);color:#1a1500;border-color:var(--yellow);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.cell{background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.cellbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+.editor,.stdinbox{display:block;width:100%;background:var(--code);color:var(--text);border:0;resize:vertical;font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:12px 14px;tab-size:4;white-space:pre;overflow:auto}
+.stdinbox{border-top:1px dashed var(--line);min-height:3.4em}
+.stdin{display:block;font-size:.75rem;color:var(--muted);padding:6px 14px 0;border-top:1px dashed var(--line)}
+.stdin .stdinbox{border-top:0;padding:4px 0 10px}
+.out{margin:0;padding:12px 14px;border-top:1px solid var(--line);background:#070c17;font-family:var(--mono);font-size:.88rem;white-space:pre-wrap;word-break:break-word;min-height:3em;max-height:360px;overflow:auto;color:#cfe3f7}
+.out .err{color:var(--bad)}
+.out.idle{color:var(--muted)}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:.88rem;line-height:1.55;margin:0 0 1em}
+.k{color:#ff9d5c}.s{color:#9ad98a}.c{color:#6f7da3;font-style:italic}.n{color:var(--yellow)}.b{color:var(--blue)}
+.points{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:10px;padding:14px 18px;margin:20px 0}
+.points ul{margin:6px 0 0;padding-left:20px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.crumb{color:var(--muted);text-decoration:none;font-size:.9rem;display:inline-block;margin-bottom:14px}
+details.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.ex[open]{border-color:var(--blue)}
+details.ex>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary b{font-family:var(--display)}
+details.ex .body{padding:0 16px 16px}
+.results{margin-top:10px;display:grid;gap:6px}
+.res{display:flex;gap:10px;align-items:baseline;font-family:var(--mono);font-size:.82rem;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:6px 10px;flex-wrap:wrap}
+.res.pass{border-color:#2d6a53}.res.fail{border-color:#7a3340}
+.res em{font-style:normal;font-weight:700}
+.res.pass em{color:var(--good)}.res.fail em{color:var(--bad)}
+.banner{border-radius:10px;padding:10px 14px;margin-top:10px;font-weight:500}
+.banner.good{background:#12332a;border:1px solid #2d6a53;color:#b9f0d7}
+.banner.bad{background:#341a22;border:1px solid #7a3340;color:#ffc9cf}
+.reveal{margin-top:10px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;background:var(--code);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:var(--good);background:#12332a}
+.opt.wrong{border-color:var(--bad);background:#341a22}
+.expl{margin-top:10px;font-size:.92rem;color:var(--muted)}
+.badge{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.badge .medal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--code);border:2px dashed var(--line);color:var(--muted);flex:none}
+.badge.on .medal{background:var(--yellow);color:#1a1500;border:2px solid #fff3b0}
+.badge.off{opacity:.65}
+ol.steps{padding-left:20px;margin:6px 0 12px}
+ol.steps li,ul.plain li{margin-bottom:4px}
+.toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:20;max-width:calc(100% - 32px)}
+.toast div{background:var(--panel2);border:1px solid var(--yellow);color:var(--text);padding:10px 14px;border-radius:10px;box-shadow:0 8px 24px #0008;font-weight:500}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .rail{display:none;position:fixed;inset:52px 0 0 0;height:auto;z-index:10;border-right:0}
+  .rail.open{display:flex}
+  .topbar{display:flex;position:sticky;top:0;z-index:11;height:52px;align-items:center;justify-content:space-between;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+  main{padding-top:22px}
+}
+
+/* ---------- Light DOM LAB theme overrides (layout preserved) ---------- */
+/* ---------- AIFLA / DOM LAB inspired light dashboard theme ---------- */
+:root{
+  --bg:#f5f7fb;
+  --panel:#ffffff;
+  --panel2:#edf3ff;
+  --line:#e2e8f0;
+  --text:#17243a;
+  --muted:#64748b;
+  --blue:#2563eb;
+  --yellow:#dbeafe;
+  --good:#13865c;
+  --bad:#dc3545;
+  --code:#101827;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--text)}
+a{color:var(--blue)}
+code{background:#eff4ff;border-color:#dbe7ff;color:#1d4ed8}
+:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+.app{grid-template-columns:258px minmax(0,1fr);min-height:100vh}
+.rail{
+  background:#fff;border-right:1px solid var(--line);
+  box-shadow:3px 0 18px rgba(15,35,70,.035);
+  padding:22px 15px;gap:20px
+}
+.brand{color:#102746;font-size:1.18rem;padding:8px 9px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#174b86,#3b82f6);position:relative}
+.logo:after{content:"Py";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 15px var(--body)}
+.nav{gap:5px}
+.nav a{color:#526176;padding:10px 12px;border-radius:10px;font-weight:600;transition:.18s ease}
+.nav a:hover{background:#f0f5ff;color:#1d4ed8}
+.nav a[aria-current="page"]{background:#eaf2ff;color:#1d4ed8;box-shadow:inset 3px 0 0 #2563eb}
+.nav small{color:#8a98ad}
+.xpbox{background:#f7faff;border:1px solid #e2eaf8;border-radius:13px;padding:14px;color:#17243a}
+.xpbox b{color:#102746}
+.bar{background:#e5ebf4}
+.bar i{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.muted{color:#64748b}
+.chip{background:#f8fafc;border-color:#e2e8f0;color:#64748b}
+.chip[data-s="loading"]::before{background:#d97706}
+main{padding:32px clamp(18px,4vw,48px) 80px;max-width:1180px}
+.kicker{color:#2563eb;font-weight:700}
+.grid{gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{
+  background:#fff;border:1px solid #e2e8f0;border-radius:14px;
+  padding:17px;color:#17243a;box-shadow:0 2px 8px rgba(15,35,70,.025);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease
+}
+a.card:hover,button.card:hover{border-color:#9bbcff;background:#fff;box-shadow:0 8px 22px rgba(37,99,235,.08);transform:translateY(-2px)}
+.card.done{border-color:#a8dfc7;background:#fbfffd}
+.num{color:#64748b}
+.tag{background:#f1f5f9;border-color:#e2e8f0;color:#526176}
+.tag.ok{color:#13865c;border-color:#b8e4d0;background:#effbf5}
+.tag.warn{color:#9a6700;border-color:#f2d58b;background:#fff9e9}
+.stats{gap:12px}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:15px;box-shadow:0 2px 8px rgba(15,35,70,.025)}
+.stat b{color:#102746}
+.stat span{color:#64748b}
+.btn{background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;border-radius:9px;padding:8px 14px;font-weight:600}
+.btn:hover{border-color:#9bbcff;background:#edf4ff;color:#1d4ed8}
+.btn.primary{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:700}
+.btn.primary:hover{background:#1d4ed8;border-color:#1d4ed8;filter:none}
+.cell{background:#101827;border:1px solid #26354d;border-radius:13px;box-shadow:0 5px 18px rgba(15,23,42,.08)}
+.cellbar{background:#1d293b;border-bottom:1px solid #334155;color:#cbd5e1}
+.editor,.stdinbox{background:#101827;color:#e2e8f0}
+.stdin{color:#94a3b8;border-color:#334155}
+.out{background:#080f1b;border-color:#334155;color:#cfe3f7}
+.out .err{color:#ff929e}
+.out.idle{color:#94a3b8}
+pre.code{background:#101827;border-color:#26354d;color:#e2e8f0}
+.k{color:#fca5a5}.s{color:#86efac}.c{color:#94a3b8}.n{color:#fbbf24}.b{color:#93c5fd}
+.points{background:#f0f6ff;border:1px solid #dbe8ff;border-left:4px solid #2563eb;color:#243b5a}
+details.ex{background:#fff;border-color:#e2e8f0;border-radius:13px}
+details.ex[open]{border-color:#9bbcff;box-shadow:0 4px 14px rgba(37,99,235,.05)}
+details.ex>summary b{color:#17243a}
+.res{background:#f8fafc;border-color:#e2e8f0;color:#334155}
+.res.pass{border-color:#b8e4d0;background:#f0fbf5}
+.res.fail{border-color:#f3c3c8;background:#fff5f5}
+.res.pass em{color:#13865c}.res.fail em{color:#dc3545}
+.banner.good{background:#effbf5;border-color:#b8e4d0;color:#176b4c}
+.banner.bad{background:#fff1f2;border-color:#f3c3c8;color:#a12b39}
+.q{background:#fff;border:1px solid #e2e8f0;border-radius:13px;box-shadow:0 2px 8px rgba(15,35,70,.025)}
+.opt{background:#f8fafc;color:#334155;border-color:#e2e8f0;border-radius:9px}
+.opt:hover:not(:disabled){border-color:#9bbcff;background:#f0f6ff}
+.opt.right{border-color:#a8dfc7;background:#effbf5;color:#176b4c}
+.opt.wrong{border-color:#f3c3c8;background:#fff1f2;color:#a12b39}
+.expl{color:#64748b}
+.badge{background:#fff;border-color:#e2e8f0;border-radius:13px}
+.badge .medal{background:#f1f5f9;border-color:#dbe3ef;color:#64748b}
+.badge.on .medal{background:#dbeafe;color:#1d4ed8;border:2px solid #bfdbfe}
+.badge.off{opacity:.72}
+.toast div{background:#fff;border:1px solid #bfdbfe;color:#17243a;box-shadow:0 8px 24px rgba(15,35,70,.14)}
+select{background:#fff;color:#334155;border-color:#d7e0ed;border-radius:9px}
+.topbar{background:#fff;border-color:#e2e8f0}
+@media(max-width:860px){
+  .rail{background:#fff;box-shadow:0 12px 24px rgba(15,35,70,.12)}
+  .topbar{background:#fff}
+  main{padding-top:22px}
+}
+@media(max-width:560px){
+  main{padding-left:16px;padding-right:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="#home"><span class="logo"></span><span>Python Academy<small style="display:block;font:500 10px IBM Plex Sans;color:#64748b;letter-spacing:.08em">AI FUTURE LEADERS ACADEMY</small></span></a>
+  <button class="btn" id="menuBtn" aria-expanded="false" aria-controls="rail">Menu</button>
+</div>
+<div class="app">
+  <aside class="rail" id="rail">
+    <a class="brand" href="#home"><span class="logo"></span><span>Python Academy<small style="display:block;font:500 10px IBM Plex Sans;color:#64748b;letter-spacing:.08em">AI FUTURE LEADERS ACADEMY</small></span></a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="xpbox" id="xpbox"></div>
+    <span class="chip" id="engine" data-s="idle">Python idle</span>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ---------- Content ---------- */
+const r = String.raw;
+
+const LESSONS = [
+{ id:1, title:"Hello, Python", mins:8,
+  body:`<p>A Python program is a list of instructions that runs from top to bottom. The simplest instruction is <code>print()</code>, which shows text on the screen.</p>
+  <p>Text goes inside quotes. Anything after <code>#</code> is a comment: Python ignores it so people can read your notes.</p>`,
+  code:r`print("Hello, Quetta!")
+print("Python", "is", "fun", sep=" * ")
+# This line is a comment and does nothing
+print(2 + 3)
+print("2 + 3")`,
+  points:["<code>print()</code> shows output.","Text needs quotes; numbers do not.","<code>#</code> starts a comment.","Python runs one line at a time, top to bottom."]},
+{ id:2, title:"Variables and Data Types", mins:12,
+  body:`<p>A variable is a name that points to a value. Use <code>=</code> to assign one. Names can use letters, digits and underscores, cannot start with a digit, and are case sensitive.</p>
+  <p>The four basic types are <code>int</code> (whole numbers), <code>float</code> (decimals), <code>str</code> (text) and <code>bool</code> (<code>True</code> or <code>False</code>). <code>type()</code> tells you which one a value is, and <code>int()</code>, <code>float()</code> and <code>str()</code> convert between them.</p>`,
+  code:r`name = "Sara"
+age = 19
+height = 1.62
+is_student = True
+
+print(name, type(name))
+print(age, type(age))
+print(height, type(height))
+print(is_student, type(is_student))
+
+# Converting between types
+total = int("40") + 2
+print(total)
+print("Age: " + str(age))`,
+  points:["A variable is a label for a value.","Use <code>snake_case</code> names that say what the value means.","Convert with <code>int()</code>, <code>float()</code>, <code>str()</code>.","<code>\"5\" + 1</code> is an error; <code>int(\"5\") + 1</code> is 6."]},
+{ id:3, title:"Working with Strings", mins:12,
+  body:`<p>A string is a sequence of characters. Positions start at 0, and negative positions count from the end. A slice <code>s[1:4]</code> takes characters 1, 2 and 3 (the end is not included).</p>
+  <p>Strings have methods such as <code>upper()</code>, <code>strip()</code>, <code>split()</code> and <code>replace()</code>. An f-string, written <code>f"..."</code>, puts values inside text with curly braces.</p>`,
+  code:r`city = "Quetta"
+print(city[0], city[-1])
+print(city[1:4])
+print(len(city))
+print(city.upper(), city.lower())
+
+sentence = "  learn python every day  "
+print(sentence.strip().title())
+print(sentence.split())
+
+name = "Ali"
+score = 92.456
+print(f"{name} scored {score:.1f}%")`,
+  points:["Indexes start at 0.","Slices stop before the end index.","Strings cannot be changed in place; methods return a new string.","F-strings are the cleanest way to build messages."]},
+{ id:4, title:"Operators and User Input", mins:12,
+  body:`<p>Arithmetic uses <code>+ - * /</code>. Also useful: <code>//</code> (whole-number division), <code>%</code> (remainder) and <code>**</code> (power). Comparisons give <code>True</code> or <code>False</code>: <code>== != &lt; &gt; &lt;= &gt;=</code>. Combine them with <code>and</code>, <code>or</code>, <code>not</code>.</p>
+  <p><code>input()</code> always returns text, so convert it with <code>int()</code> or <code>float()</code> before doing maths. In the box below, type one answer per line under "Input".</p>`,
+  code:r`name = input("Your name: ")
+age = int(input("Your age: "))
+
+print("Hello,", name)
+print("Next year you will be", age + 1)
+print("Half your age:", age / 2)
+print("Whole halves:", age // 2, "remainder", age % 2)
+print("Age squared:", age ** 2)`,
+  stdin:"Ali\n17",
+  points:["<code>=</code> assigns, <code>==</code> compares.","<code>//</code> drops the decimals, <code>%</code> keeps the remainder.","<code>input()</code> returns a string every time."]},
+{ id:5, title:"Making Decisions with if", mins:10,
+  body:`<p>An <code>if</code> statement runs a block only when its condition is true. Add <code>elif</code> for more conditions and <code>else</code> for everything left over. The block is the indented lines under the colon, usually four spaces.</p>`,
+  code:r`marks = 78
+
+if marks >= 90:
+    grade = "A"
+elif marks >= 80:
+    grade = "B"
+elif marks >= 70:
+    grade = "C"
+else:
+    grade = "Needs work"
+
+print("Marks:", marks, "Grade:", grade)
+
+age = 16
+has_id = True
+if age >= 18 and has_id:
+    print("Entry allowed")
+else:
+    print("Entry denied")`,
+  points:["Every <code>if</code>, <code>elif</code> and <code>else</code> line ends with a colon.","Indentation is part of the syntax.","Only the first true branch runs."]},
+{ id:6, title:"Loops", mins:14,
+  body:`<p>A <code>for</code> loop repeats once for each item in a sequence. <code>range(1, 6)</code> gives 1 to 5. A <code>while</code> loop repeats as long as its condition stays true, so make sure something inside changes it. <code>break</code> leaves the loop early and <code>continue</code> skips to the next round.</p>`,
+  code:r`for i in range(1, 6):
+    print("Square of", i, "is", i * i)
+
+fruits = ["apple", "mango", "guava"]
+for fruit in fruits:
+    print("I like", fruit)
+
+count = 3
+while count > 0:
+    print("Countdown:", count)
+    count -= 1
+print("Liftoff!")
+
+for n in range(1, 20):
+    if n % 5 == 0:
+        print("First multiple of 5:", n)
+        break`,
+  points:["<code>range(a, b)</code> stops before <code>b</code>.","A <code>while</code> loop needs a way to end.","<code>break</code> stops the loop; <code>continue</code> skips one round."]},
+{ id:7, title:"Lists and Tuples", mins:14,
+  body:`<p>A list holds ordered items and can change: <code>append</code>, <code>insert</code>, <code>remove</code>, <code>sort</code>. A tuple looks similar with round brackets but cannot be changed, which makes it good for fixed data such as coordinates. Both support indexing, slicing, <code>len()</code>, <code>sum()</code>, <code>min()</code> and <code>max()</code>.</p>`,
+  code:r`marks = [72, 85, 90, 64]
+marks.append(88)
+marks.insert(0, 50)
+print(marks)
+print("First:", marks[0], "Last:", marks[-1])
+print("Top three:", sorted(marks, reverse=True)[:3])
+print("Average:", sum(marks) / len(marks))
+marks.remove(50)
+print(marks, len(marks))
+
+point = (3, 4)
+x, y = point
+print("x =", x, "y =", y)`,
+  points:["Lists use <code>[ ]</code> and can change.","Tuples use <code>( )</code> and cannot.","<code>sorted()</code> returns a new list; <code>.sort()</code> changes the original."]},
+{ id:8, title:"Dictionaries and Sets", mins:14,
+  body:`<p>A dictionary stores key-value pairs: look up a value by its key instead of a position. Use <code>.get(key, default)</code> to avoid errors on missing keys. A set holds unique items only and supports maths-style operations: <code>|</code> union, <code>&amp;</code> overlap, <code>-</code> difference.</p>`,
+  code:r`student = {"name": "Zoya", "age": 18, "city": "Quetta"}
+student["grade"] = "A"
+print(student["name"], student.get("phone", "no phone"))
+
+for key, value in student.items():
+    print(key, "->", value)
+
+tags = {"python", "web", "python", "ai"}
+print(sorted(tags), len(tags))
+print("web" in tags)
+
+a = {1, 2, 3}
+b = {3, 4}
+print(a | b, a & b, a - b)`,
+  points:["Keys are unique.","<code>.items()</code> loops over keys and values together.","Sets remove duplicates automatically."]},
+{ id:9, title:"Functions", mins:15,
+  body:`<p>A function is a named, reusable block of code. Define it with <code>def</code>, give it parameters, and send a result back with <code>return</code>. Parameters can have default values, and <code>*args</code> accepts any number of extra arguments. Variables created inside a function exist only there.</p>`,
+  code:r`def area(width, height=1):
+    """Return the area of a rectangle."""
+    return width * height
+
+print(area(4, 5))
+print(area(7))
+
+def describe(name, *scores):
+    avg = sum(scores) / len(scores)
+    return f"{name}: average {avg:.1f}"
+
+print(describe("Ali", 80, 90, 100))
+
+def change():
+    local_value = 10   # exists only inside the function
+    return local_value
+
+print(change())`,
+  points:["<code>return</code> sends a value back and ends the function.","Without <code>return</code>, a function gives back <code>None</code>.","Write small functions that do one job."]},
+{ id:10, title:"Handling Errors", mins:12,
+  body:`<p>Errors do not have to crash your program. Put risky code in <code>try</code>, handle the problem in <code>except</code>, and use <code>finally</code> for cleanup that must always run. You can raise your own error with <code>raise</code> when a rule is broken.</p>`,
+  code:r`def read_age(text):
+    try:
+        age = int(text)
+    except ValueError:
+        return "Please enter digits only"
+    else:
+        return f"Age accepted: {age}"
+    finally:
+        print("checked", repr(text))
+
+print(read_age("21"))
+print(read_age("twenty"))
+
+try:
+    print(10 / 0)
+except ZeroDivisionError as error:
+    print("Caught:", error)
+
+def withdraw(balance, amount):
+    if amount > balance:
+        raise ValueError("Not enough balance")
+    return balance - amount
+
+try:
+    withdraw(100, 500)
+except ValueError as e:
+    print("Error:", e)`,
+  points:["Catch specific errors, not everything.","<code>finally</code> always runs.","<code>raise</code> lets you enforce your own rules."]},
+{ id:11, title:"Classes and Objects", mins:18,
+  body:`<p>A class is a blueprint; an object is one thing built from it. <code>__init__</code> runs when an object is created and sets up its data. Methods are functions inside the class, and <code>self</code> is the object they work on. A child class inherits everything from its parent: <code>class Savings(Account)</code>.</p>`,
+  code:r`class Account:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def __str__(self):
+        return f"{self.owner}: Rs {self.balance}"
+
+class Savings(Account):
+    def add_interest(self, rate):
+        self.balance += self.balance * rate
+
+acc = Savings("Ali", 1000)
+acc.deposit(500)
+acc.add_interest(0.1)
+print(acc)
+print(isinstance(acc, Account))`,
+  points:["<code>self</code> is the object itself.","Attributes hold data; methods hold behaviour.","Inheritance reuses code from a parent class."]},
+{ id:12, title:"Comprehensions and Modules", mins:14,
+  body:`<p>A list comprehension builds a list in one line: <code>[n * n for n in range(5)]</code>. Dictionaries have them too. A module is a file of ready-made code you bring in with <code>import</code>. Python ships with many: <code>math</code>, <code>random</code>, <code>datetime</code>, <code>json</code> and more.</p>`,
+  code:r`squares = [n * n for n in range(1, 8)]
+evens = [n for n in range(20) if n % 2 == 0]
+print(squares)
+print(evens)
+
+names = ["ali", "sara", "zoya"]
+print({n: len(n) for n in names})
+
+import math, random, datetime
+print(math.sqrt(144), round(math.pi, 4))
+random.seed(1)
+print(random.choice(names))
+print(datetime.date(2026, 12, 9).strftime("%A, %d %B %Y"))`,
+  points:["A comprehension is a loop and a list in one line.","<code>import</code> gives you tools others already wrote.","Readable beats clever: use a normal loop if the one-liner gets long."]},
+{ id:13, title:"Data Tables with Pandas", mins:15, packages:["pandas"],
+  body:`<p>Pandas is the standard tool for working with tables of data. A <code>DataFrame</code> is a table: columns have names, rows have positions. The first run downloads Pandas into your browser (a few megabytes), so give it a moment.</p>`,
+  code:r`import pandas as pd
+
+data = {
+    "student": ["Ali", "Sara", "Zoya", "Hamza"],
+    "maths": [78, 91, 85, 62],
+    "physics": [70, 88, 79, 58],
+}
+df = pd.DataFrame(data)
+df["average"] = (df["maths"] + df["physics"]) / 2
+print(df)
+print("Class average:", df["average"].mean())
+print(df[df["average"] > 75])
+print(df.sort_values("average", ascending=False).head(2))`,
+  points:["A DataFrame is a table of named columns.","Create a new column by assigning to it.","A condition inside <code>df[...]</code> filters rows."]}
+];
+
+const EXERCISES = [
+{ id:"hello", title:"Say hello", level:"Easy", kind:"output", expected:"Hello, World!",
+  prompt:`Print exactly <code>Hello, World!</code> on one line.`,
+  starter:"# Write your code below\n", hint:"Use print() with the text inside quotes.",
+  solution:'print("Hello, World!")' },
+{ id:"area", title:"Rectangle area", level:"Easy", kind:"func",
+  prompt:`Write <code>rectangle_area(width, height)</code> that returns width times height.`,
+  starter:"def rectangle_area(width, height):\n    pass\n",
+  tests:[["rectangle_area(3, 4)","12"],["rectangle_area(2.5, 2)","5.0"],["rectangle_area(0, 9)","0"]],
+  hint:"Use return, not print.", solution:"def rectangle_area(width, height):\n    return width * height" },
+{ id:"even", title:"Even or odd", level:"Easy", kind:"func",
+  prompt:`Write <code>is_even(n)</code> that returns <code>True</code> for even numbers and <code>False</code> otherwise.`,
+  starter:"def is_even(n):\n    pass\n",
+  tests:[["is_even(4)","True"],["is_even(7)","False"],["is_even(0)","True"]],
+  hint:"n % 2 gives the remainder after dividing by 2.", solution:"def is_even(n):\n    return n % 2 == 0" },
+{ id:"greet", title:"Greeting message", level:"Easy", kind:"func",
+  prompt:`Write <code>greet(name)</code> that returns <code>Hello, NAME!</code> (for example <code>Hello, Ali!</code>).`,
+  starter:"def greet(name):\n    pass\n",
+  tests:[["greet('Ali')","'Hello, Ali!'"],["greet('Zainab')","'Hello, Zainab!'"]],
+  hint:"An f-string works well here.", solution:'def greet(name):\n    return f"Hello, {name}!"' },
+{ id:"temp", title:"Celsius to Fahrenheit", level:"Easy", kind:"func",
+  prompt:`Write <code>c_to_f(c)</code> using the formula <code>F = C * 9 / 5 + 32</code>.`,
+  starter:"def c_to_f(c):\n    pass\n",
+  tests:[["c_to_f(0)","32.0"],["c_to_f(100)","212.0"],["c_to_f(-40)","-40.0"]],
+  hint:"Return the formula directly.", solution:"def c_to_f(c):\n    return c * 9 / 5 + 32" },
+{ id:"vowels", title:"Count vowels", level:"Medium", kind:"func",
+  prompt:`Write <code>count_vowels(text)</code> that returns how many of the letters a, e, i, o, u appear. Ignore case.`,
+  starter:"def count_vowels(text):\n    pass\n",
+  tests:[["count_vowels('Quetta')","3"],["count_vowels('PYTHON')","1"],["count_vowels('rhythm')","0"],["count_vowels('Education')","5"]],
+  hint:"Loop over text.lower() and check each letter with in \"aeiou\".",
+  solution:'def count_vowels(text):\n    total = 0\n    for ch in text.lower():\n        if ch in "aeiou":\n            total += 1\n    return total' },
+{ id:"fizz", title:"FizzBuzz", level:"Medium", kind:"func",
+  prompt:`Write <code>fizzbuzz(n)</code>. Return <code>"FizzBuzz"</code> if n divides by 15, <code>"Fizz"</code> if by 3, <code>"Buzz"</code> if by 5, otherwise n as a string.`,
+  starter:"def fizzbuzz(n):\n    pass\n",
+  tests:[["fizzbuzz(15)","'FizzBuzz'"],["fizzbuzz(9)","'Fizz'"],["fizzbuzz(10)","'Buzz'"],["fizzbuzz(7)","'7'"]],
+  hint:"Check the divisible-by-15 case first.",
+  solution:'def fizzbuzz(n):\n    if n % 15 == 0:\n        return "FizzBuzz"\n    elif n % 3 == 0:\n        return "Fizz"\n    elif n % 5 == 0:\n        return "Buzz"\n    return str(n)' },
+{ id:"sumeven", title:"Sum of even numbers", level:"Medium", kind:"func",
+  prompt:`Write <code>sum_even(numbers)</code> that returns the sum of the even numbers in a list.`,
+  starter:"def sum_even(numbers):\n    pass\n",
+  tests:[["sum_even([1, 2, 3, 4, 5, 6])","12"],["sum_even([])","0"],["sum_even([1, 3, 5])","0"]],
+  hint:"Start total at 0, loop, and add only when the number is even.",
+  solution:"def sum_even(numbers):\n    total = 0\n    for n in numbers:\n        if n % 2 == 0:\n            total += n\n    return total" },
+{ id:"revwords", title:"Reverse the words", level:"Medium", kind:"func",
+  prompt:`Write <code>reverse_words(text)</code> so that <code>"one two three"</code> becomes <code>"three two one"</code>.`,
+  starter:"def reverse_words(text):\n    pass\n",
+  tests:[["reverse_words('one two three')","'three two one'"],["reverse_words('python')","'python'"]],
+  hint:"split() makes a list, [::-1] reverses it, \" \".join() glues it back.",
+  solution:'def reverse_words(text):\n    return " ".join(text.split()[::-1])' },
+{ id:"palin", title:"Palindrome check", level:"Medium", kind:"func",
+  prompt:`Write <code>is_palindrome(text)</code>. It reads the same forwards and backwards, ignoring spaces and capital letters.`,
+  starter:"def is_palindrome(text):\n    pass\n",
+  tests:[["is_palindrome('A man a plan a canal Panama')","True"],["is_palindrome('Quetta')","False"],["is_palindrome('Was it a car or a cat I saw')","True"]],
+  hint:"Clean the text first: lower() and replace(\" \", \"\"). Then compare with its reverse.",
+  solution:'def is_palindrome(text):\n    clean = text.lower().replace(" ", "")\n    return clean == clean[::-1]' },
+{ id:"wc", title:"Word counter", level:"Hard", kind:"func",
+  prompt:`Write <code>word_count(text)</code> that returns a dictionary of how many times each word appears. Ignore case.`,
+  starter:"def word_count(text):\n    pass\n",
+  tests:[["sorted(word_count('The cat and the hat').items())","[('and', 1), ('cat', 1), ('hat', 1), ('the', 2)]"],["word_count('')","{}"]],
+  hint:"Use counts.get(word, 0) + 1.",
+  solution:"def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts" },
+{ id:"fact", title:"Factorial", level:"Medium", kind:"func",
+  prompt:`Write <code>factorial(n)</code>. For example 5! = 5 x 4 x 3 x 2 x 1 = 120, and 0! = 1.`,
+  starter:"def factorial(n):\n    pass\n",
+  tests:[["factorial(0)","1"],["factorial(5)","120"],["factorial(10)","3628800"]],
+  hint:"Start result at 1 and multiply by every number from 2 to n.",
+  solution:"def factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result" },
+{ id:"grade", title:"Letter grade", level:"Easy", kind:"func",
+  prompt:`Write <code>letter_grade(score)</code>: 90 and above is A, 80 B, 70 C, 60 D, below 60 F.`,
+  starter:"def letter_grade(score):\n    pass\n",
+  tests:[["letter_grade(95)","'A'"],["letter_grade(90)","'A'"],["letter_grade(85)","'B'"],["letter_grade(72)","'C'"],["letter_grade(65)","'D'"],["letter_grade(40)","'F'"]],
+  hint:"Use if / elif from the highest grade down.",
+  solution:"def letter_grade(score):\n    if score >= 90:\n        return 'A'\n    elif score >= 80:\n        return 'B'\n    elif score >= 70:\n        return 'C'\n    elif score >= 60:\n        return 'D'\n    return 'F'" },
+{ id:"divide", title:"Safe division", level:"Hard", kind:"func",
+  prompt:`Write <code>safe_divide(a, b)</code> that returns <code>a / b</code>, or <code>None</code> when b is zero. Use <code>try</code> and <code>except</code>.`,
+  starter:"def safe_divide(a, b):\n    pass\n",
+  tests:[["safe_divide(10, 2)","5.0"],["safe_divide(1, 0)","None"],["safe_divide(-9, 3)","-3.0"]],
+  hint:"Catch ZeroDivisionError.",
+  solution:"def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None" },
+{ id:"student", title:"Student class", level:"Hard", kind:"func",
+  prompt:`Build a <code>Student</code> class. <code>Student(name, marks)</code> stores both. The method <code>average()</code> returns the mean of the marks, or <code>0</code> if the list is empty.`,
+  starter:"class Student:\n    def __init__(self, name, marks):\n        pass\n\n    def average(self):\n        pass\n",
+  tests:[["Student('Ali', [80, 90]).average()","85.0"],["Student('Sara', []).average()","0"],["Student('Zoya', [70]).name","'Zoya'"]],
+  hint:"Save with self.name = name and self.marks = marks. In average(), check if not self.marks first.",
+  solution:"class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def average(self):\n        if not self.marks:\n            return 0\n        return sum(self.marks) / len(self.marks)" }
+];
+
+const QUIZZES = [
+{ id:1, title:"Basics and strings", qs:[
+ {q:"What does <code>type(3.0)</code> return?", o:["&lt;class 'int'&gt;","&lt;class 'float'&gt;","&lt;class 'str'&gt;","&lt;class 'decimal'&gt;"], a:1, e:"3.0 has a decimal point, so it is a float."},
+ {q:"Which is a valid variable name?", o:["2name","my-name","my_name","class"], a:2, e:"Names can use letters, digits and underscores, cannot start with a digit, and cannot be a keyword like class."},
+ {q:"What does <code>\"Python\"[1:4]</code> give?", o:["Pyt","yth","ytho","Pyth"], a:1, e:"Index 1 is y, and the slice stops before index 4, so you get y, t, h."},
+ {q:"What is <code>10 // 3</code>?", o:["3.33","4","1","3"], a:3, e:"// divides and drops the decimals: 3 with 1 left over."},
+ {q:"What type does <code>input()</code> always return?", o:["int","str","float","bool"], a:1, e:"input() returns text. Convert it with int() or float() for maths."}]},
+{ id:2, title:"Control flow and loops", qs:[
+ {q:"What does <code>for i in range(3): print(i)</code> print?", o:["1 2 3","0 1 2","0 1 2 3","1 2"], a:1, e:"range(3) gives 0, 1, 2."},
+ {q:"Which keyword leaves a loop immediately?", o:["continue","pass","stop","break"], a:3, e:"break ends the loop. continue only skips to the next round."},
+ {q:"<code>if x &gt; 5 and x &lt; 10:</code> is true when x is:", o:["5","10","7","12"], a:2, e:"Both conditions must be true, so x must be strictly between 5 and 10."},
+ {q:"When does an <code>elif</code> block run?", o:["Always","When the earlier conditions were false and its own is true","Only when the if is true","Never"], a:1, e:"elif is checked only if every condition above it was false."},
+ {q:"How many times does the body of <code>while False:</code> run?", o:["0","1","Forever","It is an error"], a:0, e:"The condition is checked first. It is false, so the body never runs."}]},
+{ id:3, title:"Data structures", qs:[
+ {q:"Which of these cannot be changed after it is created?", o:["list","dict","set","tuple"], a:3, e:"Tuples are immutable."},
+ {q:"<code>d = {\"a\": 1}; d[\"b\"] = 2; len(d)</code> gives:", o:["1","2","3","An error"], a:1, e:"Assigning a new key adds an entry, so there are 2."},
+ {q:"After <code>nums = [3, 1, 2]; nums.sort()</code>, nums is:", o:["[1, 2, 3]","[3, 2, 1]","[3, 1, 2]","None"], a:0, e:"sort() orders the list in place."},
+ {q:"How many items are in <code>{1, 2, 2, 3}</code>?", o:["4","2","3","It is an error"], a:2, e:"Sets keep unique items only: 1, 2, 3."},
+ {q:"Which reads a possibly missing key without raising an error?", o:["d[\"x\"]","d.get(\"x\")","d.x","d(\"x\")"], a:1, e:"get() returns None (or your default) when the key is missing."}]},
+{ id:4, title:"Functions and classes", qs:[
+ {q:"Which keyword sends a value back from a function?", o:["send","return","give","output"], a:1, e:"return ends the function and hands back a value."},
+ {q:"<code>def f(a, b=2): return a + b</code>. What is <code>f(1)</code>?", o:["1","2","3","An error"], a:2, e:"b falls back to its default of 2, so 1 + 2 = 3."},
+ {q:"What is <code>__init__</code> for?", o:["Deleting an object","Printing an object","Running set-up code when an object is created","Importing a module"], a:2, e:"__init__ is the initializer: it sets up a new object's data."},
+ {q:"Inside a method, <code>self</code> refers to:", o:["The class name","The current object","The parent class","A global variable"], a:1, e:"self is the specific object the method was called on."},
+ {q:"<code>class B(A):</code> means:", o:["A inherits from B","B inherits from A","B imports A","A and B are identical"], a:1, e:"The class in brackets is the parent."}]}
+];
+
+const PROJECTS = [
+{ id:1, title:"Number Guessing Game", skills:"loops, conditionals, random, input",
+  steps:["Run the starter. The Input box holds guesses 1 to 20, so it always finds the number.","Limit the player to 5 attempts and print the secret when they lose.","Ask \"Play again?\" at the end and repeat the game if the answer is y."],
+  code:r`import random
+
+secret = random.randint(1, 20)
+attempts = 0
+print("I'm thinking of a number between 1 and 20.")
+
+while True:
+    guess = int(input("Your guess: "))
+    attempts += 1
+    if guess < secret:
+        print("Too low")
+    elif guess > secret:
+        print("Too high")
+    else:
+        print(f"Correct! You needed {attempts} attempts.")
+        break`,
+  stdin:Array.from({length:20},(_,i)=>i+1).join("\n") },
+{ id:2, title:"Student Management System", skills:"classes, lists, dictionaries, f-strings",
+  steps:["Run the starter and read the report it prints.","Add a <code>remove_student(name)</code> method to StudentManager.","Add a <code>search(text)</code> method that finds names containing the text.","Stretch goal: print the report as an aligned table using f-string widths like <code>{name:&lt;10}</code>."],
+  code:r`class Student:
+    def __init__(self, name, roll, marks):
+        self.name = name
+        self.roll = roll
+        self.marks = marks
+
+    def average(self):
+        return sum(self.marks.values()) / len(self.marks)
+
+class StudentManager:
+    def __init__(self):
+        self.students = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+    def find(self, roll):
+        for s in self.students:
+            if s.roll == roll:
+                return s
+        return None
+
+    def topper(self):
+        return max(self.students, key=lambda s: s.average())
+
+    def report(self):
+        for s in self.students:
+            print(f"{s.roll} {s.name}: {s.average():.1f}")
+
+manager = StudentManager()
+manager.add_student(Student("Ali", 1, {"maths": 78, "physics": 70}))
+manager.add_student(Student("Sara", 2, {"maths": 91, "physics": 88}))
+manager.add_student(Student("Zoya", 3, {"maths": 85, "physics": 79}))
+
+manager.report()
+print("Topper:", manager.topper().name)
+print("Roll 2:", manager.find(2).name)`,
+  stdin:"" },
+{ id:3, title:"To-Do List", skills:"lists, functions, string methods, loops",
+  steps:["Run the starter. The Input box holds a script of commands.","Add a <code>remove N</code> command that deletes task number N.","Print how many tasks are still open after every command."],
+  code:r`tasks = []
+
+def show():
+    if not tasks:
+        print("No tasks yet.")
+    for number, task in enumerate(tasks, start=1):
+        mark = "x" if task["done"] else " "
+        print(f"{number}. [{mark}] {task['text']}")
+
+while True:
+    command = input("> ").strip()
+    if command == "quit":
+        break
+    elif command.startswith("add "):
+        tasks.append({"text": command[4:], "done": False})
+    elif command.startswith("done "):
+        tasks[int(command[5:]) - 1]["done"] = True
+    elif command == "list":
+        show()
+    else:
+        print("Unknown command")`,
+  stdin:"add Revise loops\nadd Finish exercises\nlist\ndone 1\nlist\nquit" },
+{ id:4, title:"Report Card Generator", skills:"dictionaries, loops, functions, formatting",
+  steps:["Run the starter to see the table.","Add a rank column (1 for the highest average).","Add a <code>passed</code> column that says Yes when every subject is 40 or more."],
+  code:r`students = {
+    "Ali":   {"maths": 78, "physics": 70, "english": 82},
+    "Sara":  {"maths": 91, "physics": 88, "english": 95},
+    "Zoya":  {"maths": 85, "physics": 79, "english": 90},
+    "Hamza": {"maths": 62, "physics": 58, "english": 71},
+}
+
+def grade(avg):
+    if avg >= 85: return "A"
+    if avg >= 70: return "B"
+    if avg >= 55: return "C"
+    return "D"
+
+print(f"{'Name':<8}{'Average':>8}  Grade")
+print("-" * 24)
+for name, marks in students.items():
+    avg = sum(marks.values()) / len(marks)
+    print(f"{name:<8}{avg:>8.1f}  {grade(avg)}")`,
+  stdin:"" }
+];
+
+const SNIPPETS = {
+  "Blank":"# Write Python here\n",
+  "Multiplication table":r`n = 7
+for i in range(1, 11):
+    print(f"{n} x {i:>2} = {n * i}")`,
+  "Temperature table":r`for c in range(0, 101, 20):
+    print(f"{c:>3} C = {c * 9 / 5 + 32:>5.1f} F")`,
+  "Prime numbers":r`def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+print([n for n in range(2, 50) if is_prime(n)])`,
+  "Fibonacci":r`a, b = 0, 1
+for _ in range(12):
+    print(a, end=" ")
+    a, b = b, a + b
+print()`
+};
+
+const LEVELS = [[0,"Beginner"],[100,"Scripter"],[250,"Coder"],[450,"Developer"],[700,"Engineer"],[1000,"Pythonista"],[1300,"Master"]];
+
+const BADGES = [
+ {id:"firstrun", n:"1", t:"First Run", d:"Run your first piece of code.", ok:s=>s.ran},
+ {id:"starter", n:"L", t:"Lesson Starter", d:"Complete a lesson.", ok:s=>cnt(s.lessons)>=1},
+ {id:"half", n:"7", t:"Halfway There", d:"Complete 7 lessons.", ok:s=>cnt(s.lessons)>=7},
+ {id:"grad", n:"13", t:"Course Complete", d:"Complete all 13 lessons.", ok:s=>cnt(s.lessons)>=LESSONS.length},
+ {id:"solver", n:"5", t:"Problem Solver", d:"Pass 5 exercises.", ok:s=>cnt(s.exercises)>=5},
+ {id:"master", n:"15", t:"Exercise Master", d:"Pass all 15 exercises.", ok:s=>cnt(s.exercises)>=EXERCISES.length},
+ {id:"quiz", n:"Q", t:"Quiz Whiz", d:"Score 5 out of 5 on any quiz.", ok:s=>Object.values(s.quizzes).some(v=>v>=5)},
+ {id:"builder", n:"B", t:"Builder", d:"Finish a project.", ok:s=>cnt(s.projects)>=1},
+ {id:"streak", n:"3d", t:"Three-Day Streak", d:"Practise on 3 days in a row.", ok:s=>streak(s)>=3},
+ {id:"pythonista", n:"P", t:"Pythonista", d:"Earn 1000 XP.", ok:s=>s.xp>=1000}
+];
+
+/* ---------- State ---------- */
+const KEY = "pyacademy.v1";
+const fresh = () => ({xp:0,lessons:{},exercises:{},quizzes:{},projects:{},badges:{},drafts:{},peeked:{},days:[],ran:false});
+let state = fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(fresh(), JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+function cnt(o){ return Object.keys(o).length; }
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function streak(s){
+  const set = new Set(s.days); let n = 0; const d = new Date();
+  const fmt = x => x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+  if (!set.has(fmt(d))) d.setDate(d.getDate()-1);
+  while (set.has(fmt(d))) { n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function touchDay(){ const t = today(); if (!state.days.includes(t)) { state.days.push(t); state.days = state.days.slice(-60); } }
+function level(){ let i=0; LEVELS.forEach((l,k)=>{ if (state.xp>=l[0]) i=k; }); const next = LEVELS[i+1]; return {i, name:LEVELS[i][1], from:LEVELS[i][0], to:next?next[0]:null}; }
+function toast(msg){ const el=document.createElement("div"); el.textContent=msg; $("#toast").appendChild(el); setTimeout(()=>el.remove(), 3800); }
+function gain(xp, why){ state.xp += xp; toast("+"+xp+" XP  "+why); }
+function checkBadges(){
+  BADGES.forEach(b => { if (!state.badges[b.id] && b.ok(state)) { state.badges[b.id]=today(); toast("Badge unlocked: "+b.t); } });
+  save(); renderRail();
+}
+function activity(){ touchDay(); }
+
+/* ---------- Python engine (Pyodide) ---------- */
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+const HELPERS = r`
+import sys, time, builtins
+_orig_input = builtins.input
+def _pa_input(prompt=""):
+    v = _orig_input(prompt)
+    print(v)
+    return v
+def _pa_ns():
+    return {"__name__": "__main__", "input": _pa_input}
+def _pa_guard(seconds):
+    deadline = time.time() + seconds
+    def tracer(frame, event, arg):
+        if time.time() > deadline:
+            raise TimeoutError("Your code ran for more than %d seconds. Check for an infinite loop." % seconds)
+        return tracer
+    return tracer
+def _pa_run(code, ns, seconds=6):
+    try:
+        compiled = compile(code, "<your code>", "exec")
+    except SyntaxError as e:
+        return "SyntaxError on line %s: %s" % (e.lineno, e.msg)
+    sys.settrace(_pa_guard(seconds))
+    try:
+        exec(compiled, ns)
+        return None
+    except BaseException as e:
+        line = None
+        tb = e.__traceback__
+        while tb:
+            if tb.tb_frame.f_code.co_filename == "<your code>":
+                line = tb.tb_lineno
+            tb = tb.tb_next
+        where = (" on line %d" % line) if line else ""
+        return "%s%s: %s" % (type(e).__name__, where, e)
+    finally:
+        sys.settrace(None)
+def _pa_eval(expr, ns, seconds=4):
+    sys.settrace(_pa_guard(seconds))
+    try:
+        return "O:" + repr(eval(expr, ns))
+    except BaseException as e:
+        return "E:%s: %s" % (type(e).__name__, e)
+    finally:
+        sys.settrace(None)
+`;
+let pyPromise = null;
+function setEngine(s, t){ const c=$("#engine"); c.dataset.s=s; c.textContent=t; }
+function loadPy(){
+  if (pyPromise) return pyPromise;
+  setEngine("loading","Python loading");
+  pyPromise = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = PYODIDE + "pyodide.js"; s.onload = res; s.onerror = () => rej(new Error("Could not download the Python engine."));
+    document.head.appendChild(s);
+  }).then(() => loadPyodide({indexURL: PYODIDE})).then(py => {
+    py.runPython(HELPERS); setEngine("ready","Python ready"); return py;
+  }).catch(e => { pyPromise = null; setEngine("error","Python failed"); throw e; });
+  return pyPromise;
+}
+async function prepare(packages){
+  const first = !pyPromise;
+  const py = await loadPy();
+  if (packages && packages.length) { setEngine("loading","Loading packages"); await py.loadPackage(packages); setEngine("ready","Python ready"); }
+  return {py, first};
+}
+function capture(py, stdin){
+  const out = [];
+  py.setStdout({batched: s => out.push(s)});
+  py.setStderr({batched: s => out.push(s)});
+  const lines = stdin ? stdin.split("\n") : [];
+  py.setStdin({stdin: () => lines.length ? lines.shift() : undefined});
+  return out;
+}
+function flush(py){ try { py.runPython("import sys\nsys.stdout.flush()"); } catch(e){} }
+function friendly(err, hadInput){
+  if (err && err.startsWith("EOFError")) return "EOFError: input() needs a value. Type one value per line in the Input box.";
+  return err;
+}
+async function execute(code, opts={}){
+  const {py} = await prepare(opts.packages);
+  const out = capture(py, opts.stdin || "");
+  const ns = py.globals.get("_pa_ns")();
+  let err;
+  try { err = py.globals.get("_pa_run")(code, ns); } finally { flush(py); ns.destroy(); }
+  return {out: out.join("\n"), err: err ? friendly(err) : null};
+}
+async function runTests(ex, code){
+  const {py} = await prepare();
+  const out = capture(py, "");
+  const ns = py.globals.get("_pa_ns")();
+  const err = py.globals.get("_pa_run")(code, ns);
+  flush(py);
+  const results = [];
+  if (!err) {
+    if (ex.kind === "output") {
+      const got = out.join("\n").trim();
+      results.push({ok: got === ex.expected, label:"Output", want:ex.expected, got:got || "(nothing printed)"});
+    } else {
+      for (const [expr, want] of ex.tests) {
+        const res = py.globals.get("_pa_eval")(expr, ns);
+        const got = res.slice(2);
+        results.push({ok: res.startsWith("O:") && got === want, label:expr, want, got});
+      }
+    }
+  }
+  ns.destroy();
+  return {err: err || null, results};
+}
+
+/* ---------- Code editor widgets ---------- */
+function hl(src){
+  const re = /(#.*$)|("""[\s\S]*?"""|'''[\s\S]*?'''|[fFrRbB]?"(?:\\.|[^"\\\n])*"|[fFrRbB]?'(?:\\.|[^'\\\n])*')|\b(def|class|if|elif|else|for|while|return|import|from|as|in|not|and|or|is|try|except|finally|raise|with|pass|break|continue|None|True|False|lambda|self)\b|\b(\d+(?:\.\d+)?)\b|\b(print|len|range|input|int|float|str|list|dict|set|tuple|sum|min|max|sorted|type|abs|round|enumerate|zip)\b/gm;
+  return esc(src).replace(re, (m,c,s,k,n,b) => c?`<span class="c">${m}</span>`: s?`<span class="s">${m}</span>`: k?`<span class="k">${m}</span>`: n?`<span class="n">${m}</span>`:`<span class="b">${m}</span>`);
+}
+function sizeEditor(ta){ ta.rows = Math.min(Math.max(ta.value.split("\n").length + 1, 4), 24); }
+function makeEditor(code, onRun, onChange){
+  const ta = document.createElement("textarea");
+  ta.className = "editor"; ta.spellcheck = false; ta.value = code; ta.setAttribute("aria-label","Python code editor");
+  sizeEditor(ta);
+  ta.addEventListener("input", () => { sizeEditor(ta); if (onChange) onChange(ta.value); });
+  ta.addEventListener("keydown", e => {
+    if (e.key === "Tab") { e.preventDefault(); const s=ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); }
+    else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (onRun) onRun(); }
+  });
+  return ta;
+}
+function showResult(pre, res){
+  pre.classList.remove("idle"); pre.textContent = "";
+  if (res.out) pre.append(document.createTextNode(res.out + (res.err ? "\n" : "")));
+  if (res.err) { const sp=document.createElement("span"); sp.className="err"; sp.textContent=res.err; pre.append(sp); }
+  if (!res.out && !res.err) { pre.textContent = "(program finished with no output)"; pre.classList.add("idle"); }
+}
+async function runInto(pre, btn, code, opts){
+  btn.disabled = true; pre.classList.add("idle");
+  pre.textContent = pyPromise ? "Running..." : "Loading the Python engine (about 10 MB, first run only)...";
+  try {
+    const res = await execute(code, opts);
+    showResult(pre, res);
+    if (!state.ran) { state.ran = true; }
+    activity(); checkBadges();
+  } catch(e) {
+    pre.classList.remove("idle"); pre.textContent = "";
+    const sp=document.createElement("span"); sp.className="err";
+    sp.textContent = (e && e.message ? e.message : "Python could not start.") + " Check your internet connection and try again. If this page is inside a restricted preview, open it from your own hosting.";
+    pre.append(sp);
+  } finally { btn.disabled = false; }
+}
+function mountCell(host, cfg){
+  const needsInput = cfg.stdin || /input\(/.test(cfg.code);
+  host.className = "cell";
+  host.innerHTML = `<div class="cellbar"><span>Editable example. Ctrl+Enter runs it.</span><div class="btns"><button class="btn primary" data-a="run">Run</button><button class="btn" data-a="reset">Reset</button></div></div>`;
+  const run = $('[data-a="run"]', host), reset = $('[data-a="reset"]', host);
+  let stdinBox = null;
+  const out = document.createElement("pre"); out.className = "out idle"; out.textContent = "Output appears here."; out.setAttribute("aria-live","polite");
+  const go = () => runInto(out, run, ta.value, {stdin: stdinBox ? stdinBox.value : "", packages: cfg.packages});
+  const ta = makeEditor(cfg.code, go);
+  host.appendChild(ta);
+  if (needsInput) {
+    const lab = document.createElement("label"); lab.className="stdin"; lab.append("Input, one value per line");
+    stdinBox = document.createElement("textarea"); stdinBox.className="stdinbox"; stdinBox.rows=2; stdinBox.spellcheck=false; stdinBox.value = cfg.stdin || "";
+    lab.appendChild(stdinBox); host.appendChild(lab);
+  }
+  host.appendChild(out);
+  run.addEventListener("click", go);
+  reset.addEventListener("click", () => { ta.value = cfg.code; sizeEditor(ta); if (stdinBox) stdinBox.value = cfg.stdin || ""; out.className="out idle"; out.textContent="Output appears here."; });
+}
+
+/* ---------- Views ---------- */
+const NAV = [["home","Home"],["lessons","Lessons"],["playground","Playground"],["exercises","Exercises"],["quizzes","Quizzes"],["projects","Projects"],["badges","Badges"]];
+function renderRail(){
+  const sec = (location.hash.slice(1)||"home").split("-")[0];
+  const counts = {lessons:cnt(state.lessons)+"/"+LESSONS.length, exercises:cnt(state.exercises)+"/"+EXERCISES.length, quizzes:cnt(state.quizzes)+"/"+QUIZZES.length, projects:cnt(state.projects)+"/"+PROJECTS.length, badges:cnt(state.badges)+"/"+BADGES.length};
+  const active = sec === "lesson" ? "lessons" : sec === "quiz" ? "quizzes" : sec;
+  $("#nav").innerHTML = NAV.map(([id,label]) => `<a href="#${id}" ${active===id?'aria-current="page"':""}>${label}${counts[id]?`<small>${counts[id]}</small>`:""}</a>`).join("");
+  const L = level(), pct = L.to ? Math.round((state.xp-L.from)/(L.to-L.from)*100) : 100;
+  $("#xpbox").innerHTML = `<b>Level ${L.i+1}: ${L.name}</b><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="small muted">${state.xp} XP${L.to?" / "+L.to+" for next level":""}</span>`;
+}
+const view = () => $("#view");
+function setView(html){ view().innerHTML = html; window.scrollTo(0,0); }
+
+function viewHome(){
+  const next = LESSONS.find(l => !state.lessons[l.id]);
+  const s = streak(state);
+  setView(`<div class="kicker">Learn by running code</div>
+  <h1>Python Academy</h1>
+  <p class="muted">Read a short lesson, run the example, change it, then prove it with exercises. Everything runs in your browser. Progress is saved on this device.</p>
+  <div class="btns">${next?`<a class="btn primary" href="#lesson-${next.id}" style="text-decoration:none">${state.xp?"Continue":"Start"} with lesson ${next.id}</a>`:`<a class="btn primary" href="#exercises" style="text-decoration:none">Go to exercises</a>`}<a class="btn" href="#playground" style="text-decoration:none">Open playground</a></div>
+  <div class="stats">
+    <div class="stat"><b>${state.xp}</b><span>XP earned</span></div>
+    <div class="stat"><b>${cnt(state.lessons)}/${LESSONS.length}</b><span>Lessons done</span></div>
+    <div class="stat"><b>${cnt(state.exercises)}/${EXERCISES.length}</b><span>Exercises passed</span></div>
+    <div class="stat"><b>${s}</b><span>Day streak</span></div>
+  </div>
+  <h2>Your path</h2>
+  <div class="grid">
+    <a class="card" href="#lessons"><span class="num">Step 1</span><h3>Lessons</h3><span class="muted small">13 short lessons from print() to classes and Pandas.</span></a>
+    <a class="card" href="#exercises"><span class="num">Step 2</span><h3>Exercises</h3><span class="muted small">15 problems checked automatically by test cases.</span></a>
+    <a class="card" href="#quizzes"><span class="num">Step 3</span><h3>Quizzes</h3><span class="muted small">4 quick quizzes with an explanation for every answer.</span></a>
+    <a class="card" href="#projects"><span class="num">Step 4</span><h3>Projects</h3><span class="muted small">Build a game, a student system, a to-do list and a report card.</span></a>
+  </div>
+  <p class="muted small" style="margin-top:28px">XP: 20 per lesson, 30 per exercise (15 if you opened the solution first), 10 per correct quiz answer, 100 per project.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" id="resetBtn">Reset my progress</button></div>`);
+  let armed = false;
+  $("#resetBtn").addEventListener("click", e => {
+    if (!armed) { armed = true; e.target.textContent = "Click again to erase all progress"; setTimeout(()=>{armed=false; e.target.textContent="Reset my progress";}, 4000); return; }
+    state = fresh(); save(); renderRail(); viewHome();
+  });
+}
+
+function viewLessons(){
+  setView(`<div class="kicker">Lessons</div><h1>Learn Python step by step</h1>
+  <p class="muted">Each lesson takes about ${Math.round(LESSONS.reduce((a,l)=>a+l.mins,0)/LESSONS.length)} minutes. Finish them in order or jump to what you need.</p>
+  <div class="grid">${LESSONS.map(l=>`<a class="card ${state.lessons[l.id]?"done":""}" href="#lesson-${l.id}"><span class="num">Lesson ${String(l.id).padStart(2,"0")} &middot; ${l.mins} min</span><h3>${l.title}</h3>${state.lessons[l.id]?'<span class="tag ok">Completed</span>':'<span class="tag">Not started</span>'}</a>`).join("")}</div>`);
+}
+
+function viewLesson(id){
+  const l = LESSONS.find(x => x.id === id); if (!l) return viewLessons();
+  const prev = LESSONS.find(x=>x.id===id-1), nxt = LESSONS.find(x=>x.id===id+1);
+  setView(`<a class="crumb" href="#lessons">&larr; All lessons</a>
+  <div class="kicker">Lesson ${l.id} of ${LESSONS.length}</div><h1>${l.title}</h1>
+  ${l.body}
+  <h2>Try it</h2>
+  <p class="muted">Edit anything in this box and run it again. Breaking things is how you learn.</p>
+  <div id="cell"></div>
+  <div class="points"><b>Remember</b><ul>${l.points.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+  <div class="row"><button class="btn primary" id="doneBtn">${state.lessons[l.id]?"Completed":"Mark complete (+20 XP)"}</button></div>
+  <div class="pager">${prev?`<a class="btn" style="text-decoration:none" href="#lesson-${prev.id}">&larr; ${prev.title}</a>`:"<span></span>"}${nxt?`<a class="btn" style="text-decoration:none" href="#lesson-${nxt.id}">${nxt.title} &rarr;</a>`:`<a class="btn" style="text-decoration:none" href="#exercises">Next: exercises &rarr;</a>`}</div>`);
+  mountCell($("#cell"), {code:l.code, stdin:l.stdin, packages:l.packages});
+  const b = $("#doneBtn");
+  b.addEventListener("click", () => {
+    if (state.lessons[l.id]) return;
+    state.lessons[l.id] = today(); activity(); gain(20, "Lesson "+l.id+" complete"); checkBadges(); b.textContent = "Completed";
+  });
+}
+
+function viewPlayground(preset){
+  const draft = preset || {code: state.drafts.playground || SNIPPETS["Blank"], stdin: ""};
+  setView(`<div class="kicker">Playground</div><h1>Write and run any Python</h1>
+  <p class="muted">A free workspace. Your code is kept on this device. Use the Input box for <code>input()</code> calls, one value per line.</p>
+  <div class="row"><label for="snip" class="muted small">Start from</label>
+  <select id="snip">${Object.keys(SNIPPETS).map(k=>`<option>${k}</option>`).join("")}</select></div>
+  <div class="cell" id="pg"><div class="cellbar"><span>main.py</span><div class="btns"><button class="btn primary" id="pgRun">Run</button><button class="btn" id="pgClear">Clear output</button></div></div></div>`);
+  const pg = $("#pg"), out = document.createElement("pre");
+  out.className = "out idle"; out.textContent = "Output appears here. Press Ctrl+Enter to run."; out.setAttribute("aria-live","polite");
+  let stdinBox;
+  const go = () => runInto(out, $("#pgRun"), ta.value, {stdin: stdinBox.value});
+  const ta = makeEditor(draft.code, go, v => { state.drafts.playground = v; save(); });
+  ta.rows = 16;
+  pg.appendChild(ta);
+  const lab = document.createElement("label"); lab.className="stdin"; lab.append("Input, one value per line");
+  stdinBox = document.createElement("textarea"); stdinBox.className="stdinbox"; stdinBox.rows=2; stdinBox.value = draft.stdin || ""; stdinBox.spellcheck=false;
+  lab.appendChild(stdinBox); pg.appendChild(lab); pg.appendChild(out);
+  $("#pgRun").addEventListener("click", go);
+  $("#pgClear").addEventListener("click", () => { out.className="out idle"; out.textContent="Output appears here."; });
+  $("#snip").addEventListener("change", e => { ta.value = SNIPPETS[e.target.value]; sizeEditor(ta); ta.rows=Math.max(ta.rows,16); state.drafts.playground = ta.value; save(); });
+}
+
+function viewExercises(){
+  setView(`<div class="kicker">Exercises</div><h1>Practise with auto-checked problems</h1>
+  <p class="muted">Write the code, press Run tests, and see which cases pass. ${cnt(state.exercises)} of ${EXERCISES.length} passed.</p><div id="exlist"></div>`);
+  const list = $("#exlist");
+  EXERCISES.forEach((ex, i) => {
+    const d = document.createElement("details"); d.className = "ex";
+    const lv = ex.level === "Easy" ? "ok" : ex.level === "Hard" ? "warn" : "";
+    d.innerHTML = `<summary><span class="num">${String(i+1).padStart(2,"0")}</span><b>${ex.title}</b><span class="tag ${lv}">${ex.level}</span><span class="tag ${state.exercises[ex.id]?"ok":""}" data-st>${state.exercises[ex.id]?"Passed":"Not passed"}</span></summary><div class="body"><p>${ex.prompt}</p></div>`;
+    const body = $(".body", d);
+    const res = document.createElement("div");
+    const ta = makeEditor(state.drafts[ex.id] || ex.starter, () => runBtn.click(), v => { state.drafts[ex.id] = v; save(); });
+    const cell = document.createElement("div"); cell.className = "cell"; cell.style.margin = "0";
+    const bar = document.createElement("div"); bar.className = "cellbar"; bar.innerHTML = `<span>solution.py</span><div class="btns"><button class="btn primary" data-a="run">Run tests</button><button class="btn" data-a="hint">Hint</button><button class="btn" data-a="sol">Show solution</button></div>`;
+    cell.append(bar, ta); body.append(cell, res);
+    const runBtn = $('[data-a="run"]', bar);
+    const extra = document.createElement("div"); extra.className = "reveal"; body.append(extra);
+    $('[data-a="hint"]', bar).addEventListener("click", () => { extra.innerHTML = `<div class="banner" style="background:var(--panel2);border:1px solid var(--line)">Hint: ${esc(ex.hint)}</div>`; });
+    $('[data-a="sol"]', bar).addEventListener("click", () => {
+      if (!state.exercises[ex.id]) { state.peeked[ex.id] = true; save(); }
+      extra.innerHTML = `<p class="muted small">Solution${state.exercises[ex.id]?"":" (this exercise now earns 15 XP instead of 30)"}:</p><pre class="code">${hl(ex.solution)}</pre>`;
+    });
+    runBtn.addEventListener("click", async () => {
+      runBtn.disabled = true; res.innerHTML = `<p class="muted small">${pyPromise?"Running tests...":"Loading the Python engine (about 10 MB, first run only)..."}</p>`;
+      try {
+        const out = await runTests(ex, ta.value);
+        activity();
+        if (!state.ran) state.ran = true;
+        let html = "";
+        if (out.err) html = `<div class="banner bad">${esc(friendly(out.err))}</div>`;
+        else {
+          html = `<div class="results">${out.results.map(t => `<div class="res ${t.ok?"pass":"fail"}"><em>${t.ok?"PASS":"FAIL"}</em><span>${esc(t.label)}</span>${t.ok?"":`<span class="muted">expected ${esc(t.want)}, got ${esc(t.got)}</span>`}</div>`).join("")}</div>`;
+          const all = out.results.every(t => t.ok);
+          if (all) {
+            html += `<div class="banner good">All tests passed.</div>`;
+            if (!state.exercises[ex.id]) { state.exercises[ex.id] = today(); gain(state.peeked[ex.id] ? 15 : 30, "Exercise passed"); $("[data-st]", d).textContent = "Passed"; $("[data-st]", d).className = "tag ok"; }
+          } else html += `<div class="banner bad">Some tests failed. Read the expected and actual values, then try again.</div>`;
+        }
+        res.innerHTML = html; checkBadges();
+      } catch(e) { res.innerHTML = `<div class="banner bad">${esc(e.message||"Python could not start.")} Check your connection and try again.</div>`; }
+      finally { runBtn.disabled = false; }
+    });
+    list.appendChild(d);
+  });
+}
+
+function viewQuizzes(){
+  setView(`<div class="kicker">Quizzes</div><h1>Check what stuck</h1><p class="muted">Five questions each. Every answer comes with a short explanation. Retake any quiz to beat your best score.</p>
+  <div class="grid">${QUIZZES.map(q=>`<a class="card ${state.quizzes[q.id]!==undefined?"done":""}" href="#quiz-${q.id}"><span class="num">Quiz ${q.id}</span><h3>${q.title}</h3><span class="tag ${state.quizzes[q.id]!==undefined?"ok":""}">${state.quizzes[q.id]!==undefined?"Best "+state.quizzes[q.id]+"/"+q.qs.length:"Not taken"}</span></a>`).join("")}</div>`);
+}
+function viewQuiz(id){
+  const quiz = QUIZZES.find(q => q.id === id); if (!quiz) return viewQuizzes();
+  let i = 0, score = 0;
+  const draw = () => {
+    if (i >= quiz.qs.length) return finish();
+    const q = quiz.qs[i];
+    setView(`<a class="crumb" href="#quizzes">&larr; All quizzes</a><div class="kicker">${quiz.title} &middot; question ${i+1} of ${quiz.qs.length}</div>
+    <div class="q"><h3>${q.q}</h3><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}</div><div id="fb"></div></div>`);
+    view().querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+      const k = +b.dataset.k; const ok = k === q.a; if (ok) score++;
+      view().querySelectorAll(".opt").forEach((x,n) => { x.disabled = true; if (n === q.a) x.classList.add("right"); else if (n === k) x.classList.add("wrong"); });
+      $("#fb").innerHTML = `<p class="expl"><b>${ok?"Correct.":"Not quite."}</b> ${q.e}</p><div class="btns" style="margin-top:10px"><button class="btn primary" id="nx">${i+1<quiz.qs.length?"Next question":"See score"}</button></div>`;
+      $("#nx").addEventListener("click", () => { i++; draw(); }); $("#nx").focus();
+    }));
+  };
+  const finish = () => {
+    const prev = state.quizzes[id]; const better = prev === undefined || score > prev;
+    const first = prev === undefined;
+    if (first) gain(score*10, "Quiz "+id); else if (score > prev) gain((score-prev)*10, "Quiz "+id+" improved");
+    if (better) state.quizzes[id] = score; activity(); checkBadges();
+    setView(`<a class="crumb" href="#quizzes">&larr; All quizzes</a><div class="kicker">${quiz.title}</div><h1>You scored ${score} out of ${quiz.qs.length}</h1>
+    <p class="muted">${score===quiz.qs.length?"Perfect round.":score>=3?"Solid. Review the explanations you missed, then retake it.":"Reread the matching lesson, then try again."}</p>
+    <div class="btns"><button class="btn primary" id="again">Retake quiz</button><a class="btn" style="text-decoration:none" href="#quizzes">All quizzes</a></div>`);
+    $("#again").addEventListener("click", () => { i = 0; score = 0; draw(); });
+  };
+  draw();
+}
+
+function viewProjects(){
+  setView(`<div class="kicker">Projects</div><h1>Build something real</h1><p class="muted">Each project starts as working code. Open it in the playground, run it, then add the extensions.</p><div id="plist"></div>`);
+  const list = $("#plist");
+  PROJECTS.forEach(p => {
+    const c = document.createElement("div"); c.className = "card " + (state.projects[p.id]?"done":""); c.style.marginBottom = "14px";
+    c.innerHTML = `<span class="num">Project ${p.id} &middot; ${p.skills}</span><h2 style="margin:0">${p.title}</h2><ol class="steps">${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+    <div class="btns"><button class="btn primary" data-a="open">Open in playground</button><button class="btn" data-a="done">${state.projects[p.id]?"Completed":"Mark complete (+100 XP)"}</button></div>`;
+    $('[data-a="open"]', c).addEventListener("click", () => { state.drafts.playground = p.code; save(); location.hash = "#playground"; pendingPreset = {code:p.code, stdin:p.stdin}; if ((location.hash.slice(1)||"home") === "playground") route(); });
+    const d = $('[data-a="done"]', c);
+    d.addEventListener("click", () => { if (state.projects[p.id]) return; state.projects[p.id] = today(); activity(); gain(100, "Project complete"); checkBadges(); d.textContent = "Completed"; c.classList.add("done"); });
+    list.appendChild(c);
+  });
+}
+
+function viewBadges(){
+  setView(`<div class="kicker">Badges</div><h1>${cnt(state.badges)} of ${BADGES.length} earned</h1><div class="grid">${BADGES.map(b=>`<div class="badge ${state.badges[b.id]?"on":"off"}"><div class="medal">${b.n}</div><div><b>${b.t}</b><div class="small muted">${b.d}</div><div class="small ${state.badges[b.id]?"":"muted"}" style="color:${state.badges[b.id]?"var(--good)":""}">${state.badges[b.id]?"Earned "+state.badges[b.id]:"Locked"}</div></div></div>`).join("")}</div>`);
+}
+
+/* ---------- Router ---------- */
+let pendingPreset = null;
+function route(){
+  const h = location.hash.slice(1) || "home";
+  const [sec, arg] = h.split("-");
+  renderRail();
+  $("#rail").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false");
+  if (sec === "lessons") viewLessons();
+  else if (sec === "lesson") viewLesson(+arg);
+  else if (sec === "playground") { const p = pendingPreset; pendingPreset = null; viewPlayground(p); }
+  else if (sec === "exercises") viewExercises();
+  else if (sec === "quizzes") viewQuizzes();
+  else if (sec === "quiz") viewQuiz(+arg);
+  else if (sec === "projects") viewProjects();
+  else if (sec === "badges") viewBadges();
+  else viewHome();
+  view().querySelectorAll("pre.code").forEach(p => { p.innerHTML = hl(p.textContent); });
+}
+window.addEventListener("hashchange", route);
+$("#menuBtn").addEventListener("click", () => { const o = $("#rail").classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", String(o)); });
+route();
+</script>
+</body>
+</html>
