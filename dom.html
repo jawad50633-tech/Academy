@@ -1,178 +1,3180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DOM LAB | AIFLA JavaScript Learning Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM LAB | AI Future Leaders Academy (AIFLA)</title>
 <style>
-:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#68748a;--line:#e2e7f0;--blue:#315efb;--nav:#111b34;--soft:#edf1ff;--green:#0b956d;--red:#c44747;--shadow:0 8px 26px rgba(25,42,80,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,Segoe UI,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}aside{background:var(--nav);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:20px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px 10px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7390ff,#315efb);display:grid;place-items:center;font-weight:900}.brand b{display:block;letter-spacing:1px}.brand small{color:#aab6d2;font-size:10px}.navlabel{font-size:10px;color:#8290b0;letter-spacing:1.3px;padding:0 12px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav button{color:#cbd4e8;background:transparent;text-align:left;padding:10px 12px;border-radius:9px}.nav button.active,.nav button:hover{background:#273657;color:#fff}.nav button span{display:inline-block;width:25px}.sidebox{margin-top:auto;background:#1d2a49;border:1px solid #344363;padding:13px;border-radius:12px;font-size:12px;color:#d8e1f4}.sidebox b{display:block;margin-bottom:4px}main{min-width:0}.top{height:66px;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:4;backdrop-filter:blur(10px)}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink)}.topright{display:flex;gap:10px;align-items:center}.pill{background:var(--soft);color:var(--blue);padding:5px 10px;border-radius:20px;font-size:10px;font-weight:800}.avatar{width:32px;height:32px;background:#dce5ff;color:var(--blue);border-radius:50%;display:grid;place-items:center;font-weight:800}.wrap{max-width:1380px;padding:28px 30px 55px;margin:auto}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,#17264a,#315efb);border-radius:18px;padding:28px 30px;color:#fff;display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#bfcfff;font-weight:800}.hero h1{font-size:clamp(26px,3vw,37px);line-height:1.15;margin:8px 0}.hero p{color:#dce5ff;max-width:680px;margin:0}.heroBadge{border:1px solid #ffffff55;background:#ffffff18;padding:10px 13px;border-radius:10px;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 25px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:13px 16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:3px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 13px}.sectionhead h2{font-size:19px;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:17px}.tile{cursor:pointer;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:#b7c6ff}.tileicon{width:38px;height:38px;background:var(--soft);border-radius:11px;display:grid;place-items:center;font-size:18px}.tiletop{display:flex;justify-content:space-between;align-items:center}.tag{font-size:9px;background:#f0f2f6;color:#5b667a;padding:4px 7px;border-radius:20px;font-weight:800}.tile h3{font-size:14px;margin:12px 0 4px}.tile p{font-size:11px;color:var(--muted);margin:0;min-height:35px}.link{color:var(--blue);font-size:11px;font-weight:800;margin-top:12px}.btn{background:var(--blue);color:#fff;padding:9px 13px;border-radius:8px;font-weight:750;font-size:12px}.btn.secondary{background:#edf1f8;color:#25324b}.btn.ghost{background:transparent;color:var(--blue);padding-left:0}.btn.danger{background:#fff0f0;color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.search{border:1px solid var(--line);padding:9px 11px;border-radius:8px;background:#fff;min-width:220px}.lessonlayout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{color:var(--muted)}.code{background:#111827;color:#d9e3f5;border-radius:10px;padding:14px;white-space:pre-wrap;overflow:auto;font:12px/1.7 ui-monospace,Consolas,monospace}.callout{background:#f0f5ff;border-left:3px solid var(--blue);padding:10px 12px;border-radius:7px;margin:12px 0;font-size:12px}.stage{border:1px dashed #c7d1e4;background:#f8faff;border-radius:10px;min-height:170px;padding:17px;display:grid;place-items:center;text-align:center}.controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}.controls button{background:#edf1fa;color:#26334d;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:700}.editorgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.editorbox label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.editorbox textarea{width:100%;height:220px;border:1px solid var(--line);border-radius:9px;padding:11px;font:12px/1.6 ui-monospace,Consolas,monospace;resize:vertical}.preview{width:100%;height:270px;border:1px solid var(--line);border-radius:9px;background:white}.challenge{margin:10px 0;padding:13px;border:1px solid var(--line);border-radius:10px}.challenge h3{margin:0 0 5px;font-size:14px}.challenge p{margin:0 0 10px;color:var(--muted);font-size:12px}.challenge details{margin-top:9px;font-size:12px}.challenge pre{white-space:pre-wrap;background:#111827;color:#e4eaf5;padding:10px;border-radius:8px;overflow:auto}.projectgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.project h3{margin:9px 0 3px;font-size:15px}.project p{font-size:12px;color:var(--muted);margin:0 0 10px}.project .emoji{font-size:25px}.projectdemo{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.field{padding:9px 10px;border:1px solid var(--line);border-radius:8px;width:100%;min-width:0}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.todoitem{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:7px;margin:6px 0;background:#fff}.todoitem.done span{text-decoration:line-through;color:#8a94a6}.quizopt{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);padding:10px;border-radius:8px;margin:7px 0}.quizopt:hover{border-color:var(--blue)}.progress{height:7px;background:#e9edf5;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:var(--green);width:0}.small{font-size:11px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:9px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted)}footer{text-align:center;color:#929bad;font-size:10px;padding:28px}
-@media(max-width:950px){.app{grid-template-columns:1fr}aside{padding:10px;gap:9px}.brand{padding-bottom:2px}.navlabel,.sidebox{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px}.wrap{padding:20px 16px}.top{padding:0 16px}.lessonlayout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editorgrid{grid-template-columns:1fr 1fr}.editorbox:last-child{grid-column:1/-1}}
-@media(max-width:580px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.projectgrid,.two{grid-template-columns:1fr}.hero{display:block;padding:22px}.heroBadge{display:inline-block;margin-top:14px}.editorgrid{grid-template-columns:1fr}.editorbox:last-child{grid-column:auto}.top{height:56px}.search{min-width:0;width:100%}}
-</style></head>
-<body><div class="app">
-<aside><div class="brand"><div class="logo">JS</div><div><b>DOM LAB</b><small>AIFLA · JavaScript Learning Portal</small></div></div>
-<div class="navlabel">Learning space</div><nav class="nav" id="nav">
-<button class="active" data-page="dashboard"><span>⌂</span>Dashboard</button>
-<button data-page="lessons"><span>▤</span>Lessons</button>
-<button data-page="playground"><span>⌘</span>Code Playground</button>
-<button data-page="challenges"><span>⚡</span>Coding Challenges</button>
-<button data-page="projects"><span>▣</span>Mini Projects</button>
-<button data-page="quiz"><span>✓</span>Quizzes</button>
-<button data-page="progress"><span>◷</span>My Progress</button>
-</nav><div class="sidebox"><b>Learn by doing</b>Read a concept, try the demo, write code, and build something useful.</div></aside>
-<main><header class="top"><div class="crumb">Learning space / <b id="crumb">Dashboard</b></div><div class="topright"><span class="pill">JAVASCRIPT · DOM</span><div class="avatar">JS</div></div></header><div class="wrap">
-<section class="page active" id="dashboard">
-<div class="hero"><div><div class="eyebrow">Interactive JavaScript course</div><h1>Make webpages come alive.</h1><p>Learn the DOM from selecting elements to building dynamic interfaces. Practice in a live playground, solve challenges, and create mini projects.</p></div><div class="heroBadge">⚡ Learn · Practice · Build</div></div>
-<div class="stats"><div class="stat"><small>DOM lessons</small><strong>24</strong></div><div class="stat"><small>Coding challenges</small><strong>12</strong></div><div class="stat"><small>Mini projects</small><strong>6</strong></div><div class="stat"><small>Your completion</small><strong id="dashPercent">0%</strong></div></div>
-<div class="sectionhead"><div><h2>Learning pathway</h2><p>Follow the modules in order or jump to any topic.</p></div><button class="btn" onclick="go('lessons')">View all lessons →</button></div>
-<div class="grid" id="dashModules"></div>
-<div class="sectionhead"><div><h2>Jump back in</h2><p>Practice what you have learned.</p></div></div>
-<div class="grid">
-<div class="card tile" onclick="go('playground')"><div class="tileicon">⌘</div><h3>Code Playground</h3><p>Write HTML, CSS and JavaScript with a live preview.</p><div class="link">Open editor →</div></div>
-<div class="card tile" onclick="go('challenges')"><div class="tileicon">⚡</div><h3>Practice Zone</h3><p>Try coding tasks and reveal hints and solutions.</p><div class="link">Solve challenges →</div></div>
-<div class="card tile" onclick="go('projects')"><div class="tileicon">▣</div><h3>Mini Projects</h3><p>Build useful small applications using DOM skills.</p><div class="link">Explore projects →</div></div>
-</div></section>
-<section class="page" id="lessons"><div class="sectionhead"><div><h2>DOM lessons</h2><p>24 guided lessons from beginner to intermediate.</p></div><div class="toolbar"><input class="search" id="lessonSearch" placeholder="Search lessons..."></div></div><div class="grid" id="lessonGrid"></div></section>
-<section class="page" id="lessonDetail"><button class="btn ghost" onclick="go('lessons')">← Back to lessons</button><div class="sectionhead"><div><div class="eyebrow" style="color:#315efb" id="lessonNum"></div><h2 id="lessonTitle"></h2><p id="lessonDesc"></p></div><button class="btn" id="completeLesson">Mark complete ✓</button></div><div class="lessonlayout"><div class="card"><h3>Understand the concept</h3><p id="lessonExplain"></p><div class="callout" id="lessonTip"></div><h3>Example code</h3><pre class="code" id="lessonCode"></pre></div><div class="card"><h3>Try it yourself</h3><p class="muted small">Interact with the demonstration to see the DOM change.</p><div class="stage" id="lessonStage"></div><div class="controls" id="lessonControls"></div></div></div></section>
-<section class="page" id="playground"><div class="sectionhead"><div><h2>Code playground</h2><p>Write HTML, CSS and JavaScript. Run your code in a sandboxed preview.</p></div><div class="toolbar"><button class="btn secondary" id="resetEditors">Reset</button><button class="btn" id="runEditors">▶ Run code</button></div></div><div class="card"><div class="editorgrid"><div class="editorbox"><label>HTML</label><textarea id="htmlEditor" spellcheck="false"></textarea></div><div class="editorbox"><label>CSS</label><textarea id="cssEditor" spellcheck="false"></textarea></div><div class="editorbox"><label>JavaScript</label><textarea id="jsEditor" spellcheck="false"></textarea></div></div><div class="sectionhead"><div><h3 style="margin:0">Live preview</h3><p>JavaScript runs inside an isolated preview frame.</p></div></div><iframe id="codePreview" class="preview" title="Student code preview" sandbox="allow-scripts"></iframe></div></section>
-<section class="page" id="challenges"><div class="sectionhead"><div><h2>Coding challenges</h2><p>Attempt each task before revealing the solution.</p></div><span class="pill">12 TASKS</span></div><div id="challengeList"></div></section>
-<section class="page" id="projects"><div class="sectionhead"><div><h2>Mini projects</h2><p>Combine DOM methods to build working applications.</p></div></div><div class="projectgrid" id="projectGrid"></div></section>
-<section class="page" id="quiz"><div class="sectionhead"><div><h2>Knowledge check</h2><p>Test your understanding of DOM fundamentals.</p></div></div><div class="card" style="max-width:760px"><div class="small muted" id="qCount">QUESTION 1 OF 10</div><div class="progress" style="margin:8px 0 20px"><div id="qBar"></div></div><h3 id="qText"></h3><div id="qOptions"></div><div id="qFeedback" class="small" style="font-weight:800;margin-top:10px"></div><button class="btn" id="qNext" disabled style="margin-top:12px">Next question →</button><div id="qScore" style="margin-top:15px;font-weight:800"></div></div></section>
-<section class="page" id="progress"><div class="sectionhead"><div><h2>Student progress</h2><p>Completion is saved in this browser on this device.</p></div><button class="btn secondary" id="resetProgress">Reset progress</button></div><div class="stats"><div class="stat"><small>Lessons completed</small><strong id="doneCount">0 / 24</strong></div><div class="stat"><small>Completion rate</small><strong id="progressPct">0%</strong></div><div class="stat"><small>Challenges attempted</small><strong id="challengeDone">0 / 12</strong></div><div class="stat"><small>Quiz best score</small><strong id="bestScore">—</strong></div></div><div class="card"><h3>Lesson completion</h3><div class="progress"><div id="allProgress"></div></div><p class="muted small" id="progressMessage">Complete a lesson to begin tracking your progress.</p><div id="progressList"></div></div></section>
-<footer>DOM LAB · AI FUTURE LEADERS ACADEMY · Learn, practice, build. Created by <a href="https://jawad.rf.gd">Muhammad Jawad</a></footer>
-</div></main></div>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --soft-blue: #eff6ff;
+  --soft-blue-border: #bfdbfe;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --navy: #0f172a;
+  --charcoal: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --amber: #b45309;
+  --amber-bg: #fffbeb;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--charcoal);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  color: var(--navy);
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+/* App Shell */
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+}
+
+/* Sidebar */
+aside {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.brand b {
+  display: block;
+  color: var(--navy);
+  font-size: 15px;
+  letter-spacing: 0.4px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.navlabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+  padding: 0 10px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--charcoal);
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav button span {
+  width: 20px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.nav button:hover {
+  background: var(--surface-alt);
+  color: var(--navy);
+}
+
+.nav button.active {
+  background: var(--soft-blue);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.sidebox {
+  margin-top: auto;
+  background: var(--soft-blue);
+  border: 1px solid var(--soft-blue-border);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--charcoal);
+}
+
+.sidebox b {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+/* Main Area */
+main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.crumb {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.crumb b {
+  color: var(--navy);
+}
+
+.topright {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill {
+  background: var(--soft-blue);
+  color: var(--primary);
+  border: 1px solid var(--soft-blue-border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.wrap {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 28px 60px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Hero Banner */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.hero h1 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  margin-bottom: 8px;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--charcoal);
+  max-width: 660px;
+}
+
+.heroBadge {
+  background: var(--soft-blue);
+  color: var(--primary);
+  border: 1px solid var(--soft-blue-border);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+
+.stat, .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat {
+  padding: 16px 18px;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat strong {
+  display: block;
+  color: var(--navy);
+  font-size: 24px;
+  margin-top: 4px;
+}
+
+/* Section Headers */
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 24px 0 14px;
+  flex-wrap: wrap;
+}
+
+.sectionhead h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.sectionhead p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+/* Grids & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 20px;
+}
+
+.tile {
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+}
+
+.tile:hover {
+  border-color: var(--primary);
+}
+
+.tile.completed-tile {
+  border-color: #a7f3d0;
+  background: #fcfffd;
+}
+
+.tiletop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tileicon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--soft-blue);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+.tag.done {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.tag.easy {
+  background: var(--soft-blue);
+  color: var(--primary);
+}
+
+.tag.medium {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.tile h3 {
+  font-size: 16px;
+  margin: 12px 0 6px;
+}
+
+.tile p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  flex: 1;
+}
+
+.link {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+/* Buttons & Inputs */
+.btn {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn.secondary {
+  background: var(--surface-alt);
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.btn.secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--primary);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.btn.danger {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid #fecaca;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search, .field {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.search {
+  min-width: 240px;
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+}
+
+.search:focus, .field:focus, textarea:focus {
+  outline: 2px solid var(--soft-blue-border);
+  border-color: var(--primary);
+}
+
+/* Category Filter Tabs */
+.cat-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.cat-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--charcoal);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cat-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.category-group {
+  margin-top: 26px;
+}
+
+.category-group:first-child {
+  margin-top: 0;
+}
+
+.category-title {
+  font-size: 17px;
+  color: var(--navy);
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Lesson Detail 10-Step Pedagogy Layout */
+.lesson-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lesson-nav-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lessonlayout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.pedagogy-block {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pedagogy-block:first-child {
+  padding-top: 0;
+}
+
+.pedagogy-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--primary);
+  background: var(--soft-blue);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.pedagogy-block h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.pedagogy-block p {
+  margin: 0 0 8px 0;
+  color: var(--charcoal);
+}
+
+.pedagogy-block ul {
+  margin: 6px 0 0 0;
+  padding-left: 20px;
+}
+
+.pedagogy-block li {
+  margin-bottom: 5px;
+}
+
+.analogy-box {
+  background: var(--soft-blue);
+  border: 1px solid var(--soft-blue-border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  color: var(--navy);
+}
+
+.mistake-box {
+  background: var(--red-bg);
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.recap-box {
+  background: var(--green-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+
+.code-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+
+.code {
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 9px;
+  padding: 14px 16px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.output-preview-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.sticky-demo {
+  position: sticky;
+  top: 84px;
+}
+
+.stage {
+  border: 1px dashed #94a3b8;
+  background: var(--bg);
+  border-radius: 10px;
+  min-height: 165px;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  background: var(--soft-blue);
+  color: var(--primary);
+  border: 1px solid var(--soft-blue-border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.controls button:hover {
+  background: #dbeafe;
+}
+
+.doneDemo {
+  text-decoration: line-through;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.check-q {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.check-q p {
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.check-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.check-opt {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--charcoal);
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.check-opt:hover {
+  border-color: var(--primary);
+}
+
+.check-ans {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Code Playground */
+.playground-guide {
+  background: var(--soft-blue);
+  border: 1px solid var(--soft-blue-border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.editorgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.editorbox label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.editorbox label span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.editorbox textarea {
+  width: 100%;
+  height: 235px;
+  border: 1px solid var(--border);
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 9px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.preview {
+  width: 100%;
+  height: 290px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.pg-error {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--red-bg);
+  border: 1px solid #fecaca;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Coding Challenges */
+.challenge {
+  margin-bottom: 14px;
+}
+
+.challenge h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.challenge-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.challenge-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.challenge pre {
+  white-space: pre-wrap;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-x: auto;
+  margin: 8px 0 0;
+}
+
+/* Mini Projects */
+.projectgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project .emoji {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.project h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.project-specs {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.project-specs div {
+  margin-bottom: 4px;
+}
+
+.project-specs div:last-child {
+  margin-bottom: 0;
+}
+
+.projectdemo {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.row > * {
+  min-width: 0;
+}
+
+.todoitem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 6px 0;
+  background: var(--surface);
+}
+
+.todoitem.done span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Quiz */
+.quizopt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  padding: 12px 14px;
+  border-radius: 9px;
+  margin: 8px 0;
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.quizopt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--soft-blue);
+}
+
+.progress {
+  height: 9px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.progress > div {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 28px 16px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 980px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .brand {
+    padding-bottom: 8px;
+  }
+  .navlabel, .sidebox {
+    display: none;
+  }
+  .nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .nav button {
+    width: auto;
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+  .lessonlayout {
+    grid-template-columns: 1fr;
+  }
+  .sticky-demo {
+    position: static;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editorgrid {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    padding: 20px 16px 48px;
+  }
+  .top {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid, .projectgrid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .search {
+    min-width: 0;
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="logo">JS</div>
+      <div>
+        <b>DOM LAB</b>
+        <small>AI Future Leaders Academy (AIFLA)</small>
+      </div>
+    </div>
+    <div class="navlabel">Learning Space</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+      <button data-page="lessons"><span>▤</span>Lessons (25)</button>
+      <button data-page="playground"><span>⌘</span>Code Playground</button>
+      <button data-page="challenges"><span>⚡</span>Coding Challenges</button>
+      <button data-page="projects"><span>▣</span>Mini Projects</button>
+      <button data-page="quiz"><span>✓</span>Quizzes</button>
+      <button data-page="progress"><span>◷</span>My Progress</button>
+    </nav>
+    <div class="sidebox">
+      <b>Step-by-step learning</b>
+      Read a simple explanation, inspect every line of code, test the live demo, and build real projects.
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div class="crumb">AIFLA DOM Lab / <b id="crumb">Dashboard</b></div>
+      <div class="topright">
+        <span class="pill">JAVASCRIPT · DOM</span>
+        <div class="avatar" title="AIFLA Student">JS</div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">AI Future Leaders Academy · Interactive Course</div>
+            <h1>Make webpages come alive with JavaScript.</h1>
+            <p>Learn how JavaScript finds, changes, creates, and controls HTML elements on a webpage. Every lesson uses plain English, real-life comparisons, and live interactive demonstrations.</p>
+          </div>
+          <div class="heroBadge">Learn · Practice · Build</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><small>Guided DOM Lessons</small><strong id="dashTotalLessons">25</strong></div>
+          <div class="stat"><small>Coding Challenges</small><strong>12</strong></div>
+          <div class="stat"><small>Mini Projects</small><strong>6</strong></div>
+          <div class="stat"><small>Your Completion</small><strong id="dashPercent">0%</strong></div>
+        </div>
+
+        <div class="sectionhead">
+          <div>
+            <h2>Learning Pathway</h2>
+            <p>Follow the structured modules in order, or jump straight to any topic.</p>
+          </div>
+          <button class="btn" onclick="go('lessons')">View all 25 lessons →</button>
+        </div>
+        <div class="grid" id="dashModules"></div>
+
+        <div class="sectionhead">
+          <div>
+            <h2>Practice &amp; Build</h2>
+            <p>Apply what you learn in interactive sandboxes and real mini-apps.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card tile" onclick="go('playground')">
+            <div class="tileicon">⌘</div>
+            <h3>Code Playground</h3>
+            <p>Write HTML, CSS, and JavaScript side by side and see live results immediately.</p>
+            <div class="link">Open editor →</div>
+          </div>
+          <div class="card tile" onclick="go('challenges')">
+            <div class="tileicon">⚡</div>
+            <h3>Coding Challenges</h3>
+            <p>Solve 12 progressive DOM tasks with starter code, hints, and full solutions.</p>
+            <div class="link">Solve challenges →</div>
+          </div>
+          <div class="card tile" onclick="go('projects')">
+            <div class="tileicon">▣</div>
+            <h3>Mini Projects</h3>
+            <p>Explore and test 6 working JavaScript DOM applications step by step.</p>
+            <div class="link">Explore projects →</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSONS INDEX -->
+      <section class="page" id="lessons">
+        <div class="sectionhead">
+          <div>
+            <h2>DOM Lessons</h2>
+            <p>25 beginner-friendly lessons organized in a clear step-by-step learning sequence.</p>
+          </div>
+          <div class="toolbar">
+            <input class="search" id="lessonSearch" placeholder="Search lessons by topic or method...">
+          </div>
+        </div>
+        <div class="cat-bar" id="categoryBar"></div>
+        <div id="lessonGrid"></div>
+      </section>
+
+      <!-- LESSON DETAIL -->
+      <section class="page" id="lessonDetail">
+        <div class="lesson-topbar">
+          <button class="btn ghost" onclick="go('lessons')">← Back to all lessons</button>
+          <div class="lesson-nav-btns">
+            <button class="btn secondary" id="prevLessonBtn">← Previous Lesson</button>
+            <button class="btn secondary" id="nextLessonBtn">Next Lesson →</button>
+            <button class="btn" id="completeLesson">Mark complete ✓</button>
+          </div>
+        </div>
+
+        <div class="sectionhead" style="margin-top:8px">
+          <div>
+            <div class="eyebrow" id="lessonNum"></div>
+            <h2 id="lessonTitle"></h2>
+            <p id="lessonDesc"></p>
+          </div>
+        </div>
+
+        <div class="lessonlayout">
+          <div class="card">
+            <div class="pedagogy-block">
+              <span class="step-badge">1. What are we learning?</span>
+              <p id="lessonWhat"></p>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">2. Why do we need it?</span>
+              <p id="lessonWhy"></p>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">3. Simple explanation</span>
+              <p id="lessonExplain"></p>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">4. Real-life example</span>
+              <div class="analogy-box" id="lessonAnalogy"></div>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">5. Learn with code</span>
+              <div class="code-label">HTML Structure</div>
+              <pre class="code" id="lessonHtmlCode"></pre>
+              <div class="code-label">JavaScript Code</div>
+              <pre class="code" id="lessonCode"></pre>
+              <div class="code-label">Line-by-line explanation</div>
+              <ul id="lessonLineExplain"></ul>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">6. Understand the output</span>
+              <div class="output-preview-box" id="lessonOutput"></div>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">8. Common mistake &amp; how to fix it</span>
+              <div class="mistake-box" id="lessonMistake"></div>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">9. Quick recap</span>
+              <div class="recap-box">
+                <ul id="lessonRecap" style="margin:0"></ul>
+              </div>
+            </div>
+
+            <div class="pedagogy-block">
+              <span class="step-badge">10. Test your understanding</span>
+              <div id="lessonChecks"></div>
+            </div>
+          </div>
+
+          <div class="card sticky-demo">
+            <span class="step-badge">7. Try it yourself</span>
+            <h3>Interactive Demonstration</h3>
+            <p class="muted small" id="lessonTryTask">Click the buttons below to run the DOM code and watch the webpage change live.</p>
+            <div class="stage" id="lessonStage"></div>
+            <div class="controls" id="lessonControls"></div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="small muted">Want to edit this code yourself?</span>
+              <button class="btn secondary" id="openInPlaygroundBtn">Open in Code Playground →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CODE PLAYGROUND -->
+      <section class="page" id="playground">
+        <div class="sectionhead">
+          <div>
+            <h2>Code Playground</h2>
+            <p>Write HTML, CSS, and JavaScript and run your code safely inside the live preview frame.</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn secondary" id="resetEditors">Reset</button>
+            <button class="btn" id="runEditors">▶ Run code</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="playground-guide">
+            <b>Beginner Guide:</b> 1. Create your HTML tags in the <b>HTML</b> box (give elements an <code>id</code> so JavaScript can find them). 2. Add colors or spacing in <b>CSS</b>. 3. Write DOM commands in <b>JavaScript</b>, then click <b>Run code</b>.
+          </div>
+
+          <div class="editorgrid">
+            <div class="editorbox">
+              <label>HTML <span>Structure</span></label>
+              <textarea id="htmlEditor" spellcheck="false"></textarea>
+            </div>
+            <div class="editorbox">
+              <label>CSS <span>Styling</span></label>
+              <textarea id="cssEditor" spellcheck="false"></textarea>
+            </div>
+            <div class="editorbox">
+              <label>JavaScript <span>DOM Control</span></label>
+              <textarea id="jsEditor" spellcheck="false"></textarea>
+            </div>
+          </div>
+
+          <div id="playgroundError" class="pg-error" hidden></div>
+
+          <div class="sectionhead" style="margin-top:18px">
+            <div>
+              <h3 style="margin:0">Live Preview</h3>
+              <p>Your webpage output appears below inside an isolated sandbox.</p>
+            </div>
+          </div>
+          <iframe id="codePreview" class="preview" title="Student code preview" sandbox="allow-scripts"></iframe>
+        </div>
+      </section>
+
+      <!-- CODING CHALLENGES -->
+      <section class="page" id="challenges">
+        <div class="sectionhead">
+          <div>
+            <h2>Coding Challenges</h2>
+            <p>Practice writing DOM code step by step. Read the instructions, try it in the playground, and check the hint or solution only after attempting.</p>
+          </div>
+          <span class="pill">12 PROGRESSIVE TASKS</span>
+        </div>
+        <div id="challengeList"></div>
+      </section>
+
+      <!-- MINI PROJECTS -->
+      <section class="page" id="projects">
+        <div class="sectionhead">
+          <div>
+            <h2>Mini Projects</h2>
+            <p>See how small DOM concepts combine to build real interactive web tools.</p>
+          </div>
+        </div>
+        <div class="projectgrid" id="projectGrid"></div>
+      </section>
+
+      <!-- QUIZZES -->
+      <section class="page" id="quiz">
+        <div class="sectionhead">
+          <div>
+            <h2>Knowledge Check Quiz</h2>
+            <p>Test your understanding of core JavaScript DOM concepts.</p>
+          </div>
+        </div>
+
+        <div class="card" style="max-width:760px">
+          <div class="small muted" style="font-weight:700" id="qCount">QUESTION 1 OF 10</div>
+          <div class="progress" style="margin:8px 0 20px"><div id="qBar"></div></div>
+          <h3 id="qText" style="font-size:18px;margin-bottom:12px"></h3>
+          <div id="qOptions"></div>
+          <div id="qFeedback" class="small" style="font-weight:700;margin-top:12px"></div>
+          <div class="toolbar" style="margin-top:14px">
+            <button class="btn" id="qNext" disabled>Next question →</button>
+            <button class="btn secondary" id="qRetake" hidden>Retake quiz ↻</button>
+          </div>
+          <div id="qScore" style="margin-top:16px;font-weight:700;font-size:16px;color:var(--navy)"></div>
+        </div>
+      </section>
+
+      <!-- MY PROGRESS -->
+      <section class="page" id="progress">
+        <div class="sectionhead">
+          <div>
+            <h2>My Learning Progress</h2>
+            <p>Your progress is automatically saved in this browser on this device.</p>
+          </div>
+          <button class="btn secondary" id="resetProgress">Reset progress</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><small>Lessons Completed</small><strong id="doneCount">0 / 25</strong></div>
+          <div class="stat"><small>Completion Rate</small><strong id="progressPct">0%</strong></div>
+          <div class="stat"><small>Challenges Attempted</small><strong id="challengeDone">0 / 12</strong></div>
+          <div class="stat"><small>Quiz Best Score</small><strong id="bestScore">—</strong></div>
+        </div>
+
+        <div class="card">
+          <h3>Overall Lesson Progress</h3>
+          <p class="small muted" id="currentPositionText" style="margin-bottom:10px"></p>
+          <div class="progress"><div id="allProgress"></div></div>
+          <p class="muted small" id="progressMessage" style="margin-top:10px">Complete a lesson to begin tracking your progress.</p>
+          <div id="progressList" style="margin-top:14px"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>DOM LAB · AI FUTURE LEADERS ACADEMY (AIFLA) · Learn, practice, and build with JavaScript.</footer>
+  </main>
+</div>
+
 <script>
-const lessons=[
-["Selecting elements","Select HTML elements by ID, class, tag, or CSS selector.","The DOM lets JavaScript locate elements in the page. getElementById() selects by ID; querySelector() selects the first match for a CSS selector.","Use # for IDs and . for classes in querySelector().",'const heading = document.getElementById("heading");\\nconst firstPara = document.querySelector("p");',"select"],
-["Change text and HTML","Update the content inside an existing element.","innerText or textContent changes text. innerHTML parses HTML markup, so only use it with trusted content.","Prefer textContent or innerText when inserting ordinary text. Be careful with untrusted HTML.",'document.getElementById("message").textContent =\\n  "Welcome to JavaScript!";',"text"],
-["Change colors and styles","Modify CSS styles directly from JavaScript.","The style property changes inline CSS. CSS names with hyphens become camelCase, such as backgroundColor.","Use CSS classes for larger sets of styles; inline style is great for simple demonstrations.",'const title = document.getElementById("heading");\\ntitle.style.color = "royalblue";\\ntitle.style.fontSize = "36px";',"style"],
-["Click events","Respond to clicks with event listeners.","addEventListener() attaches a function that runs when an event happens, such as click, input, or submit.","Keep behavior in JavaScript rather than adding onclick attributes to HTML.",'button.addEventListener("click", function() {\\n  alert("Button clicked!");\\n});',"events"],
-["Hide and show elements","Control whether elements are visible.","Set display to none to hide an element. Restore its display value to show it again.","visibility:hidden keeps layout space; display:none removes the space.",'message.style.display = "none"; // hide\\nmessage.style.display = "block"; // show',"visibility"],
-["Change images and attributes","Change image sources and HTML attributes.","Elements expose properties such as src and alt. setAttribute() and getAttribute() work with HTML attributes.","Always keep useful alt text on images.",'const photo = document.getElementById("photo");\\nphoto.setAttribute("src", "picture.jpg");\\nphoto.alt = "A landscape";',"image"],
-["Create elements with createElement()","Build new HTML elements using JavaScript.","document.createElement() creates an element in memory. Set its text or attributes, then append it to a parent element so it appears on the page.","Creating an element does not display it until you append or insert it into the document.",'const item = document.createElement("p");\\nitem.textContent = "I was created with JS!";\\ndocument.body.appendChild(item);',"create"],
-["Create multiple elements from arrays","Use arrays and loops to generate lists and cards.","Store data in an array, loop through it with forEach(), create an element for each item, and append each element to a container.","This pattern is used for menus, product cards, student lists, and search results.",'const names = ["Ali", "Sara", "Zain"];\\nconst list = document.getElementById("students");\\nnames.forEach(name => {\\n  const li = document.createElement("li");\\n  li.textContent = name;\\n  list.appendChild(li);\\n});',"array"],
-["Remove elements","Delete elements from the page.","element.remove() removes an element directly. parent.removeChild(child) removes a child through its parent.","Check that the element exists before trying to remove it.",'const note = document.getElementById("note");\\nif (note) note.remove();',"remove"],
-["Add, remove, and toggle classes","Use classList to manage CSS classes.","classList.add() adds a class, remove() removes one, toggle() switches it on or off, and contains() checks for it.","Class-based styling keeps presentation separate from JavaScript logic.",'box.classList.add("active");\\nbox.classList.remove("active");\\nbox.classList.toggle("active");',"classes"],
-["appendChild() vs append()","Insert nodes and text into a parent element.","appendChild() appends one Node and returns that node. append() can append multiple nodes and text strings.","append() is flexible; appendChild() is widely used in beginner examples.",'container.appendChild(newItem);\\ncontainer.append(newItem, "More text");',"append"],
-["prepend()","Insert new content at the beginning of a parent.","prepend() inserts nodes or text before the parent's first child, while append() inserts at the end.","Useful for newest-first feeds and priority lists.",'const first = document.createElement("li");\\nfirst.textContent = "First item";\\nlist.prepend(first);',"prepend"],
-["removeChild()","Remove a child node through its parent.","removeChild(child) removes a specified child and returns the removed node. The child must belong to that parent.","Use parent.removeChild(child) when you already have a reference to the parent.",'const parent = document.getElementById("list");\\nconst child = parent.querySelector("li");\\nif (child) parent.removeChild(child);',"removeChild"],
-["replaceWith()","Replace an element with another element or text.","replaceWith() replaces an element in the DOM with the supplied node or text.","Create the replacement first, then call replaceWith() on the old element.",'const fresh = document.createElement("p");\\nfresh.textContent = "Updated content";\\noldElement.replaceWith(fresh);',"replace"],
-["classList.add()","Apply a CSS class to an element.","classList.add() adds one or more CSS classes without overwriting other classes already on the element.","Try adding multiple classes in one call.",'element.classList.add("highlight", "rounded");',"addclass"],
-["classList.remove()","Remove a CSS class from an element.","classList.remove() removes the named class and leaves other classes untouched.","Removing a class does not delete the element itself.",'element.classList.remove("highlight");',"removeclass"],
-["classList.toggle()","Switch a class on and off.","toggle() adds the class if it is absent and removes it if it is present. It can also accept a force boolean.","A common use is a dark-mode or expanded-menu toggle.",'themeButton.addEventListener("click", () => {\\n  document.body.classList.toggle("dark");\\n});',"toggle"],
-["setAttribute()","Set or update an HTML attribute.","setAttribute(name, value) changes an attribute on an element. Common examples include href, src, title, and alt.","For many standard attributes, properties such as img.src are also available.",'link.setAttribute("href", "https://example.com");\\nlink.setAttribute("target", "_blank");',"setattr"],
-["getAttribute()","Read an element's HTML attribute.","getAttribute() returns the value of an attribute, or null if the attribute is not present.","Useful for reading data-* attributes and links.",'const destination = link.getAttribute("href");\\nconsole.log(destination);',"getattr"],
-["More event types","Listen for input, change, mouse, and keyboard events.","The same addEventListener() method handles many event types. input fires as a field changes; submit fires when a form is submitted.","For forms, call event.preventDefault() when you want to handle submission with JavaScript.",'search.addEventListener("input", event => {\\n  console.log(event.target.value);\\n});',"eventtypes"],
-["Read input values","Get values typed into input fields.","Input elements expose a value property. Read it when a button is clicked or when the input event fires.","The value is usually a string, even when the input looks numeric.",'const name = document.getElementById("name").value;\\nresult.textContent = "Hello " + name;',"input"],
-["Handle form submission","Validate and process form data in the browser.","Listen for the submit event on a form. preventDefault() stops the browser's default page reload so you can show feedback.","Use HTML validation attributes such as required and type=email where appropriate.",'form.addEventListener("submit", event => {\\n  event.preventDefault();\\n  output.textContent = "Form submitted!";\\n});',"form"],
-["DocumentFragment","Prepare many elements before inserting them.","A DocumentFragment is a lightweight container. Build many nodes inside it, then append the fragment to the page in one operation.","It can make DOM-building code cleaner when generating many items.",'const fragment = document.createDocumentFragment();\\nitems.forEach(value => {\\n  const li = document.createElement("li");\\n  li.textContent = value;\\n  fragment.appendChild(li);\\n});\\nlist.appendChild(fragment);',"fragment"],
-["Event delegation","Handle events from many child elements with one listener.","Attach a listener to a common parent and inspect event.target to find which child was clicked. This also works for children added later.","Use closest() to find the intended matching child safely.",'list.addEventListener("click", event => {\\n  const item = event.target.closest("li");\\n  if (item) item.classList.toggle("done");\\n});',"delegation"],
-["Build a dynamic table","Generate rows and cells from an array of objects.","Loop over records, create tr and td elements, fill their text, and append them to a tbody.","Use textContent for data values rather than building HTML strings from untrusted data.",'students.forEach(student => {\\n  const row = document.createElement("tr");\\n  const cell = document.createElement("td");\\n  cell.textContent = student.name;\\n  row.appendChild(cell);\\n  tbody.appendChild(row);\\n});',"table"]
+const categories = [
+  { id: "all", name: "All Lessons (25)" },
+  { id: "fundamentals", name: "DOM Fundamentals & Selecting" },
+  { id: "content", name: "Changing Content & Styles" },
+  { id: "attributes", name: "Working with Attributes & Classes" },
+  { id: "elements", name: "Creating & Removing Elements" },
+  { id: "events", name: "Events, Forms & Advanced DOM" }
 ];
-const demos={
-select:{html:'<div><h2 id="demoHeading">Select this heading</h2><p class="demoPara">Or select this paragraph.</p></div>',buttons:[["Select heading",()=>{document.querySelector("#demoHeading").style.outline="3px solid #315efb"}],["Select paragraph",()=>{document.querySelector(".demoPara").style.outline="3px solid #0b956d"}]]},
-text:{html:'<div><h2 id="demoHeading">Original heading</h2><p id="demoPara">Original paragraph text.</p></div>',buttons:[["Change heading",()=>document.querySelector("#demoHeading").textContent="DOM is powerful!"],["Change paragraph",()=>document.querySelector("#demoPara").innerText="You updated this paragraph."]]},
-style:{html:'<div><h2 id="demoHeading">Style this heading</h2><p>Choose a color.</p></div>',buttons:["crimson","royalblue","seagreen","rebeccapurple"].map(c=>[c,()=>document.querySelector("#demoHeading").style.color=c]).concat([["Bigger text",()=>document.querySelector("#demoHeading").style.fontSize="32px"]])},
-events:{html:'<div><h2 id="eventHeading">Waiting for a click...</h2><button id="eventBtn">Click me</button></div>',buttons:[["Trigger click event",()=>document.querySelector("#eventBtn").click()]],init:()=>document.querySelector("#eventBtn").addEventListener("click",()=>{document.querySelector("#eventHeading").textContent="Event received!";document.querySelector("#eventHeading").style.color="#0b956d"})},
-visibility:{html:'<div><h2 id="visHeading">Now you see me!</h2></div>',buttons:[["Hide",()=>document.querySelector("#visHeading").style.display="none"],["Show",()=>document.querySelector("#visHeading").style.display="block"]]},
-image:{html:'<div><img id="demoImg" alt="Sample landscape" src="https://picsum.photos/id/1015/230/110" style="width:230px;height:110px;object-fit:cover;border-radius:9px"><p>Change the image.</p></div>',buttons:[["Mountain",()=>document.querySelector("#demoImg").src="https://picsum.photos/id/1015/230/110"],["Forest",()=>document.querySelector("#demoImg").src="https://picsum.photos/id/1018/230/110"],["Sea",()=>document.querySelector("#demoImg").src="https://picsum.photos/id/1016/230/110"]]},
-create:{html:'<div><h2>Element creator</h2><div id="createdArea"></div></div>',buttons:[["Create paragraph",()=>{let p=document.createElement("p");p.textContent="I was created with createElement()";document.querySelector("#createdArea").appendChild(p)}],["Create heading",()=>{let h=document.createElement("h3");h.textContent="New heading!";document.querySelector("#createdArea").append(h)}]]},
-array:{html:'<div><h3>Student names</h3><ul id="studentDemo"></ul></div>',buttons:[["Generate from array",()=>{let names=["Ali","Sara","Zain","Ayesha"];let list=document.querySelector("#studentDemo");list.innerHTML="";names.forEach(name=>{let li=document.createElement("li");li.textContent=name;list.appendChild(li)})}]]},
-remove:{html:'<div><h3>Removable notes</h3><p class="note">Note one</p><p class="note">Note two</p><p class="note">Note three</p></div>',buttons:[["Remove first note",()=>document.querySelector(".note")?.remove()],["Remove all notes",()=>document.querySelectorAll(".note").forEach(n=>n.remove())]]},
-classes:{html:'<div><div id="classBox" style="padding:18px;border-radius:8px;background:#e8edff">Watch my class change</div></div>',buttons:[["Add highlight",()=>document.querySelector("#classBox").classList.add("highlight")],["Remove highlight",()=>document.querySelector("#classBox").classList.remove("highlight")],["Toggle round",()=>document.querySelector("#classBox").classList.toggle("round")]],init:()=>{let s=document.createElement("style");s.textContent=".highlight{background:#fff0a8!important;color:#754d00}.round{border-radius:30px!important}";document.head.append(s)}},
-append:{html:'<div><ul id="appendList"><li>Existing item</li></ul></div>',buttons:[["appendChild",()=>{let li=document.createElement("li");li.textContent="Added at end";document.querySelector("#appendList").appendChild(li)}],["append text",()=>document.querySelector("#appendList").append(" — appended text")]]},
-prepend:{html:'<div><ul id="prependList"><li>Current first item</li><li>Another item</li></ul></div>',buttons:[["Prepend new item",()=>{let li=document.createElement("li");li.textContent="I am now first";document.querySelector("#prependList").prepend(li)}]]},
-removeChild:{html:'<div><ul id="removeChildList"><li>Child A</li><li>Child B</li><li>Child C</li></ul></div>',buttons:[["Remove first child",()=>{let p=document.querySelector("#removeChildList"),c=p.firstElementChild;if(c)p.removeChild(c)}]]},
-replace:{html:'<div><p id="oldNode">This paragraph will be replaced.</p></div>',buttons:[["Replace paragraph",()=>{let n=document.createElement("h3");n.textContent="Replacement element!";document.querySelector("#oldNode").replaceWith(n);n.id="oldNode"}]]},
-addclass:{html:'<div><div id="acBox" style="padding:16px">Add a CSS class to me</div></div>',buttons:[["Add highlight class",()=>document.querySelector("#acBox").classList.add("highlight")]]},
-removeclass:{html:'<div><div id="rcBox" class="highlight" style="padding:16px">Remove my highlight class</div></div>',buttons:[["Remove class",()=>document.querySelector("#rcBox").classList.remove("highlight")]],init:()=>{let s=document.createElement("style");s.textContent=".highlight{background:#fff0a8;color:#754d00}";document.head.append(s)}},
-toggle:{html:'<div><div id="toggleBox" style="padding:16px;background:#e8edff;border-radius:8px">Toggle my style</div></div>',buttons:[["Toggle dark class",()=>document.querySelector("#toggleBox").classList.toggle("darkDemo")]],init:()=>{let s=document.createElement("style");s.textContent=".darkDemo{background:#172033!important;color:white}";document.head.append(s)}},
-setattr:{html:'<div><a id="demoLink" href="#" target="_self">Sample link</a></div>',buttons:[["Set link destination",()=>{let a=document.querySelector("#demoLink");a.setAttribute("href","https://example.com");a.setAttribute("target","_blank");a.textContent="Link now points to example.com"}]]},
-getattr:{html:'<div><img id="attributeImage" alt="Sample image" src="https://picsum.photos/id/1015/140/80" style="width:140px;border-radius:8px"><p id="attributeOutput">Click to read src attribute.</p></div>',buttons:[["Get src attribute",()=>document.querySelector("#attributeOutput").textContent=document.querySelector("#attributeImage").getAttribute("src")]]},
-eventtypes:{html:'<div><input id="eventInput" placeholder="Type something..." class="field"><p id="eventOutput">Waiting for input...</p></div>',buttons:[["Focus input",()=>document.querySelector("#eventInput").focus()]],init:()=>document.querySelector("#eventInput").addEventListener("input",e=>document.querySelector("#eventOutput").textContent="You typed: "+e.target.value)},
-input:{html:'<div><input id="nameInput" class="field" placeholder="Enter your name"><p id="nameOutput">Your greeting will appear here.</p></div>',buttons:[["Read input value",()=>document.querySelector("#nameOutput").textContent="Hello, "+(document.querySelector("#nameInput").value||"student")+"!"]]},
-form:{html:'<form id="demoForm"><input id="formName" class="field" placeholder="Your name" required><button class="btn" style="margin-top:8px">Submit form</button><p id="formOutput"></p></form>',buttons:[],init:()=>document.querySelector("#demoForm").addEventListener("submit",e=>{e.preventDefault();document.querySelector("#formOutput").textContent="Thanks, "+document.querySelector("#formName").value+"! Form handled by JS."})},
-fragment:{html:'<div><ul id="fragmentList"></ul></div>',buttons:[["Build list with fragment",()=>{let f=document.createDocumentFragment();["HTML","CSS","JavaScript","DOM"].forEach(x=>{let li=document.createElement("li");li.textContent=x;f.appendChild(li)});document.querySelector("#fragmentList").replaceChildren(f)}]]},
-delegation:{html:'<div><p>Click any item to mark it complete.</p><ul id="delegateList"><li>Learn selectors</li><li>Create elements</li><li>Handle events</li></ul></div>',buttons:[],init:()=>document.querySelector("#delegateList").addEventListener("click",e=>{if(e.target.tagName==="LI")e.target.classList.toggle("doneDemo")}),},
-table:{html:'<div><table style="margin:auto;border-collapse:collapse" id="demoTable"><thead><tr><th>Name</th><th>Course</th></tr></thead><tbody></tbody></table></div>',buttons:[["Generate table",()=>{let data=[{name:"Ali",course:"JavaScript"},{name:"Sara",course:"Python"},{name:"Zain",course:"Web Design"}],body=document.querySelector("#demoTable tbody");body.innerHTML="";data.forEach(x=>{let tr=document.createElement("tr");[x.name,x.course].forEach(v=>{let td=document.createElement("td");td.textContent=v;td.style.padding="5px 12px";tr.appendChild(td)});body.appendChild(tr)})}]]}
+
+const lessons = [
+  {
+    title: "Selecting elements",
+    category: "fundamentals",
+    level: "BEGINNER",
+    icon: "🔎",
+    demoKey: "select",
+    summary: "Find HTML elements on a webpage using their ID, class, or tag name.",
+    what: "In this lesson, you will learn how to find and select specific HTML elements on your webpage using JavaScript. Before you can change a heading, button, or paragraph, JavaScript needs to locate it.",
+    why: "Webpages contain dozens of headings, paragraphs, buttons, and images. Selecting lets JavaScript target the exact element you want to update without touching anything else.",
+    explain: "The DOM (Document Object Model) represents your webpage so JavaScript can read and control it. Think of document as your whole webpage. You use document.getElementById() to find an element by its unique id, or document.querySelector() to find the first element that matches a CSS selector.",
+    analogy: "Imagine your webpage is a house. HTML builds the rooms, doors, and windows. If you want to paint the front door, you first have to walk up to the right door. Selecting an element is how JavaScript walks up to the exact HTML tag you want to control.",
+    htmlCode: '<h1 id="demoHeading">Welcome</h1>\n<p class="demoPara">First paragraph</p>',
+    code: 'const heading = document.getElementById("demoHeading");\nconst firstPara = document.querySelector(".demoPara");',
+    lines: [
+      "const heading creates a variable named heading to store the element we find.",
+      "document means the entire webpage loaded in the browser.",
+      'getElementById("demoHeading") searches the page for the tag with id="demoHeading". Quotation marks tell JavaScript this is text.',
+      'querySelector(".demoPara") uses a dot (.) to find the first element with class="demoPara".'
+    ],
+    output: "JavaScript finds the <h1> and <p> elements and stores them inside variables. In the live demo, clicking the buttons adds a colored outline around the selected element.",
+    tryTask: "Click 'Select heading' and 'Select paragraph' to see JavaScript locate each element and highlight it.",
+    mistake: "<b>Common Mistake:</b> Writing <code>document.getElementById(\"#heading\")</code> with a <code>#</code> symbol. <b>Fix:</b> Never put <code>#</code> inside <code>getElementById()</code>—just pass the ID name <code>\"heading\"</code>. Only use <code>#</code> inside <code>querySelector(\"#heading\")</code>.",
+    recap: [
+      "document represents the entire webpage.",
+      "getElementById(\"idName\") finds one element using its id.",
+      "querySelector(\"selector\") finds the first element matching a CSS selector (#id, .class, or tag).",
+      "Always store selected elements in a const variable so you can reuse them easily."
+    ],
+    checks: [
+      { q: "Which method finds an element using its id attribute?", opts: ["getElementById()", "getClass()", "selectTag()"], ans: 0 },
+      { q: "Which symbol do you put before a class name inside querySelector()?", opts: ["#", ".", "@"], ans: 1 }
+    ]
+  },
+  {
+    title: "Change text and HTML",
+    category: "content",
+    level: "BEGINNER",
+    icon: "✍️",
+    demoKey: "text",
+    summary: "Update the text or HTML markup inside an existing element.",
+    what: "You will learn how to change the words displayed inside headings, paragraphs, buttons, and spans using JavaScript.",
+    why: "Websites constantly update text—such as showing a user's name after login, updating a shopping cart count, or displaying a success message.",
+    explain: "Once you select an HTML element, you can change its text using the textContent or innerText property. The equals sign (=) assigns new text to that element. If you need to insert actual HTML tags inside an element, you can use innerHTML, though textContent is safer and faster for plain text.",
+    analogy: "Think of an HTML paragraph like a whiteboard on a classroom wall. Selecting the element walks up to the board, and setting textContent erases the old writing and writes a brand-new message.",
+    htmlCode: '<h2 id="message">Original heading</h2>',
+    code: 'const msg = document.getElementById("message");\nmsg.textContent = "Welcome to JavaScript!";',
+    lines: [
+      'document.getElementById("message") locates the <h2> element.',
+      ".textContent accesses the plain text inside that element.",
+      '= assigns a new value to the right side.',
+      '"Welcome to JavaScript!" is the new string of text placed inside the heading.'
+    ],
+    output: "The heading on the webpage immediately changes from 'Original heading' to 'Welcome to JavaScript!' without reloading the page.",
+    tryTask: "Click 'Change heading' and 'Change paragraph' in the demo to watch the text update live.",
+    mistake: "<b>Common Mistake:</b> Writing <code>msg.textContent(\"Hello\")</code> with parentheses as if it were a function. <b>Fix:</b> <code>textContent</code> is a property, not a function—always use an equals sign: <code>msg.textContent = \"Hello\"</code>.",
+    recap: [
+      "Use element.textContent = \"New text\" to update plain text.",
+      "textContent is a property, so use = rather than parentheses ().",
+      "Use innerHTML only when you intentionally need to insert trusted HTML tags."
+    ],
+    checks: [
+      { q: "Which property safely updates plain text inside an element?", opts: ["textContent", "fontSize", "href"], ans: 0 },
+      { q: "How do you assign new text to textContent?", opts: ["el.textContent('Hi')", "el.textContent = 'Hi'", "el.textContent == 'Hi'"], ans: 1 }
+    ]
+  },
+  {
+    title: "Change colors and styles",
+    category: "content",
+    level: "BEGINNER",
+    icon: "🎨",
+    demoKey: "style",
+    summary: "Change element colors, font sizes, and CSS properties directly from JavaScript.",
+    what: "You will learn how to change the visual appearance of HTML elements—like text color, background color, and font size—using JavaScript.",
+    why: "Changing styles dynamically lets you highlight active tabs, turn error messages red, or customize themes when a user clicks a button.",
+    explain: "Every HTML element has a style property. Inside style, you can set any CSS property. When a CSS property has a hyphen in CSS (like background-color or font-size), JavaScript removes the hyphen and capitalizes the next letter (backgroundColor, fontSize). This naming style is called camelCase.",
+    analogy: "Imagine HTML elements are plain wooden blocks. CSS is the paint you put on them initially, and element.style is a paintbrush JavaScript can pick up at any moment to repaint a block.",
+    htmlCode: '<h2 id="heading">Style this heading</h2>',
+    code: 'const title = document.getElementById("heading");\ntitle.style.color = "royalblue";\ntitle.style.fontSize = "32px";',
+    lines: [
+      'const title selects the <h2> element with id="heading".',
+      'title.style.color = "royalblue" sets the CSS text color to royalblue.',
+      'title.style.fontSize = "32px" changes the text size. Notice fontSize uses a capital S instead of a hyphen, and "32px" is in quotes.'
+    ],
+    output: "The heading turns royal blue and increases in size to 32 pixels.",
+    tryTask: "Click the color buttons and 'Bigger text' in the demo to restyle the heading live.",
+    mistake: "<b>Common Mistake:</b> Writing <code>title.style.background-color = \"yellow\"</code> with a hyphen. <b>Fix:</b> JavaScript treats a hyphen as a minus sign. Always use camelCase: <code>title.style.backgroundColor = \"yellow\"</code>.",
+    recap: [
+      "Use element.style.propertyName to change inline CSS styles.",
+      "Convert hyphenated CSS names to camelCase (e.g., backgroundColor, fontSize).",
+      "Always wrap CSS values like colors and pixel sizes in quotation marks."
+    ],
+    checks: [
+      { q: "How is CSS background-color written in JavaScript style?", opts: ["style.background-color", "style.backgroundColor", "style.bgcolor"], ans: 1 },
+      { q: "Which value format is valid for title.style.fontSize?", opts: ["32", '"32px"', "fontSize(32)"], ans: 1 }
+    ]
+  },
+  {
+    title: "Click events",
+    category: "events",
+    level: "BEGINNER",
+    icon: "🖱️",
+    demoKey: "events",
+    summary: "Run JavaScript code automatically whenever a user clicks a button or element.",
+    what: "You will learn how to make buttons and elements respond when a user clicks on them using addEventListener().",
+    why: "A webpage is static until it reacts to the user. Click events power every button on the web—from 'Like' buttons to 'Submit' and 'Buy Now' buttons.",
+    explain: "An event is an action that happens on the webpage, such as a user clicking a mouse button. The addEventListener() method tells an element to wait for a specific event (like \"click\") and run a function as soon as it happens.",
+    analogy: "Think of addEventListener() like a doorbell wired to a chime. Pressing the button is the 'click' event, and the chime ringing is the JavaScript function that runs in response.",
+    htmlCode: '<h2 id="eventHeading">Waiting for a click...</h2>\n<button id="eventBtn">Click me</button>',
+    code: 'const btn = document.getElementById("eventBtn");\nbtn.addEventListener("click", function() {\n  document.getElementById("eventHeading").textContent = "Event received!";\n});',
+    lines: [
+      'const btn selects the button with id="eventBtn".',
+      'btn.addEventListener("click", ...) tells the button to listen for a mouse click.',
+      "function() { ... } is the block of instructions that runs only when the button is clicked.",
+      'Inside the function, textContent updates the heading to "Event received!".'
+    ],
+    output: "Nothing happens until the button is clicked. As soon as you click 'Click me', the heading text changes and turns green.",
+    tryTask: "Click 'Click me' directly inside the stage (or 'Trigger click event') to fire the click listener.",
+    mistake: "<b>Common Mistake:</b> Calling the function immediately inside addEventListener, like <code>btn.addEventListener(\"click\", sayHi())</code> with parentheses. <b>Fix:</b> Pass the function name without parentheses <code>sayHi</code> or wrap your code in <code>function() { ... }</code> so it waits for the click.",
+    recap: [
+      "Events are user actions like clicks, typing, or form submissions.",
+      "element.addEventListener(\"click\", function() { ... }) runs code when clicked.",
+      "Keep event listeners in JavaScript rather than mixing onclick into HTML."
+    ],
+    checks: [
+      { q: "Which method attaches a click handler to a button?", opts: ["addEventListener()", "onClickListener()", "watchClick()"], ans: 0 },
+      { q: "When does the function inside addEventListener('click', fn) run?", opts: ["Immediately on page load", "When the user clicks the element", "Only when the page closes"], ans: 1 }
+    ]
+  },
+  {
+    title: "Hide and show elements",
+    category: "content",
+    level: "BEGINNER",
+    icon: "👁️",
+    demoKey: "visibility",
+    summary: "Make elements disappear or reappear on the webpage using CSS display.",
+    what: "You will learn how to hide elements from view and bring them back whenever needed using JavaScript.",
+    why: "Interactive websites regularly hide and show elements—such as mobile navigation menus, dropdowns, password hints, and popup modals.",
+    explain: "Every visible HTML element has a CSS display property. Setting element.style.display = \"none\" hides the element completely and removes the space it occupied. Setting it back to \"block\" (or \"inline\" / \"flex\") makes it visible again.",
+    analogy: "Hiding an element with display = \"none\" is like folding up a collapsible chair and putting it in a closet—it disappears and frees up floor space until you bring it back out.",
+    htmlCode: '<h2 id="visHeading">Now you see me!</h2>',
+    code: 'const heading = document.getElementById("visHeading");\nheading.style.display = "none";  // Hides the heading\nheading.style.display = "block"; // Shows the heading again',
+    lines: [
+      'const heading selects the <h2> element.',
+      'heading.style.display = "none" hides the element completely.',
+      'heading.style.display = "block" restores the element so the user can see it again.'
+    ],
+    output: "Clicking 'Hide' makes the heading vanish. Clicking 'Show' brings the heading right back.",
+    tryTask: "Click 'Hide' and 'Show' in the demo to toggle the heading's visibility.",
+    mistake: "<b>Common Mistake:</b> Writing <code>heading.style.display = none</code> without quotes around <code>none</code>. <b>Fix:</b> CSS values in JavaScript must be strings in quotes: <code>\"none\"</code> and <code>\"block\"</code>.",
+    recap: [
+      'element.style.display = "none" hides an element and collapses its space.',
+      'element.style.display = "block" makes a hidden block element visible again.',
+      "Always wrap \"none\" and \"block\" in quotation marks."
+    ],
+    checks: [
+      { q: "Which display value hides an element completely?", opts: ['"hidden"', '"none"', '"off"'], ans: 1 },
+      { q: "Which display value restores a hidden heading?", opts: ['"block"', '"show"', '"visible"'], ans: 0 }
+    ]
+  },
+  {
+    title: "Change images and attributes",
+    category: "attributes",
+    level: "BEGINNER",
+    icon: "🖼️",
+    demoKey: "image",
+    summary: "Swap image sources and update HTML attributes dynamically.",
+    what: "You will learn how to change an image's picture (src) and description (alt) using JavaScript.",
+    why: "Product photo galleries, profile avatars, and theme icons all work by swapping an <img> tag's src attribute when a user clicks a button.",
+    explain: "HTML tags have attributes inside their opening tag, such as src and alt on an <img> tag. In JavaScript, you can update an image directly using photo.src = \"new.jpg\" or by calling photo.setAttribute(\"src\", \"new.jpg\").",
+    analogy: "Think of an <img> tag as a picture frame on a wall. The src attribute is the photograph inside the frame. Changing src swaps the photo without replacing the frame itself.",
+    htmlCode: '<img id="demoImg" src="mountain.jpg" alt="Sample landscape">',
+    code: 'const photo = document.getElementById("demoImg");\nphoto.setAttribute("src", "forest.jpg");\nphoto.alt = "A green forest";',
+    lines: [
+      'const photo selects the <img> element by its id.',
+      'photo.setAttribute("src", "forest.jpg") updates the image file path.',
+      'photo.alt = "A green forest" updates the accessible description of the image.'
+    ],
+    output: "The displayed picture switches immediately from the mountain landscape to the forest image.",
+    tryTask: "Click 'Mountain', 'Forest', and 'Sea' in the demo to swap the image src dynamically.",
+    mistake: "<b>Common Mistake:</b> Trying to use <code>textContent</code> on an <code>&lt;img&gt;</code> tag. <b>Fix:</b> Images don't have inner text; always change their <code>src</code> and <code>alt</code> attributes instead.",
+    recap: [
+      "Images display files based on their src attribute.",
+      "Change images with img.src = \"...\" or img.setAttribute(\"src\", \"...\").",
+      "Always update the alt attribute so screen readers describe the new image."
+    ],
+    checks: [
+      { q: "Which attribute controls which picture an <img> tag displays?", opts: ["href", "src", "textContent"], ans: 1 },
+      { q: "Why should you also update the alt attribute?", opts: ["To describe the image for accessibility", "To resize the image", "To center the image"], ans: 0 }
+    ]
+  },
+  {
+    title: "Create elements with createElement()",
+    category: "elements",
+    level: "PRACTICE",
+    icon: "➕",
+    demoKey: "create",
+    summary: "Build brand-new HTML elements from scratch using JavaScript.",
+    what: "You will learn how to create new HTML elements (like paragraphs, headings, or list items) in JavaScript and add them to your webpage.",
+    why: "Whenever you post a comment, add a task to a to-do list, or receive a new chat message, JavaScript creates new HTML elements on the fly.",
+    explain: "Creating a new element takes two steps. First, document.createElement(\"tag\") builds the element in the browser's memory. Second, parent.appendChild(newElement) places it inside an existing container on the page so users can see it.",
+    analogy: "Using document.createElement() is like building a new LEGO brick at your desk. Until you snap it onto your LEGO house using appendChild(), it isn't part of the building yet.",
+    htmlCode: '<div id="createdArea"></div>',
+    code: 'const item = document.createElement("p");\nitem.textContent = "I was created with JS!";\ndocument.getElementById("createdArea").appendChild(item);',
+    lines: [
+      'document.createElement("p") creates a brand-new <p> element in memory.',
+      'item.textContent = "I was created with JS!" puts text inside the new paragraph.',
+      'document.getElementById("createdArea") finds the container div on the page.',
+      ".appendChild(item) inserts the new paragraph inside that container so it becomes visible."
+    ],
+    output: "A new paragraph appears inside the stage area every time you click the button.",
+    tryTask: "Click 'Create paragraph' and 'Create heading' to dynamically generate new HTML elements.",
+    mistake: "<b>Common Mistake:</b> Calling <code>document.createElement(\"p\")</code> and forgetting to append it. <b>Fix:</b> Created elements stay invisible in memory until you attach them with <code>appendChild()</code> or <code>append()</code>.",
+    recap: [
+      "Step 1: Create the element with document.createElement(\"tagName\").",
+      "Step 2: Add text or styles to the new element.",
+      "Step 3: Attach it to a parent on the page with parent.appendChild(element)."
+    ],
+    checks: [
+      { q: "What does document.createElement('li') do?", opts: ["Creates a new <li> in memory", "Deletes all <li> tags", "Selects an existing <li>"], ans: 0 },
+      { q: "Why won't a newly created element show up right away?", opts: ["It must be appended to a parent element first", "It needs a CSS border", "It only works in Safari"], ans: 0 }
+    ]
+  },
+  {
+    title: "Create multiple elements from arrays",
+    category: "elements",
+    level: "PRACTICE",
+    icon: "📚",
+    demoKey: "array",
+    summary: "Loop through a JavaScript array to generate a list of HTML elements automatically.",
+    what: "You will learn how to combine JavaScript arrays with forEach() and createElement() to build whole lists from data.",
+    why: "Real websites store products, student names, and menu links in arrays. Looping through an array lets 6 lines of JavaScript render 10 or 10,000 items automatically.",
+    explain: "An array holds a list of values inside square brackets [ ]. The forEach() method runs a function once for every item in the array. Inside that function, we create a new <li>, set its text to the current item, and append it to a <ul> list.",
+    analogy: "Think of an array as a stack of index cards with student names, and forEach() as an assembly line that prints a name badge for each card and pins it to a board.",
+    htmlCode: '<ul id="studentDemo"></ul>',
+    code: 'const names = ["Ali", "Sara", "Zain"];\nconst list = document.getElementById("studentDemo");\nnames.forEach(name => {\n  const li = document.createElement("li");\n  li.textContent = name;\n  list.appendChild(li);\n});',
+    lines: [
+      'const names = ["Ali", "Sara", "Zain"] creates an array of three strings.',
+      'const list selects the empty <ul> list on the webpage.',
+      "names.forEach(name => { ... }) loops through each name one by one.",
+      'Inside the loop, document.createElement("li") creates a list item, sets its text to name, and appends it to list.'
+    ],
+    output: "Three bulleted list items—Ali, Sara, and Zain—appear inside the <ul> list.",
+    tryTask: "Click 'Generate from array' in the demo to build a student list from an array.",
+    mistake: "<b>Common Mistake:</b> Creating the <code>&lt;li&gt;</code> outside the <code>forEach()</code> loop. <b>Fix:</b> Always put <code>document.createElement(\"li\")</code> <i>inside</i> the loop so each array item gets its own separate element.",
+    recap: [
+      "Arrays store lists of data inside square brackets [ ].",
+      "array.forEach(...) repeats code for each item in the array.",
+      "Create and append a new element inside the loop for each item."
+    ],
+    checks: [
+      { q: "Which array method runs a function for each item in an array?", opts: ["forEach()", "getElementById()", "createElement()"], ans: 0 },
+      { q: "Where should document.createElement('li') be placed when rendering an array?", opts: ["Inside the forEach loop", "Before the array", "Inside CSS"], ans: 0 }
+    ]
+  },
+  {
+    title: "Remove elements",
+    category: "elements",
+    level: "PRACTICE",
+    icon: "🗑️",
+    demoKey: "remove",
+    summary: "Delete unwanted elements from the webpage using remove().",
+    what: "You will learn how to completely delete an HTML element from the DOM using JavaScript.",
+    why: "Users expect to be able to dismiss alert banners, delete tasks from a to-do list, or remove items from a shopping cart.",
+    explain: "Once you select an HTML element, calling element.remove() deletes it from the webpage immediately. Before calling remove(), it is good practice to check if the element exists (using an if statement or optional chaining ?.) so your code never crashes if the element was already removed.",
+    analogy: "If createElement() builds a LEGO brick and snaps it onto your house, element.remove() pulls that brick right off the house and throws it away.",
+    htmlCode: '<p class="note">Note one</p>\n<p class="note">Note two</p>',
+    code: 'const note = document.querySelector(".note");\nif (note) {\n  note.remove();\n}',
+    lines: [
+      'document.querySelector(".note") finds the first element with class="note".',
+      "if (note) checks that a matching element actually exists on the page.",
+      "note.remove() deletes that element from the DOM."
+    ],
+    output: "The first note paragraph disappears from the page each time you click 'Remove first note'.",
+    tryTask: "Click 'Remove first note' one by one, or click 'Remove all notes' to clear them all.",
+    mistake: "<b>Common Mistake:</b> Calling <code>note.remove()</code> when <code>note</code> is <code>null</code> (already deleted), causing a TypeError. <b>Fix:</b> Always check <code>if (note) note.remove()</code> or use <code>note?.remove()</code>.",
+    recap: [
+      "element.remove() deletes an element directly from the webpage.",
+      "Use if (element) or element?.remove() to safely avoid errors if the element is missing.",
+      "Use querySelectorAll() with forEach() to remove multiple matching elements."
+    ],
+    checks: [
+      { q: "Which method removes a selected element directly from the page?", opts: ["element.remove()", "element.hide()", "element.delete()"], ans: 0 },
+      { q: "Why should we write if (note) before note.remove()?", opts: ["To prevent an error if the element does not exist", "To make it run faster", "To change its color"], ans: 0 }
+    ]
+  },
+  {
+    title: "Add, remove, and toggle classes",
+    category: "attributes",
+    level: "PRACTICE",
+    icon: "🎭",
+    demoKey: "classes",
+    summary: "Control CSS classes cleanly using the classList property.",
+    what: "You will learn how to add, remove, and toggle CSS classes on an element using classList.",
+    why: "Instead of changing 10 inline styles one by one in JavaScript, professional developers write a CSS class and let JavaScript turn that class on or off.",
+    explain: "Every element has a classList object with helpful methods: classList.add(\"name\") adds a class, classList.remove(\"name\") removes it, and classList.toggle(\"name\") adds it if missing or removes it if already present.",
+    analogy: "Think of CSS classes like badges pinned to a jacket. classList.add() pins a badge on, classList.remove() unpins it, and classList.toggle() flips it on or off with each press.",
+    htmlCode: '<div id="classBox">Watch my class change</div>',
+    code: 'const box = document.getElementById("classBox");\nbox.classList.add("highlight");\nbox.classList.remove("highlight");\nbox.classList.toggle("round");',
+    lines: [
+      'const box selects the <div> with id="classBox".',
+      'box.classList.add("highlight") attaches the CSS class "highlight" to the box.',
+      'box.classList.remove("highlight") removes that CSS class.',
+      'box.classList.toggle("round") switches the "round" class on if off, and off if on.'
+    ],
+    output: "Adding 'highlight' turns the box warm yellow; 'Toggle round' switches its corners between square and pill-shaped.",
+    tryTask: "Test all three buttons in the demo to see add(), remove(), and toggle() in action.",
+    mistake: "<b>Common Mistake:</b> Writing <code>box.classList.add(\".highlight\")</code> with a leading dot. <b>Fix:</b> Never put a dot inside <code>classList</code> methods—just write the class name <code>\"highlight\"</code>.",
+    recap: [
+      "classList lets JavaScript manage CSS classes cleanly.",
+      "Use add(), remove(), and toggle() without a leading dot (.).",
+      "Using CSS classes keeps styling in CSS and behavior in JavaScript."
+    ],
+    checks: [
+      { q: "Should you include a dot (.) inside classList.add()?", opts: ["No, pass just the class name", "Yes, always", "Only for IDs"], ans: 0 },
+      { q: "Which method switches a class on and off automatically?", opts: ["classList.toggle()", "classList.switch()", "classList.flip()"], ans: 0 }
+    ]
+  },
+  {
+    title: "appendChild() vs append()",
+    category: "elements",
+    level: "PRACTICE",
+    icon: "📌",
+    demoKey: "append",
+    summary: "Understand the difference between appendChild() and append() when inserting content.",
+    what: "You will learn two ways to insert new content at the end of a parent element—appendChild() and append()—and when to use each one.",
+    why: "You will see both methods in JavaScript tutorials and codebases. Knowing the difference helps you insert plain text or multiple elements effortlessly.",
+    explain: "Both methods place new content at the end (bottom) of a parent element. appendChild(node) accepts only one HTML element node at a time. append(...) is newer and more flexible: it can insert multiple elements AND plain text strings in a single call.",
+    analogy: "Think of appendChild() as a single-item shopping bag that only holds one boxed item. Think of append() as a large tote bag that can carry several items plus loose notes all at once.",
+    htmlCode: '<ul id="appendList">\n  <li>Existing item</li>\n</ul>',
+    code: 'const list = document.getElementById("appendList");\nconst li = document.createElement("li");\nli.textContent = "Added at end";\nlist.appendChild(li);\nlist.append(" — appended text");',
+    lines: [
+      "const list selects the <ul> container.",
+      'document.createElement("li") builds a new list item.',
+      "list.appendChild(li) inserts that single <li> element at the end of the list.",
+      'list.append(" — appended text") inserts a plain text string directly without needing a wrapper element.'
+    ],
+    output: "First, a new bullet item is added at the end of the list. Clicking 'append text' adds plain text directly after it.",
+    tryTask: "Click both buttons in the demo to compare appendChild() and append().",
+    mistake: "<b>Common Mistake:</b> Passing plain text to <code>appendChild(\"Hello\")</code>, which throws an error because <code>appendChild</code> only accepts DOM nodes. <b>Fix:</b> Use <code>append(\"Hello\")</code> when inserting text strings directly.",
+    recap: [
+      "Both appendChild() and append() add content to the end of a parent element.",
+      "appendChild() accepts only one element node.",
+      "append() accepts multiple nodes and plain text strings."
+    ],
+    checks: [
+      { q: "Which method allows you to insert a plain text string directly?", opts: ["append()", "appendChild()", "createElement()"], ans: 0 },
+      { q: "Where do append() and appendChild() insert new items?", opts: ["At the end of the parent", "At the very top of the page", "Before the parent"], ans: 0 }
+    ]
+  },
+  {
+    title: "prepend()",
+    category: "elements",
+    level: "PRACTICE",
+    icon: "⬆️",
+    demoKey: "prepend",
+    summary: "Insert new elements or text at the very beginning of a parent container.",
+    what: "You will learn how to add new items to the top (beginning) of a list or container using prepend().",
+    why: "Social media feeds, notifications, and chat logs show the newest message at the top rather than the bottom. prepend() makes newest-first lists effortless.",
+    explain: "While append() adds new content after the last child of a parent, prepend() inserts new nodes or text right before the parent's first child.",
+    analogy: "Imagine a stack of trays in a cafeteria. append() slides a new tray under the bottom of the stack, while prepend() places the new tray right on top so it is seen first.",
+    htmlCode: '<ul id="prependList">\n  <li>Current first item</li>\n  <li>Another item</li>\n</ul>',
+    code: 'const list = document.getElementById("prependList");\nconst first = document.createElement("li");\nfirst.textContent = "I am now first";\nlist.prepend(first);',
+    lines: [
+      "const list selects the <ul> element.",
+      'const first creates a new <li> element and sets its text to "I am now first".',
+      "list.prepend(first) inserts the new item above 'Current first item'."
+    ],
+    output: "The new list item appears at the top of the list, pushing the previous first item down to second place.",
+    tryTask: "Click 'Prepend new item' in the demo and watch where the new bullet appears.",
+    mistake: "<b>Common Mistake:</b> Using <code>append()</code> when you wanted the newest item at the top. <b>Fix:</b> Use <code>prepend()</code> for top/beginning insertion and <code>append()</code> for bottom/end insertion.",
+    recap: [
+      "prepend() inserts content at the beginning (first child) of a parent.",
+      "append() inserts content at the end (last child) of a parent.",
+      "Like append(), prepend() accepts both HTML elements and plain text."
+    ],
+    checks: [
+      { q: "Where does parent.prepend(item) place the new item?", opts: ["Before the parent's first child", "After the parent's last child", "Outside the parent"], ans: 0 },
+      { q: "Which feature is a great use case for prepend()?", opts: ["A newest-first notification feed", "Deleting a user account", "Changing font color"], ans: 0 }
+    ]
+  },
+  {
+    title: "removeChild()",
+    category: "elements",
+    level: "PRACTICE",
+    icon: "✂️",
+    demoKey: "removeChild",
+    summary: "Remove a specific child element through its parent container.",
+    what: "You will learn how a parent element can remove one of its child elements using parent.removeChild(child).",
+    why: "Sometimes you have a reference to a container (like a <ul>) and want to remove its first or last child cleanly.",
+    explain: "Every HTML element inside another element is called a child, and the outer element is its parent. You can remove a child through its parent by calling parent.removeChild(child). You can access a parent's first HTML child element using parent.firstElementChild.",
+    analogy: "Think of a folder (parent) holding files (children). removeChild() tells the folder to take out one specific file inside it.",
+    htmlCode: '<ul id="removeChildList">\n  <li>Child A</li>\n  <li>Child B</li>\n</ul>',
+    code: 'const parent = document.getElementById("removeChildList");\nconst child = parent.firstElementChild;\nif (child) {\n  parent.removeChild(child);\n}',
+    lines: [
+      "const parent selects the <ul> element.",
+      "parent.firstElementChild gets the first <li> inside that <ul>.",
+      "if (child) verifies there is still at least one child left.",
+      "parent.removeChild(child) removes that child from the parent list."
+    ],
+    output: "Child A is removed first, then Child B, then Child C as you click the button.",
+    tryTask: "Click 'Remove first child' repeatedly until all children are removed.",
+    mistake: "<b>Common Mistake:</b> Passing a CSS selector string like <code>parent.removeChild(\"li\")</code>. <b>Fix:</b> <code>removeChild()</code> requires an actual DOM element node, not a text string.",
+    recap: [
+      "parent.removeChild(child) removes a child element from its parent.",
+      "The child must be a direct child of that parent.",
+      "Always pass an element reference, not a string selector."
+    ],
+    checks: [
+      { q: "What argument must be passed to parent.removeChild()?", opts: ["A child DOM element node", "A CSS selector string", "A number"], ans: 0 },
+      { q: "Which property gets the first HTML child element of a parent?", opts: ["parent.firstElementChild", "parent.topChild", "parent.child(0)"], ans: 0 }
+    ]
+  },
+  {
+    title: "replaceWith()",
+    category: "elements",
+    level: "PRACTICE",
+    icon: "🔁",
+    demoKey: "replace",
+    summary: "Swap an existing element for a brand-new element in one step.",
+    what: "You will learn how to replace an existing HTML element with a completely different element using replaceWith().",
+    why: "When a user clicks 'Edit' on a profile field or a status changes from a loading spinner to a completed message, replacing one element with another keeps the page clean.",
+    explain: "Instead of creating a new element, inserting it, and then deleting the old element separately, oldElement.replaceWith(newElement) swaps them in a single step.",
+    analogy: "Think of replaceWith() like swapping a burnt-out lightbulb for a fresh LED bulb in the exact same socket.",
+    htmlCode: '<p id="oldNode">This paragraph will be replaced.</p>',
+    code: 'const fresh = document.createElement("h3");\nfresh.textContent = "Replacement element!";\ndocument.getElementById("oldNode").replaceWith(fresh);',
+    lines: [
+      'const fresh = document.createElement("h3") creates a new <h3> heading.',
+      'fresh.textContent = "Replacement element!" sets the text of the new heading.',
+      'document.getElementById("oldNode").replaceWith(fresh) removes the old <p> and puts the new <h3> in its exact spot.'
+    ],
+    output: "The original paragraph disappears and is replaced in the exact same spot by a bold <h3> heading.",
+    tryTask: "Click 'Replace paragraph' in the demo to swap the <p> tag for an <h3> element.",
+    mistake: "<b>Common Mistake:</b> Calling <code>fresh.replaceWith(oldNode)</code> backwards. <b>Fix:</b> Call <code>replaceWith()</code> on the <i>existing element on the page</i> and pass the <i>new replacement</i> inside the parentheses.",
+    recap: [
+      "oldElement.replaceWith(newElement) swaps an existing element for a new one.",
+      "Create and prepare your replacement element first.",
+      "You can also pass plain text into replaceWith()."
+    ],
+    checks: [
+      { q: "Which element do you call .replaceWith() on?", opts: ["The existing element currently on the page", "The newly created element in memory", "document"], ans: 0 },
+      { q: "What happens to the original element after replaceWith() runs?", opts: ["It is removed and replaced by the new node", "It stays above the new node", "It turns invisible"], ans: 0 }
+    ]
+  },
+  {
+    title: "classList.add()",
+    category: "attributes",
+    level: "PRACTICE",
+    icon: "🟢",
+    demoKey: "addclass",
+    summary: "Apply one or more CSS classes to an element without erasing existing classes.",
+    what: "You will learn how to attach CSS classes to an element using classList.add().",
+    why: "Adding a class lets you trigger pre-designed CSS styles—like highlighting a selected card, showing a valid green border, or animating a badge.",
+    explain: "Unlike setting element.className = \"newClass\" (which overwrites every class already on the element), element.classList.add(\"newClass\") safely appends the new class while keeping existing classes intact.",
+    analogy: "Adding a class with classList.add() is like adding a new sticker to a laptop lid without peeling off the stickers already there.",
+    htmlCode: '<div id="acBox">Add a CSS class to me</div>',
+    code: 'const box = document.getElementById("acBox");\nbox.classList.add("highlight");',
+    lines: [
+      'const box finds the element with id="acBox".',
+      'box.classList.add("highlight") adds the "highlight" class to the element\'s class list.'
+    ],
+    output: "The box immediately receives the yellow background and brown text defined by the .highlight CSS class.",
+    tryTask: "Click 'Add highlight class' in the demo to apply the CSS class.",
+    mistake: "<b>Common Mistake:</b> Overwriting all existing classes with <code>box.className = \"highlight\"</code>. <b>Fix:</b> Use <code>box.classList.add(\"highlight\")</code> so you don't accidentally erase layout classes.",
+    recap: [
+      "classList.add(\"className\") adds a CSS class safely.",
+      "You can add multiple classes at once: el.classList.add(\"a\", \"b\").",
+      "Existing classes on the element remain untouched."
+    ],
+    checks: [
+      { q: "What happens to existing classes when you call el.classList.add('active')?", opts: ["They stay on the element", "They are all deleted", "They turn into IDs"], ans: 0 },
+      { q: "Can classList.add() add more than one class at a time?", opts: ["Yes, separated by commas", "No, only one per page", "Only on buttons"], ans: 0 }
+    ]
+  },
+  {
+    title: "classList.remove()",
+    category: "attributes",
+    level: "PRACTICE",
+    icon: "➖",
+    demoKey: "removeclass",
+    summary: "Remove a specific CSS class from an element.",
+    what: "You will learn how to remove a CSS class from an element using classList.remove().",
+    why: "When a user clears an error, closes a dropdown, or deselects an item, removing the active or error CSS class returns the element to its normal look.",
+    explain: "Calling element.classList.remove(\"className\") takes that specific class off the element. If the element didn't have that class, JavaScript safely does nothing without causing an error.",
+    analogy: "Think of classList.remove() as taking off a 'Sale' tag from a shirt—the shirt is still on the rack, just back to its regular price styling.",
+    htmlCode: '<div id="rcBox" class="highlight">Remove my highlight class</div>',
+    code: 'const box = document.getElementById("rcBox");\nbox.classList.remove("highlight");',
+    lines: [
+      'const box selects the element with id="rcBox".',
+      'box.classList.remove("highlight") strips away the "highlight" class while keeping the <div> on the page.'
+    ],
+    output: "The yellow highlight background disappears and the text returns to its default color.",
+    tryTask: "Click 'Remove class' in the demo to remove the highlight styling.",
+    mistake: "<b>Common Mistake:</b> Confusing <code>box.classList.remove(\"highlight\")</code> with <code>box.remove()</code>. <b>Fix:</b> <code>classList.remove()</code> only removes a CSS class; <code>box.remove()</code> deletes the entire HTML element.",
+    recap: [
+      "classList.remove(\"className\") removes only the named CSS class.",
+      "The HTML element itself remains on the webpage.",
+      "Calling remove() for a class that isn't present is completely safe."
+    ],
+    checks: [
+      { q: "Does el.classList.remove('highlight') delete the HTML element?", opts: ["No, it only removes that CSS class", "Yes, it deletes the element", "It hides the whole page"], ans: 0 },
+      { q: "What happens if you try to remove a class the element doesn't have?", opts: ["Nothing happens; no error is thrown", "The browser crashes", "All other classes are removed"], ans: 0 }
+    ]
+  },
+  {
+    title: "classList.toggle()",
+    category: "attributes",
+    level: "PRACTICE",
+    icon: "🌗",
+    demoKey: "toggle",
+    summary: "Switch a CSS class on or off with a single method call.",
+    what: "You will learn how to flip a CSS class on and off automatically using classList.toggle().",
+    why: "Dark mode switches, accordion FAQ panels, mobile hamburger menus, and 'Like' hearts all switch between two states every time you click them.",
+    explain: "classList.toggle(\"className\") checks if the element currently has that class. If it does not have it, toggle() adds it. If it already has it, toggle() removes it.",
+    analogy: "Think of classList.toggle() as a light switch on the wall. Pressing the exact same switch turns the light on when it is dark, and turns it off when it is bright.",
+    htmlCode: '<div id="toggleBox">Toggle my style</div>',
+    code: 'const box = document.getElementById("toggleBox");\nbox.classList.toggle("darkDemo");',
+    lines: [
+      'const box selects the element with id="toggleBox".',
+      'box.classList.toggle("darkDemo") adds "darkDemo" on the first click and removes "darkDemo" on the second click.'
+    ],
+    output: "Each click switches the box between light blue with dark text and dark navy with white text.",
+    tryTask: "Click 'Toggle dark class' multiple times to switch between light and dark styles.",
+    mistake: "<b>Common Mistake:</b> Writing a long <code>if (box.classList.contains(...))</code> block just to flip a class. <b>Fix:</b> Let <code>classList.toggle()</code> do the check and switch automatically in one line.",
+    recap: [
+      "classList.toggle(\"name\") adds the class if missing, or removes it if present.",
+      "Ideal for dark mode, dropdown menus, and active states.",
+      "Saves you from writing manual if/else class checks."
+    ],
+    checks: [
+      { q: "What does classList.toggle('open') do if the element already has class 'open'?", opts: ["Removes 'open'", "Adds a second 'open'", "Does nothing"], ans: 0 },
+      { q: "Which UI feature is commonly built with classList.toggle()?", opts: ["Dark mode / light mode switch", "Calculating tax", "Sorting numbers"], ans: 0 }
+    ]
+  },
+  {
+    title: "setAttribute()",
+    category: "attributes",
+    level: "PRACTICE",
+    icon: "⚙️",
+    demoKey: "setattr",
+    summary: "Set or update any HTML attribute on an element.",
+    what: "You will learn how to add or change HTML attributes like href, target, title, or disabled using setAttribute().",
+    why: "Dynamic links, disabled submit buttons, and custom data-* attributes all rely on updating HTML attributes with JavaScript.",
+    explain: "HTML attributes live inside an element's opening tag as name=\"value\" pairs. The setAttribute(name, value) method takes two strings: the attribute name first, and the new attribute value second.",
+    analogy: "Think of HTML attributes as settings dials on a machine. setAttribute(\"href\", \"https://example.com\") turns the 'href' dial to a new destination.",
+    htmlCode: '<a id="demoLink" href="#">Sample link</a>',
+    code: 'const link = document.getElementById("demoLink");\nlink.setAttribute("href", "https://example.com");\nlink.setAttribute("target", "_blank");',
+    lines: [
+      'const link selects the <a> anchor element.',
+      'link.setAttribute("href", "https://example.com") sets the link\'s destination URL.',
+      'link.setAttribute("target", "_blank") tells the browser to open the link in a new tab.'
+    ],
+    output: "The sample link's destination updates from '#' to 'https://example.com' and opens in a new tab.",
+    tryTask: "Click 'Set link destination' in the demo, then hover or click the sample link to see its updated URL.",
+    mistake: "<b>Common Mistake:</b> Passing only one argument to <code>setAttribute(\"disabled\")</code>. <b>Fix:</b> <code>setAttribute()</code> always requires two arguments: name and value, such as <code>setAttribute(\"disabled\", \"true\")</code>.",
+    recap: [
+      "setAttribute(name, value) creates or updates an HTML attribute.",
+      "Always pass two arguments: the attribute name and its new value.",
+      "Works on standard attributes (href, src, alt, title) and custom data-* attributes."
+    ],
+    checks: [
+      { q: "How many arguments does setAttribute() require?", opts: ["2 (attribute name and value)", "1 (only the value)", "3 (tag, name, value)"], ans: 0 },
+      { q: "Which attribute controls where an <a> link navigates?", opts: ["href", "src", "alt"], ans: 0 }
+    ]
+  },
+  {
+    title: "getAttribute()",
+    category: "attributes",
+    level: "INTERMEDIATE",
+    icon: "🔍",
+    demoKey: "getattr",
+    summary: "Read the current value of any HTML attribute from an element.",
+    what: "You will learn how to inspect and read HTML attribute values using getAttribute().",
+    why: "Before changing a link, image, or custom data attribute (like data-product-id), JavaScript often needs to read what value is currently stored there.",
+    explain: "The getAttribute(name) method looks inside an element's opening HTML tag and returns the exact string value of the requested attribute. If the attribute does not exist on that element, it returns null.",
+    analogy: "Think of getAttribute() like reading the label sewn inside a jacket to check its size before putting it on.",
+    htmlCode: '<img id="attributeImage" src="photo.jpg" alt="Sample image">\n<p id="attributeOutput"></p>',
+    code: 'const img = document.getElementById("attributeImage");\nconst source = img.getAttribute("src");\ndocument.getElementById("attributeOutput").textContent = source;',
+    lines: [
+      'const img selects the <img> element.',
+      'img.getAttribute("src") reads the value inside the src attribute and stores it in source.',
+      "textContent displays that URL inside the paragraph below the image."
+    ],
+    output: "The exact URL stored in the image's src attribute appears in the output paragraph.",
+    tryTask: "Click 'Get src attribute' in the demo to read and display the image's src attribute.",
+    mistake: "<b>Common Mistake:</b> Trying to read an attribute without quotes: <code>img.getAttribute(src)</code>. <b>Fix:</b> Always pass the attribute name as a string in quotes: <code>img.getAttribute(\"src\")</code>.",
+    recap: [
+      "getAttribute(\"name\") reads and returns an element's HTML attribute value.",
+      "Returns null if the attribute is not present on the element.",
+      "Great for reading href, src, alt, and custom data-* attributes."
+    ],
+    checks: [
+      { q: "What does getAttribute('href') return if the element has no href attribute?", opts: ["null", "undefined", "false"], ans: 0 },
+      { q: "What data type does getAttribute() return when the attribute exists?", opts: ["A string", "A boolean", "An array"], ans: 0 }
+    ]
+  },
+  {
+    title: "More event types",
+    category: "events",
+    level: "INTERMEDIATE",
+    icon: "⌨️",
+    demoKey: "eventtypes",
+    summary: "Respond to live typing (input), dropdown changes (change), keyboard, and mouse events.",
+    what: "You will learn that addEventListener() works with many events beyond click—especially the input event for live typing.",
+    why: "Live search bars, character counters, and instant password strength meters all react on every keystroke using the input event.",
+    explain: "The same addEventListener(eventType, callback) pattern works for dozens of browser events. The \"input\" event fires immediately every time the user types, pastes, or deletes a character inside an input box. Inside the listener, event.target refers to the input box that triggered the event.",
+    analogy: "If 'click' is like pressing a doorbell button, 'input' is like a live microphone that transmits every single word as soon as you speak it.",
+    htmlCode: '<input id="eventInput" placeholder="Type something...">\n<p id="eventOutput">Waiting for input...</p>',
+    code: 'const box = document.getElementById("eventInput");\nbox.addEventListener("input", event => {\n  document.getElementById("eventOutput").textContent = "You typed: " + event.target.value;\n});',
+    lines: [
+      "const box selects the text <input> field.",
+      'box.addEventListener("input", event => { ... }) runs every time the text inside the input changes.',
+      "event.target is the <input> element itself, and .value is the current text typed inside it."
+    ],
+    output: "As you type each letter into the input field, the paragraph below updates in real time.",
+    tryTask: "Type your name or a sentence into the input field in the demo and watch the live feedback.",
+    mistake: "<b>Common Mistake:</b> Using <code>\"click\"</code> on a text input expecting it to run while typing. <b>Fix:</b> Use <code>\"input\"</code> to detect live typing inside text fields.",
+    recap: [
+      "addEventListener() supports many events: click, input, change, keydown, mouseover, and submit.",
+      "The 'input' event fires on every character typed or deleted.",
+      "event.target.value gives the current value of the field being typed into."
+    ],
+    checks: [
+      { q: "Which event fires immediately as a user types into a text box?", opts: ["input", "click", "load"], ans: 0 },
+      { q: "What does event.target refer to inside an event listener?", opts: ["The element that triggered the event", "The CSS stylesheet", "The browser window"], ans: 0 }
+    ]
+  },
+  {
+    title: "Read input values",
+    category: "events",
+    level: "INTERMEDIATE",
+    icon: "📝",
+    demoKey: "input",
+    summary: "Capture text and numbers typed by users into <input> fields using .value.",
+    what: "You will learn how to read what a user typed into an <input> box using the .value property.",
+    why: "Login forms, calculators, search boxes, and chat apps all need to read user input before processing or displaying it.",
+    explain: "Regular tags like <p> and <h1> use .textContent to hold their text, because they have opening and closing tags. Form fields like <input> are self-closing tags, so they store whatever the user types inside their .value property.",
+    analogy: "Think of an <input> box as a suggestion drop-box. Reading input.value opens the box and pulls out the note the user wrote inside.",
+    htmlCode: '<input id="nameInput" placeholder="Enter your name">\n<p id="nameOutput"></p>',
+    code: 'const name = document.getElementById("nameInput").value;\ndocument.getElementById("nameOutput").textContent = "Hello, " + name + "!";',
+    lines: [
+      'document.getElementById("nameInput").value reads the current text inside the input box.',
+      "const name stores that text in a variable.",
+      'textContent combines "Hello, " with the user\'s name and displays it in the paragraph.'
+    ],
+    output: "When you type 'Ayesha' and click 'Read input value', the paragraph displays 'Hello, Ayesha!'.",
+    tryTask: "Type your name in the demo input field and click 'Read input value'.",
+    mistake: "<b>Common Mistake:</b> Using <code>input.textContent</code> instead of <code>input.value</code>. <b>Fix:</b> Always use <code>.value</code> for <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, and <code>&lt;select&gt;</code> elements.",
+    recap: [
+      "Use element.value to read what a user typed into an <input> field.",
+      "Do not use textContent or innerHTML to read <input> fields.",
+      "Input values are always strings—wrap with Number(val) if doing math."
+    ],
+    checks: [
+      { q: "Which property reads the text inside an <input> box?", opts: ["input.value", "input.textContent", "input.innerHTML"], ans: 0 },
+      { q: "What data type does input.value always return?", opts: ["A string", "A number", "An object"], ans: 0 }
+    ]
+  },
+  {
+    title: "Handle form submission",
+    category: "events",
+    level: "INTERMEDIATE",
+    icon: "🧩",
+    demoKey: "form",
+    summary: "Intercept form submissions with submit and preventDefault() so the page does not reload.",
+    what: "You will learn how to listen for a form's submit event and stop the browser from refreshing the page.",
+    why: "Modern web apps process signups, logins, and messages smoothly in JavaScript without wiping out the screen with a full page reload.",
+    explain: "By default, submitting an HTML <form> reloads the webpage. When we attach a \"submit\" event listener to the <form> element and call event.preventDefault(), we stop that reload so our JavaScript can validate inputs and show instant feedback.",
+    analogy: "Think of event.preventDefault() like catching a letter before the mail carrier drops it in the outgoing mailbox so you can read and process it right at your desk.",
+    htmlCode: '<form id="demoForm">\n  <input id="formName" required>\n  <button>Submit form</button>\n</form>\n<p id="formOutput"></p>',
+    code: 'const form = document.getElementById("demoForm");\nform.addEventListener("submit", event => {\n  event.preventDefault();\n  const name = document.getElementById("formName").value;\n  document.getElementById("formOutput").textContent = "Thanks, " + name + "!";\n});',
+    lines: [
+      "const form selects the <form> element.",
+      'form.addEventListener("submit", event => { ... }) runs when the user clicks Submit or presses Enter.',
+      "event.preventDefault() stops the browser from reloading the page.",
+      "We read the input value and display a personalized thank-you message."
+    ],
+    output: "Submitting the form keeps you on the same page and immediately displays 'Thanks, [Your Name]! Form handled by JS.'",
+    tryTask: "Enter your name in the demo form and click 'Submit form' (or press Enter).",
+    mistake: "<b>Common Mistake:</b> Listening for <code>\"submit\"</code> on the <code>&lt;button&gt;</code> instead of the <code>&lt;form&gt;</code>. <b>Fix:</b> Always attach the <code>\"submit\"</code> listener to the <code>&lt;form&gt;</code> tag itself.",
+    recap: [
+      "Attach the 'submit' event listener to the <form> element.",
+      "Call event.preventDefault() first to stop the browser from reloading the page.",
+      "HTML attributes like required still validate automatically before submit fires."
+    ],
+    checks: [
+      { q: "What does event.preventDefault() do inside a form submit listener?", opts: ["Stops the browser from reloading the page", "Deletes the form inputs", "Submits the form twice"], ans: 0 },
+      { q: "Which element should receive the 'submit' event listener?", opts: ["The <form> element", "The <input> element", "The <p> output element"], ans: 0 }
+    ]
+  },
+  {
+    title: "DocumentFragment",
+    category: "elements",
+    level: "INTERMEDIATE",
+    icon: "⚡",
+    demoKey: "fragment",
+    summary: "Batch-build many DOM elements in memory before inserting them into the page at once.",
+    what: "You will learn how to use DocumentFragment as an invisible holding tray to build multiple elements cleanly before attaching them to the DOM.",
+    why: "When inserting dozens or hundreds of items into a webpage, building them in a fragment first and inserting them in one single operation keeps your code fast and organized.",
+    explain: "A DocumentFragment is a lightweight, invisible container that exists only in memory. You append new elements into the fragment inside a loop, and then append the entire fragment to your webpage in one step. When appended, the fragment transfers all its children into the page and disappears.",
+    analogy: "Think of DocumentFragment like a serving tray in a restaurant. Instead of walking from the kitchen to the table 10 separate times with one plate each, you load all 10 plates onto one tray and carry them out in a single trip.",
+    htmlCode: '<ul id="fragmentList"></ul>',
+    code: 'const fragment = document.createDocumentFragment();\n["HTML", "CSS", "JavaScript", "DOM"].forEach(topic => {\n  const li = document.createElement("li");\n  li.textContent = topic;\n  fragment.appendChild(li);\n});\ndocument.getElementById("fragmentList").appendChild(fragment);',
+    lines: [
+      "document.createDocumentFragment() creates an empty, invisible container in memory.",
+      "Inside forEach(), each new <li> is appended to the fragment rather than directly to the live page.",
+      "Finally, appendChild(fragment) inserts all four list items into #fragmentList in one single step."
+    ],
+    output: "All four list items (HTML, CSS, JavaScript, DOM) appear together inside the list.",
+    tryTask: "Click 'Build list with fragment' in the demo to insert all items in a single batch.",
+    mistake: "<b>Common Mistake:</b> Trying to style the <code>DocumentFragment</code> itself with CSS. <b>Fix:</b> A fragment has no tag or styles of its own—style the child elements inside it instead.",
+    recap: [
+      "document.createDocumentFragment() creates a lightweight off-screen container.",
+      "Build multiple elements inside the fragment first, then append the fragment once.",
+      "Only the fragment's child elements are inserted into the live DOM."
+    ],
+    checks: [
+      { q: "Where does a DocumentFragment live while you append items to it?", opts: ["In browser memory (off-screen)", "At the top of the <body>", "Inside localStorage"], ans: 0 },
+      { q: "What happens when you append a DocumentFragment to a <ul>?", opts: ["All its child elements move into the <ul>", "Nothing happens", "It creates a <fragment> tag"], ans: 0 }
+    ]
+  },
+  {
+    title: "Event delegation",
+    category: "events",
+    level: "INTERMEDIATE",
+    icon: "🎯",
+    demoKey: "delegation",
+    summary: "Handle clicks on many child items—including newly added ones—using one parent listener.",
+    what: "You will learn event delegation: attaching a single event listener to a parent container to handle clicks on any child inside it.",
+    why: "In a to-do list or table where items are added and removed dynamically, adding individual listeners to every item wastes memory and breaks for newly created items. Event delegation solves both problems.",
+    explain: "When you click a child element (like an <li>), that click event bubbles upward through its parent (<ul>). By putting one click listener on the <ul> and checking event.target, we can see exactly which child was clicked—even if that <li> was created seconds ago.",
+    analogy: "Instead of hiring 50 separate receptionists for 50 offices in a building, you place one receptionist at the main front desk who checks who each visitor came to see.",
+    htmlCode: '<ul id="delegateList">\n  <li>Learn selectors</li>\n  <li>Create elements</li>\n  <li>Handle events</li>\n</ul>',
+    code: 'const list = document.getElementById("delegateList");\nlist.addEventListener("click", event => {\n  if (event.target.tagName === "LI") {\n    event.target.classList.toggle("doneDemo");\n  }\n});',
+    lines: [
+      "We attach only ONE click listener to the parent <ul> (#delegateList).",
+      "event.target identifies the exact element the user clicked.",
+      'if (event.target.tagName === "LI") makes sure the user clicked a list item (tag names are uppercase in JavaScript).',
+      'event.target.classList.toggle("doneDemo") toggles the completed style on that clicked item.'
+    ],
+    output: "Clicking any list item toggles a green strikethrough style using just one listener on the <ul>.",
+    tryTask: "Click any of the three list items inside the demo box to toggle them complete.",
+    mistake: "<b>Common Mistake:</b> Checking <code>event.target.tagName === \"li\"</code> in lowercase. <b>Fix:</b> <code>tagName</code> always returns UPPERCASE strings like <code>\"LI\"</code>, or use <code>event.target.closest(\"li\")</code>.",
+    recap: [
+      "Event delegation puts one listener on a parent instead of many listeners on children.",
+      "Use event.target to find which child element was actually clicked.",
+      "Automatically works for new child elements added later with createElement()."
+    ],
+    checks: [
+      { q: "Where do you attach the event listener when using event delegation?", opts: ["On the common parent container", "On every individual child", "On the <head> tag"], ans: 0 },
+      { q: "Which property tells you which child element was clicked?", opts: ["event.target", "event.parent", "event.selector"], ans: 0 }
+    ]
+  },
+  {
+    title: "Build a dynamic table",
+    category: "events",
+    level: "INTERMEDIATE",
+    icon: "📊",
+    demoKey: "table",
+    summary: "Combine arrays, objects, loops, and createElement() to generate HTML table rows.",
+    what: "You will learn how to turn structured data (an array of student objects) into a clean HTML table using JavaScript.",
+    why: "Dashboards, gradebooks, leaderboards, and inventory reports all build HTML tables dynamically from data records.",
+    explain: "An HTML table has a <tbody> section containing rows (<tr>) and data cells (<td>). Using forEach(), we loop through each object in our data array, create a <tr> row, create <td> cells filled with textContent, append the cells to the row, and append the row to the <tbody>.",
+    analogy: "Think of an array of objects as rows in a spreadsheet. Our loop builds one wooden shelf (<tr>) per student and places two boxes (<td>) on each shelf for their name and course.",
+    htmlCode: '<table id="demoTable">\n  <thead><tr><th>Name</th><th>Course</th></tr></thead>\n  <tbody></tbody>\n</table>',
+    code: 'const data = [\n  { name: "Ali", course: "JavaScript" },\n  { name: "Sara", course: "Python" }\n];\nconst tbody = document.querySelector("#demoTable tbody");\ndata.forEach(student => {\n  const tr = document.createElement("tr");\n  const tdName = document.createElement("td");\n  tdName.textContent = student.name;\n  const tdCourse = document.createElement("td");\n  tdCourse.textContent = student.course;\n  tr.append(tdName, tdCourse);\n  tbody.appendChild(tr);\n});',
+    lines: [
+      "const data holds an array of student objects, each with name and course properties.",
+      'document.querySelector("#demoTable tbody") selects the table body where rows belong.',
+      "For each student, we create a <tr> row and two <td> cells.",
+      "tr.append(tdName, tdCourse) puts both cells inside the row, and tbody.appendChild(tr) adds the row to the table."
+    ],
+    output: "A formatted table populates with rows for Ali, Sara, and Zain.",
+    tryTask: "Click 'Generate table' in the demo to build the student rows dynamically.",
+    mistake: "<b>Common Mistake:</b> Appending <code>&lt;td&gt;</code> cells directly to <code>&lt;tbody&gt;</code> without wrapping them in a <code>&lt;tr&gt;</code> row. <b>Fix:</b> Always follow the hierarchy: <code>tbody → tr → td</code>.",
+    recap: [
+      "HTML tables follow the structure: <tbody> contains <tr> rows, and <tr> contains <td> cells.",
+      "Loop through your array of objects with forEach() to create one <tr> per record.",
+      "Always use textContent to insert data safely into cells."
+    ],
+    checks: [
+      { q: "What is the correct parent-to-child order for HTML table rows?", opts: ["tbody → tr → td", "td → tr → tbody", "tr → tbody → td"], ans: 0 },
+      { q: "How do you read the name property from a student object?", opts: ["student.name", "student->name", "student(name)"], ans: 0 }
+    ]
+  }
+];
+
+const demos = {
+  select: {
+    html: '<div><h2 id="demoHeading" style="padding:6px;border-radius:6px">Select this heading</h2><p class="demoPara" style="padding:6px;border-radius:6px">Or select this paragraph.</p></div>',
+    buttons: [
+      ["Select heading", () => { document.querySelector("#demoHeading").style.outline = "3px solid #2563eb"; }],
+      ["Select paragraph", () => { document.querySelector(".demoPara").style.outline = "3px solid #059669"; }],
+      ["Reset", () => {
+        document.querySelector("#demoHeading").style.outline = "none";
+        document.querySelector(".demoPara").style.outline = "none";
+      }]
+    ]
+  },
+  text: {
+    html: '<div><h2 id="demoHeading">Original heading</h2><p id="demoPara">Original paragraph text.</p></div>',
+    buttons: [
+      ["Change heading", () => { document.querySelector("#demoHeading").textContent = "DOM is powerful!"; }],
+      ["Change paragraph", () => { document.querySelector("#demoPara").innerText = "You updated this paragraph."; }],
+      ["Reset", () => {
+        document.querySelector("#demoHeading").textContent = "Original heading";
+        document.querySelector("#demoPara").innerText = "Original paragraph text.";
+      }]
+    ]
+  },
+  style: {
+    html: '<div><h2 id="demoHeading">Style this heading</h2><p>Choose a color or size below.</p></div>',
+    buttons: ["crimson", "royalblue", "seagreen", "rebeccapurple"].map(c => [
+      c,
+      () => { document.querySelector("#demoHeading").style.color = c; }
+    ]).concat([
+      ["Bigger text", () => { document.querySelector("#demoHeading").style.fontSize = "32px"; }]
+    ])
+  },
+  events: {
+    html: '<div><h2 id="eventHeading">Waiting for a click...</h2><button class="btn" id="eventBtn">Click me</button></div>',
+    buttons: [
+      ["Trigger click event", () => { document.querySelector("#eventBtn").click(); }]
+    ],
+    init: () => {
+      document.querySelector("#eventBtn").addEventListener("click", () => {
+        document.querySelector("#eventHeading").textContent = "Event received!";
+        document.querySelector("#eventHeading").style.color = "#059669";
+      });
+    }
+  },
+  visibility: {
+    html: '<div><h2 id="visHeading">Now you see me!</h2></div>',
+    buttons: [
+      ["Hide", () => { document.querySelector("#visHeading").style.display = "none"; }],
+      ["Show", () => { document.querySelector("#visHeading").style.display = "block"; }]
+    ]
+  },
+  image: {
+    html: '<div><img id="demoImg" alt="Sample landscape" src="https://picsum.photos/id/1015/240/120" style="width:240px;height:120px;object-fit:cover;border-radius:9px;border:1px solid #cbd5e1"><p class="small muted">Click a button to swap the image src.</p></div>',
+    buttons: [
+      ["Mountain", () => {
+        const img = document.querySelector("#demoImg");
+        img.src = "https://picsum.photos/id/1015/240/120";
+        img.alt = "Mountain landscape";
+      }],
+      ["Forest", () => {
+        const img = document.querySelector("#demoImg");
+        img.src = "https://picsum.photos/id/1018/240/120";
+        img.alt = "Forest landscape";
+      }],
+      ["Sea", () => {
+        const img = document.querySelector("#demoImg");
+        img.src = "https://picsum.photos/id/1016/240/120";
+        img.alt = "Sea and canyon landscape";
+      }]
+    ]
+  },
+  create: {
+    html: '<div><h3>Element creator</h3><div id="createdArea"></div></div>',
+    buttons: [
+      ["Create paragraph", () => {
+        const p = document.createElement("p");
+        p.textContent = "I was created with createElement()";
+        p.style.margin = "4px 0";
+        document.querySelector("#createdArea").appendChild(p);
+      }],
+      ["Create heading", () => {
+        const h = document.createElement("h4");
+        h.textContent = "New heading!";
+        h.style.margin = "6px 0";
+        document.querySelector("#createdArea").append(h);
+      }]
+    ]
+  },
+  array: {
+    html: '<div><h3>Student names</h3><ul id="studentDemo" style="text-align:left;display:inline-block"></ul></div>',
+    buttons: [
+      ["Generate from array", () => {
+        const names = ["Ali", "Sara", "Zain", "Ayesha"];
+        const list = document.querySelector("#studentDemo");
+        list.innerHTML = "";
+        names.forEach(name => {
+          const li = document.createElement("li");
+          li.textContent = name;
+          list.appendChild(li);
+        });
+      }]
+    ]
+  },
+  remove: {
+    html: '<div><h3>Removable notes</h3><p class="note">Note one</p><p class="note">Note two</p><p class="note">Note three</p></div>',
+    buttons: [
+      ["Remove first note", () => { document.querySelector(".note")?.remove(); }],
+      ["Remove all notes", () => { document.querySelectorAll(".note").forEach(n => n.remove()); }]
+    ]
+  },
+  classes: {
+    html: '<div><div id="classBox" style="padding:18px;border-radius:8px;background:#dbeafe;font-weight:600">Watch my class change</div></div>',
+    buttons: [
+      ["Add highlight", () => { document.querySelector("#classBox").classList.add("highlight"); }],
+      ["Remove highlight", () => { document.querySelector("#classBox").classList.remove("highlight"); }],
+      ["Toggle round", () => { document.querySelector("#classBox").classList.toggle("round"); }]
+    ],
+    init: () => {
+      if (!document.getElementById("demoClassStyles")) {
+        const s = document.createElement("style");
+        s.id = "demoClassStyles";
+        s.textContent = ".highlight{background:#fef3c7!important;color:#92400e!important}.round{border-radius:999px!important}";
+        document.head.append(s);
+      }
+    }
+  },
+  append: {
+    html: '<div><ul id="appendList" style="text-align:left;display:inline-block"><li>Existing item</li></ul></div>',
+    buttons: [
+      ["appendChild", () => {
+        const li = document.createElement("li");
+        li.textContent = "Added at end";
+        document.querySelector("#appendList").appendChild(li);
+      }],
+      ["append text", () => {
+        document.querySelector("#appendList").append(" — appended text");
+      }]
+    ]
+  },
+  prepend: {
+    html: '<div><ul id="prependList" style="text-align:left;display:inline-block"><li>Current first item</li><li>Another item</li></ul></div>',
+    buttons: [
+      ["Prepend new item", () => {
+        const li = document.createElement("li");
+        li.textContent = "I am now first";
+        document.querySelector("#prependList").prepend(li);
+      }]
+    ]
+  },
+  removeChild: {
+    html: '<div><ul id="removeChildList" style="text-align:left;display:inline-block"><li>Child A</li><li>Child B</li><li>Child C</li></ul></div>',
+    buttons: [
+      ["Remove first child", () => {
+        const p = document.querySelector("#removeChildList");
+        const c = p.firstElementChild;
+        if (c) p.removeChild(c);
+      }]
+    ]
+  },
+  replace: {
+    html: '<div><p id="oldNode">This paragraph will be replaced.</p></div>',
+    buttons: [
+      ["Replace paragraph", () => {
+        const n = document.createElement("h3");
+        n.textContent = "Replacement element!";
+        document.querySelector("#oldNode").replaceWith(n);
+        n.id = "oldNode";
+      }]
+    ]
+  },
+  addclass: {
+    html: '<div><div id="acBox" style="padding:16px;border-radius:8px;border:1px solid #cbd5e1">Add a CSS class to me</div></div>',
+    buttons: [
+      ["Add highlight class", () => { document.querySelector("#acBox").classList.add("highlight"); }]
+    ],
+    init: () => {
+      if (!document.getElementById("demoClassStyles")) {
+        const s = document.createElement("style");
+        s.id = "demoClassStyles";
+        s.textContent = ".highlight{background:#fef3c7!important;color:#92400e!important}.round{border-radius:999px!important}";
+        document.head.append(s);
+      }
+    }
+  },
+  removeclass: {
+    html: '<div><div id="rcBox" class="highlight" style="padding:16px;border-radius:8px;border:1px solid #cbd5e1">Remove my highlight class</div></div>',
+    buttons: [
+      ["Remove class", () => { document.querySelector("#rcBox").classList.remove("highlight"); }]
+    ],
+    init: () => {
+      if (!document.getElementById("demoClassStyles")) {
+        const s = document.createElement("style");
+        s.id = "demoClassStyles";
+        s.textContent = ".highlight{background:#fef3c7!important;color:#92400e!important}.round{border-radius:999px!important}";
+        document.head.append(s);
+      }
+    }
+  },
+  toggle: {
+    html: '<div><div id="toggleBox" style="padding:16px;background:#dbeafe;border-radius:8px;font-weight:600">Toggle my style</div></div>',
+    buttons: [
+      ["Toggle dark class", () => { document.querySelector("#toggleBox").classList.toggle("darkDemo"); }]
+    ],
+    init: () => {
+      if (!document.getElementById("demoDarkStyle")) {
+        const s = document.createElement("style");
+        s.id = "demoDarkStyle";
+        s.textContent = ".darkDemo{background:#0f172a!important;color:#ffffff!important}";
+        document.head.append(s);
+      }
+    }
+  },
+  setattr: {
+    html: '<div><a id="demoLink" href="#" target="_self" style="color:#2563eb;font-weight:600">Sample link</a></div>',
+    buttons: [
+      ["Set link destination", () => {
+        const a = document.querySelector("#demoLink");
+        a.setAttribute("href", "https://example.com");
+        a.setAttribute("target", "_blank");
+        a.textContent = "Link now points to example.com";
+      }]
+    ]
+  },
+  getattr: {
+    html: '<div><img id="attributeImage" alt="Sample image" src="https://picsum.photos/id/1015/160/90" style="width:160px;border-radius:8px"><p id="attributeOutput" class="small">Click below to read the src attribute.</p></div>',
+    buttons: [
+      ["Get src attribute", () => {
+        document.querySelector("#attributeOutput").textContent = document.querySelector("#attributeImage").getAttribute("src");
+      }]
+    ]
+  },
+  eventtypes: {
+    html: '<div style="width:100%;max-width:300px"><input id="eventInput" placeholder="Type something..." class="field"><p id="eventOutput" class="small" style="margin-top:8px">Waiting for input...</p></div>',
+    buttons: [
+      ["Focus input", () => { document.querySelector("#eventInput").focus(); }]
+    ],
+    init: () => {
+      document.querySelector("#eventInput").addEventListener("input", e => {
+        document.querySelector("#eventOutput").textContent = "You typed: " + e.target.value;
+      });
+    }
+  },
+  input: {
+    html: '<div style="width:100%;max-width:300px"><input id="nameInput" class="field" placeholder="Enter your name"><p id="nameOutput" class="small" style="margin-top:8px">Your greeting will appear here.</p></div>',
+    buttons: [
+      ["Read input value", () => {
+        const val = document.querySelector("#nameInput").value.trim();
+        document.querySelector("#nameOutput").textContent = "Hello, " + (val || "student") + "!";
+      }]
+    ]
+  },
+  form: {
+    html: '<form id="demoForm" style="width:100%;max-width:300px"><input id="formName" class="field" placeholder="Your name" required><button class="btn" style="margin-top:8px">Submit form</button><p id="formOutput" class="small" style="margin-top:8px;color:#059669;font-weight:600"></p></form>',
+    buttons: [],
+    init: () => {
+      document.querySelector("#demoForm").addEventListener("submit", e => {
+        e.preventDefault();
+        document.querySelector("#formOutput").textContent = "Thanks, " + document.querySelector("#formName").value + "! Form handled by JS.";
+      });
+    }
+  },
+  fragment: {
+    html: '<div><ul id="fragmentList" style="text-align:left;display:inline-block"></ul></div>',
+    buttons: [
+      ["Build list with fragment", () => {
+        const f = document.createDocumentFragment();
+        ["HTML", "CSS", "JavaScript", "DOM"].forEach(x => {
+          const li = document.createElement("li");
+          li.textContent = x;
+          f.appendChild(li);
+        });
+        document.querySelector("#fragmentList").replaceChildren(f);
+      }]
+    ]
+  },
+  delegation: {
+    html: '<div><p class="small muted">Click any list item below to toggle completion:</p><ul id="delegateList" style="text-align:left;display:inline-block;cursor:pointer"><li>Learn selectors</li><li>Create elements</li><li>Handle events</li></ul></div>',
+    buttons: [],
+    init: () => {
+      document.querySelector("#delegateList").addEventListener("click", e => {
+        if (e.target.tagName === "LI") {
+          e.target.classList.toggle("doneDemo");
+        }
+      });
+    }
+  },
+  table: {
+    html: '<div><table style="margin:auto;border-collapse:collapse;background:#fff;border:1px solid #cbd5e1" id="demoTable"><thead><tr style="background:#f1f5f9"><th style="padding:6px 14px;border-bottom:1px solid #cbd5e1">Name</th><th style="padding:6px 14px;border-bottom:1px solid #cbd5e1">Course</th></tr></thead><tbody></tbody></table></div>',
+    buttons: [
+      ["Generate table", () => {
+        const data = [
+          { name: "Ali", course: "JavaScript" },
+          { name: "Sara", course: "Python" },
+          { name: "Zain", course: "Web Design" }
+        ];
+        const body = document.querySelector("#demoTable tbody");
+        body.innerHTML = "";
+        data.forEach(x => {
+          const tr = document.createElement("tr");
+          [x.name, x.course].forEach(v => {
+            const td = document.createElement("td");
+            td.textContent = v;
+            td.style.padding = "6px 14px";
+            td.style.borderBottom = "1px solid #e2e8f0";
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+      }]
+    ]
+  }
 };
-function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent=({dashboard:"Dashboard",lessons:"Lessons",lessonDetail:"Lesson",playground:"Code Playground",challenges:"Coding Challenges",projects:"Mini Projects",quiz:"Quizzes",progress:"My Progress"})[id];if(id==="progress")renderProgress();window.scrollTo(0,0)}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-let completed=new Set(JSON.parse(localStorage.getItem("domlab_completed")||"[]"));let attempted=new Set(JSON.parse(localStorage.getItem("domlab_challenges")||"[]"));let best=Number(localStorage.getItem("domlab_best")||0);
-function save(){localStorage.setItem("domlab_completed",JSON.stringify([...completed]));localStorage.setItem("domlab_challenges",JSON.stringify([...attempted]));updateStats()}
-function updateStats(){let pct=Math.round(completed.size/lessons.length*100);document.getElementById("dashPercent").textContent=pct+"%";document.getElementById("doneCount").textContent=completed.size+" / 24";document.getElementById("progressPct").textContent=pct+"%";document.getElementById("challengeDone").textContent=attempted.size+" / 12";document.getElementById("bestScore").textContent=best?best+"/10":"—"}
-function tile(l,i){return `<article class="card tile" data-lesson="${i}"><div class="tiletop"><div class="tileicon">${["🔎","✍️","🎨","🖱️","👁️","🖼️","➕","📚","🗑️","🎭","📌","⬆️","✂️","🔁","🟢","➖","🌗","⚙️","🔍","⌨️","📝","🧩","⚡","📊"][i]}</div><span class="tag">${completed.has(i)?"✓ COMPLETED":i<6?"BEGINNER":i<18?"PRACTICE":"INTERMEDIATE"}</span></div><h3>${i+1}. ${l[0]}</h3><p>${l[1]}</p><div class="link">Open lesson →</div></article>`}
-function renderLessons(filter=""){document.getElementById("lessonGrid").innerHTML=lessons.map((l,i)=>({l,i})).filter(x=>(x.l[0]+" "+x.l[1]).toLowerCase().includes(filter.toLowerCase())).map(x=>tile(x.l,x.i)).join("");document.querySelectorAll("[data-lesson]").forEach(el=>el.addEventListener("click",()=>openLesson(+el.dataset.lesson)))}
-document.getElementById("lessonSearch").addEventListener("input",e=>renderLessons(e.target.value));
-function renderDemo(key){let d=demos[key],stage=document.getElementById("lessonStage"),controls=document.getElementById("lessonControls");stage.innerHTML=d.html;controls.innerHTML="";if(d.init)d.init();(d.buttons||[]).forEach(([label,fn])=>{let b=document.createElement("button");b.textContent=label;b.addEventListener("click",fn);controls.appendChild(b)})}
-let currentLesson=0;
-function openLesson(i){currentLesson=i;let l=lessons[i];document.getElementById("lessonNum").textContent="LESSON "+String(i+1).padStart(2,"0")+" / 24";document.getElementById("lessonTitle").textContent=l[0];document.getElementById("lessonDesc").textContent=l[1];document.getElementById("lessonExplain").textContent=l[2];document.getElementById("lessonTip").textContent="Teaching tip: "+l[3];document.getElementById("lessonCode").textContent=l[4].replace(/\\n/g,"\n");document.getElementById("completeLesson").textContent=completed.has(i)?"✓ Completed":"Mark complete ✓";renderDemo(l[5]);go("lessonDetail")}
-document.getElementById("completeLesson").addEventListener("click",()=>{completed.add(currentLesson);save();document.getElementById("completeLesson").textContent="✓ Completed";renderLessons();});
-document.getElementById("dashModules").innerHTML=[["📘","DOM Foundations","Lessons 1–6","lessons"],["🧱","Create & manipulate","Lessons 7–18","lessons"],["⚡","Events & advanced DOM","Lessons 19–24","lessons"]].map(x=>`<div class="card tile" onclick="go('${x[3]}')"><div class="tileicon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><div class="link">Explore module →</div></div>`).join("");
-const defaultHTML='<main class="demo"><h2 id="hello">Hello, DOM Lab!</h2><p>Change this page using JavaScript.</p><button id="change">Change heading color</button><ul id="items"></ul></main>';
-const defaultCSS='body { font-family: Arial; padding: 18px; color: #172033; }\n.demo { padding: 15px; border-radius: 12px; background: #f2f5ff; }\nbutton { padding: 8px 12px; cursor: pointer; }';
-const defaultJS='document.getElementById("change").addEventListener("click", () => {\n  document.getElementById("hello").style.color = "royalblue";\n});\n\nconst topics = ["Selectors", "Events", "Create elements"];\ntopics.forEach(topic => {\n  const li = document.createElement("li");\n  li.textContent = topic;\n  document.getElementById("items").appendChild(li);\n});';
-function resetEditorValues(){document.getElementById("htmlEditor").value=defaultHTML;document.getElementById("cssEditor").value=defaultCSS;document.getElementById("jsEditor").value=defaultJS}
-function runEditor(){let h=document.getElementById("htmlEditor").value,c=document.getElementById("cssEditor").value,j=document.getElementById("jsEditor").value;document.getElementById("codePreview").srcdoc='<!doctype html><html><head><style>'+c+'</style></head><body>'+h+'<script>'+j.replace(/<\/script/gi,"<\\/script")+'<\/script></body></html>'}
-resetEditorValues();runEditor();document.getElementById("runEditors").addEventListener("click",runEditor);document.getElementById("resetEditors").addEventListener("click",()=>{resetEditorValues();runEditor()});
-const challenges=[
-["Create a heading","Use createElement() to create an h2 with the text “My first dynamic heading” and append it to a container.","const heading = document.createElement('h2');\nheading.textContent = 'My first dynamic heading';\ndocument.getElementById('container').appendChild(heading);"],
-["Build a list from an array","Use the array [“Red”, “Green”, “Blue”] and forEach() to create three li elements.","const colors = ['Red', 'Green', 'Blue'];\ncolors.forEach(color => {\n const li = document.createElement('li');\n li.textContent = color;\n document.querySelector('ul').appendChild(li);\n});"],
-["Add a click event","Make a button change a paragraph's text when clicked.","button.addEventListener('click', () => {\n paragraph.textContent = 'Button clicked!';\n});"],
-["Change background color","Write JavaScript to make the body background lavender.","document.body.style.backgroundColor = 'lavender';"],
-["Remove an element","Select an element with the ID notice and remove it.","document.getElementById('notice')?.remove();"],
-["Toggle a class","When a button is clicked, toggle the class active on a card.","button.addEventListener('click', () => {\n card.classList.toggle('active');\n});"],
-["Read an input value","Read the name input and show “Hello, [name]” in a paragraph.","const name = document.getElementById('name').value;\noutput.textContent = `Hello, ${name}`;"],
-["Create a student card","Create a div, add a student's name using textContent, then append it to #students.","const card = document.createElement('div');\ncard.textContent = 'Student: Ayesha';\ndocument.getElementById('students').append(card);"],
-["Filter a list","Hide list items that do not include the text entered in a search box.","const query = search.value.toLowerCase();\ndocument.querySelectorAll('li').forEach(li => {\n li.hidden = !li.textContent.toLowerCase().includes(query);\n});"],
-["Handle form submit","Prevent page reload and display a success message after form submit.","form.addEventListener('submit', event => {\n event.preventDefault();\n result.textContent = 'Submitted successfully!';\n});"],
-["Generate table rows","Use an array of objects to create rows in a table body.","records.forEach(record => {\n const tr = document.createElement('tr');\n const td = document.createElement('td');\n td.textContent = record.name;\n tr.append(td);\n tbody.append(tr);\n});"],
-["Use event delegation","Add one click listener to a list. Clicking any li should toggle a done class.","list.addEventListener('click', event => {\n if (event.target.matches('li')) event.target.classList.toggle('done');\n});"]
+
+// Navigation
+function go(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.page === id || (id === "lessonDetail" && b.dataset.page === "lessons")));
+  const labels = {
+    dashboard: "Dashboard",
+    lessons: "Lessons",
+    lessonDetail: "Lesson View",
+    playground: "Code Playground",
+    challenges: "Coding Challenges",
+    projects: "Mini Projects",
+    quiz: "Quizzes",
+    progress: "My Progress"
+  };
+  document.getElementById("crumb").textContent = labels[id] || "Dashboard";
+  if (id === "progress") renderProgress();
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.page)));
+
+// LocalStorage State (Preserving existing keys)
+let completed = new Set(JSON.parse(localStorage.getItem("domlab_completed") || "[]"));
+let attempted = new Set(JSON.parse(localStorage.getItem("domlab_challenges") || "[]"));
+let best = Number(localStorage.getItem("domlab_best") || 0);
+let activeCategory = "all";
+let currentLesson = 0;
+
+function save() {
+  localStorage.setItem("domlab_completed", JSON.stringify([...completed]));
+  localStorage.setItem("domlab_challenges", JSON.stringify([...attempted]));
+  updateStats();
+}
+
+function updateStats() {
+  const total = lessons.length;
+  const pct = Math.round((completed.size / total) * 100);
+  document.getElementById("dashTotalLessons").textContent = total;
+  document.getElementById("dashPercent").textContent = pct + "%";
+  document.getElementById("doneCount").textContent = `${completed.size} / ${total}`;
+  document.getElementById("progressPct").textContent = pct + "%";
+  document.getElementById("challengeDone").textContent = `${attempted.size} / ${challenges.length}`;
+  document.getElementById("bestScore").textContent = best ? `${best} / ${questions.length}` : "—";
+}
+
+// Render Dashboard Modules
+document.getElementById("dashModules").innerHTML = [
+  ["📘", "1. DOM Foundations & Selecting", "Lessons 1–6 · Select elements, change text, styles, visibility, and images.", "fundamentals"],
+  ["🧱", "2. Elements, Classes & Attributes", "Lessons 7–19 · Create, append, prepend, remove, replace, and manage classes.", "elements"],
+  ["⚡", "3. Events, Forms & Dynamic Data", "Lessons 20–25 · Live inputs, form submission, fragments, delegation, and tables.", "events"]
+].map(x => `
+  <div class="card tile" onclick="filterAndGo('${x[3]}')">
+    <div class="tileicon">${x[0]}</div>
+    <h3>${x[1]}</h3>
+    <p>${x[2]}</p>
+    <div class="link">Start module →</div>
+  </div>
+`).join("");
+
+function filterAndGo(cat) {
+  activeCategory = cat;
+  renderCategoryBar();
+  renderLessons(document.getElementById("lessonSearch").value);
+  go("lessons");
+}
+
+// Render Category Filters & Lessons Grid
+function renderCategoryBar() {
+  document.getElementById("categoryBar").innerHTML = categories.map(c => `
+    <button class="cat-btn ${activeCategory === c.id ? "active" : ""}" onclick="setCategory('${c.id}')">${c.name}</button>
+  `).join("");
+}
+
+window.setCategory = function(cat) {
+  activeCategory = cat;
+  renderCategoryBar();
+  renderLessons(document.getElementById("lessonSearch").value);
+};
+
+function tile(l, i) {
+  const isDone = completed.has(i);
+  return `
+    <article class="card tile ${isDone ? "completed-tile" : ""}" data-lesson="${i}">
+      <div class="tiletop">
+        <div class="tileicon">${l.icon}</div>
+        <span class="tag ${isDone ? "done" : "easy"}">${isDone ? "✓ COMPLETED" : l.level}</span>
+      </div>
+      <h3>${i + 1}. ${l.title}</h3>
+      <p>${l.summary}</p>
+      <div class="link">${isDone ? "Review lesson →" : "Start lesson →"}</div>
+    </article>
+  `;
+}
+
+function renderLessons(filter = "") {
+  const q = filter.trim().toLowerCase();
+  const filtered = lessons
+    .map((l, i) => ({ l, i }))
+    .filter(x => {
+      const matchesCat = activeCategory === "all" || x.l.category === activeCategory;
+      const matchesText = !q || (x.l.title + " " + x.l.summary + " " + x.l.code).toLowerCase().includes(q);
+      return matchesCat && matchesText;
+    });
+
+  if (!filtered.length) {
+    document.getElementById("lessonGrid").innerHTML = `<div class="card"><p class="muted">No lessons matched "${filter}". Try another search term.</p></div>`;
+    return;
+  }
+
+  document.getElementById("lessonGrid").innerHTML = `<div class="grid">${filtered.map(x => tile(x.l, x.i)).join("")}</div>`;
+  document.querySelectorAll("[data-lesson]").forEach(el => el.addEventListener("click", () => openLesson(+el.dataset.lesson)));
+}
+
+document.getElementById("lessonSearch").addEventListener("input", e => renderLessons(e.target.value));
+
+// Render Interactive Demo Stage
+function renderDemo(key) {
+  const d = demos[key];
+  const stage = document.getElementById("lessonStage");
+  const controls = document.getElementById("lessonControls");
+  stage.innerHTML = d.html;
+  controls.innerHTML = "";
+  if (d.init) d.init();
+  (d.buttons || []).forEach(([label, fn]) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.addEventListener("click", fn);
+    controls.appendChild(b);
+  });
+}
+
+// Open Lesson Detail (10-Step Methodology)
+function openLesson(i) {
+  currentLesson = i;
+  const l = lessons[i];
+  document.getElementById("lessonNum").textContent = `LESSON ${String(i + 1).padStart(2, "0")} OF ${lessons.length}`;
+  document.getElementById("lessonTitle").textContent = `${i + 1}. ${l.title}`;
+  document.getElementById("lessonDesc").textContent = l.summary;
+
+  document.getElementById("lessonWhat").textContent = l.what;
+  document.getElementById("lessonWhy").textContent = l.why;
+  document.getElementById("lessonExplain").textContent = l.explain;
+  document.getElementById("lessonAnalogy").textContent = l.analogy;
+  document.getElementById("lessonHtmlCode").textContent = l.htmlCode;
+  document.getElementById("lessonCode").textContent = l.code;
+  document.getElementById("lessonLineExplain").innerHTML = l.lines.map(line => `<li>${line}</li>`).join("");
+  document.getElementById("lessonOutput").textContent = l.output;
+  document.getElementById("lessonMistake").innerHTML = l.mistake;
+  document.getElementById("lessonRecap").innerHTML = l.recap.map(r => `<li>${r}</li>`).join("");
+  document.getElementById("lessonTryTask").textContent = l.tryTask;
+
+  // Render Step 10 Self-Check Questions
+  document.getElementById("lessonChecks").innerHTML = l.checks.map((chk, qi) => `
+    <div class="check-q">
+      <p>Q${qi + 1}. ${chk.q}</p>
+      <div class="check-opts">
+        ${chk.opts.map((opt, oi) => `<button class="check-opt" onclick="checkLessonAns(${qi}, ${oi}, ${chk.ans}, this)">${opt}</button>`).join("")}
+      </div>
+      <div class="check-ans" id="chkAns_${qi}"></div>
+    </div>
+  `).join("");
+
+  document.getElementById("completeLesson").textContent = completed.has(i) ? "✓ Completed" : "Mark complete ✓";
+  document.getElementById("prevLessonBtn").disabled = i === 0;
+  document.getElementById("nextLessonBtn").disabled = i === lessons.length - 1;
+
+  renderDemo(l.demoKey);
+  go("lessonDetail");
+}
+
+window.checkLessonAns = function(qi, picked, correct, btn) {
+  const feedback = document.getElementById(`chkAns_${qi}`);
+  const parent = btn.parentElement;
+  parent.querySelectorAll("button").forEach(b => b.style.borderColor = "var(--border)");
+  if (picked === correct) {
+    btn.style.borderColor = "var(--green)";
+    feedback.style.color = "var(--green)";
+    feedback.textContent = "✓ Correct! Great understanding.";
+  } else {
+    btn.style.borderColor = "var(--red)";
+    feedback.style.color = "var(--red)";
+    feedback.textContent = "Not quite — review the explanation above and try again.";
+  }
+};
+
+document.getElementById("prevLessonBtn").addEventListener("click", () => {
+  if (currentLesson > 0) openLesson(currentLesson - 1);
+});
+
+document.getElementById("nextLessonBtn").addEventListener("click", () => {
+  if (currentLesson < lessons.length - 1) openLesson(currentLesson + 1);
+});
+
+document.getElementById("completeLesson").addEventListener("click", () => {
+  completed.add(currentLesson);
+  save();
+  document.getElementById("completeLesson").textContent = "✓ Completed";
+  renderLessons(document.getElementById("lessonSearch").value);
+});
+
+document.getElementById("openInPlaygroundBtn").addEventListener("click", () => {
+  const l = lessons[currentLesson];
+  document.getElementById("htmlEditor").value = l.htmlCode;
+  document.getElementById("cssEditor").value = "body { font-family: Arial, sans-serif; padding: 18px; color: #0f172a; }\nbutton { padding: 8px 12px; cursor: pointer; margin-top: 8px; }";
+  document.getElementById("jsEditor").value = l.code;
+  runEditor();
+  go("playground");
+});
+
+// Code Playground (Preserved sandbox interpreter + error reporting)
+const defaultHTML = '<main class="demo">\n  <h2 id="hello">Hello, DOM Lab!</h2>\n  <p>Change this page using JavaScript.</p>\n  <button id="change">Change heading color</button>\n  <ul id="items"></ul>\n</main>';
+const defaultCSS = 'body { font-family: Arial, sans-serif; padding: 18px; color: #0f172a; }\n.demo { padding: 16px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; }\nbutton { padding: 8px 14px; cursor: pointer; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-weight: 600; }';
+const defaultJS = 'document.getElementById("change").addEventListener("click", () => {\n  document.getElementById("hello").style.color = "royalblue";\n});\n\nconst topics = ["Selectors", "Events", "Create elements"];\ntopics.forEach(topic => {\n  const li = document.createElement("li");\n  li.textContent = topic;\n  document.getElementById("items").appendChild(li);\n});';
+
+function resetEditorValues() {
+  document.getElementById("htmlEditor").value = defaultHTML;
+  document.getElementById("cssEditor").value = defaultCSS;
+  document.getElementById("jsEditor").value = defaultJS;
+  const errBox = document.getElementById("playgroundError");
+  if (errBox) errBox.hidden = true;
+}
+
+function runEditor() {
+  const h = document.getElementById("htmlEditor").value;
+  const c = document.getElementById("cssEditor").value;
+  const j = document.getElementById("jsEditor").value;
+  const errBox = document.getElementById("playgroundError");
+  errBox.hidden = true;
+  errBox.textContent = "";
+
+  const errorCatcher = `<script>window.onerror = function(msg, url, line) { parent.postMessage({ type: "domlab-pg-error", msg: msg, line: line }, "*"); };<\/script>`;
+  document.getElementById("codePreview").srcdoc =
+    '<!doctype html><html><head><style>' + c + '</style>' + errorCatcher + '</head><body>' +
+    h + '<script>try {' + j.replace(/<\/script/gi, "<\\/script") + '} catch(e) { parent.postMessage({ type: "domlab-pg-error", msg: e.message }, "*"); }<\/script></body></html>';
+}
+
+window.addEventListener("message", e => {
+  if (e.data && e.data.type === "domlab-pg-error") {
+    const errBox = document.getElementById("playgroundError");
+    errBox.textContent = "JavaScript Error: " + e.data.msg + (e.data.line ? " (Line " + e.data.line + ")" : "");
+    errBox.hidden = false;
+  }
+});
+
+resetEditorValues();
+runEditor();
+document.getElementById("runEditors").addEventListener("click", runEditor);
+document.getElementById("resetEditors").addEventListener("click", () => {
+  resetEditorValues();
+  runEditor();
+});
+
+// 12 Coding Challenges (Enhanced with Difficulty, Starter Code, Hints, Expected Output, and Solutions)
+const challenges = [
+  {
+    title: "Create a heading",
+    difficulty: "Beginner",
+    goal: "Use createElement() to create an h2 with the text “My first dynamic heading” and append it to #container.",
+    steps: "1. Call document.createElement('h2'). 2. Set its textContent. 3. Append it to #container.",
+    starter: '<div id="container"></div>',
+    hint: "Use document.createElement('h2'), set .textContent, and call document.getElementById('container').appendChild(heading).",
+    expected: "A new <h2> heading reading 'My first dynamic heading' appears inside #container.",
+    solution: "const heading = document.createElement('h2');\nheading.textContent = 'My first dynamic heading';\ndocument.getElementById('container').appendChild(heading);"
+  },
+  {
+    title: "Build a list from an array",
+    difficulty: "Beginner",
+    goal: "Use the array [“Red”, “Green”, “Blue”] and forEach() to create three li elements inside a ul.",
+    steps: "1. Loop over colors with forEach(). 2. Create an <li> per color. 3. Append each <li> to the <ul>.",
+    starter: '<ul></ul>',
+    hint: "Inside colors.forEach(color => { ... }), create an 'li' element, assign li.textContent = color, and append it to document.querySelector('ul').",
+    expected: "A bulleted list containing Red, Green, and Blue appears on the page.",
+    solution: "const colors = ['Red', 'Green', 'Blue'];\ncolors.forEach(color => {\n  const li = document.createElement('li');\n  li.textContent = color;\n  document.querySelector('ul').appendChild(li);\n});"
+  },
+  {
+    title: "Add a click event",
+    difficulty: "Beginner",
+    goal: "Make a button change a paragraph's text to 'Button clicked!' when clicked.",
+    steps: "1. Select the button and paragraph. 2. Add a 'click' event listener to the button. 3. Update paragraph.textContent.",
+    starter: '<p id="msg">Waiting...</p>\n<button id="btn">Click me</button>',
+    hint: "Use button.addEventListener('click', () => { paragraph.textContent = 'Button clicked!'; });",
+    expected: "Clicking the button immediately updates the paragraph text to 'Button clicked!'.",
+    solution: "button.addEventListener('click', () => {\n  paragraph.textContent = 'Button clicked!';\n});"
+  },
+  {
+    title: "Change background color",
+    difficulty: "Beginner",
+    goal: "Write JavaScript to make the webpage body background color lavender.",
+    steps: "1. Access document.body.style. 2. Set backgroundColor to 'lavender'.",
+    starter: '<body><h3>Lavender Page</h3></body>',
+    hint: "Remember CSS background-color uses camelCase in JavaScript: document.body.style.backgroundColor.",
+    expected: "The entire page background turns soft lavender.",
+    solution: "document.body.style.backgroundColor = 'lavender';"
+  },
+  {
+    title: "Remove an element",
+    difficulty: "Beginner",
+    goal: "Select an element with the ID notice and remove it from the page.",
+    steps: "1. Select #notice using getElementById(). 2. Call .remove() safely.",
+    starter: '<div id="notice">Temporary alert banner</div>',
+    hint: "Use document.getElementById('notice')?.remove(); to safely delete it if it exists.",
+    expected: "The #notice element disappears completely from the DOM.",
+    solution: "document.getElementById('notice')?.remove();"
+  },
+  {
+    title: "Toggle a class",
+    difficulty: "Practice",
+    goal: "When a button is clicked, toggle the class active on a card element.",
+    steps: "1. Attach a click listener to the button. 2. Call card.classList.toggle('active').",
+    starter: '<div class="card" id="card">Profile Card</div>\n<button id="btn">Toggle Active</button>',
+    hint: "Inside the click listener, use card.classList.toggle('active') without a dot before active.",
+    expected: "Each button click switches the 'active' CSS class on and off on the card.",
+    solution: "button.addEventListener('click', () => {\n  card.classList.toggle('active');\n});"
+  },
+  {
+    title: "Read an input value",
+    difficulty: "Practice",
+    goal: "Read the #name input value and show “Hello, [name]” inside a paragraph.",
+    steps: "1. Read document.getElementById('name').value. 2. Display the greeting using output.textContent.",
+    starter: '<input id="name" placeholder="Your name">\n<p id="output"></p>',
+    hint: "Input boxes store user text in .value, not .textContent.",
+    expected: "If the user types 'Sara', the output paragraph displays 'Hello, Sara'.",
+    solution: "const name = document.getElementById('name').value;\noutput.textContent = `Hello, ${name}`;"
+  },
+  {
+    title: "Create a student card",
+    difficulty: "Practice",
+    goal: "Create a div, add a student's name using textContent, then append it to #students.",
+    steps: "1. Create a <div>. 2. Set textContent = 'Student: Ayesha'. 3. Append to #students.",
+    starter: '<section id="students"></section>',
+    hint: "Use document.createElement('div') and document.getElementById('students').append(card).",
+    expected: "A new <div> containing 'Student: Ayesha' is added inside #students.",
+    solution: "const card = document.createElement('div');\ncard.textContent = 'Student: Ayesha';\ndocument.getElementById('students').append(card);"
+  },
+  {
+    title: "Filter a list",
+    difficulty: "Intermediate",
+    goal: "Hide list items that do not include the text entered in a search box.",
+    steps: "1. Convert search.value to lowercase. 2. Loop over all <li> items. 3. Set li.hidden based on includes().",
+    starter: '<input id="search" placeholder="Search...">\n<ul><li>Apple</li><li>Banana</li><li>Mango</li></ul>',
+    hint: "Compare li.textContent.toLowerCase().includes(query) and assign the negated boolean to li.hidden.",
+    expected: "Only list items matching the search query remain visible.",
+    solution: "const query = search.value.toLowerCase();\ndocument.querySelectorAll('li').forEach(li => {\n  li.hidden = !li.textContent.toLowerCase().includes(query);\n});"
+  },
+  {
+    title: "Handle form submit",
+    difficulty: "Intermediate",
+    goal: "Prevent page reload and display a success message after form submit.",
+    steps: "1. Listen for 'submit' on form. 2. Call event.preventDefault(). 3. Update result.textContent.",
+    starter: '<form id="form"><button>Send</button></form>\n<p id="result"></p>',
+    hint: "Remember to accept the event parameter in your listener and call event.preventDefault() on line 1.",
+    expected: "Submitting the form displays 'Submitted successfully!' without refreshing the browser.",
+    solution: "form.addEventListener('submit', event => {\n  event.preventDefault();\n  result.textContent = 'Submitted successfully!';\n});"
+  },
+  {
+    title: "Generate table rows",
+    difficulty: "Intermediate",
+    goal: "Use an array of objects to create rows in a table body.",
+    steps: "1. Loop through records. 2. Create <tr> and <td>. 3. Append cell to row and row to tbody.",
+    starter: '<table><tbody id="tbody"></tbody></table>',
+    hint: "Create a 'tr' and a 'td' inside records.forEach(), set td.textContent = record.name, and append them.",
+    expected: "One table row is added to tbody for every object in the records array.",
+    solution: "records.forEach(record => {\n  const tr = document.createElement('tr');\n  const td = document.createElement('td');\n  td.textContent = record.name;\n  tr.append(td);\n  tbody.append(tr);\n});"
+  },
+  {
+    title: "Use event delegation",
+    difficulty: "Intermediate",
+    goal: "Add one click listener to a list so clicking any li toggles a done class.",
+    steps: "1. Attach 'click' to list. 2. Check if event.target matches 'li'. 3. Toggle 'done' class.",
+    starter: '<ul id="list"><li>Task 1</li><li>Task 2</li></ul>',
+    hint: "Check if (event.target.matches('li')) before calling event.target.classList.toggle('done').",
+    expected: "Clicking any <li> toggles the 'done' class using only a single parent listener.",
+    solution: "list.addEventListener('click', event => {\n  if (event.target.matches('li')) event.target.classList.toggle('done');\n});"
+  }
 ];
-document.getElementById("challengeList").innerHTML=challenges.map((c,i)=>`<div class="card challenge"><div class="tiletop"><h3>${i+1}. ${c[0]}</h3><span class="tag">${attempted.has(i)?"ATTEMPTED":"PRACTICE"}</span></div><p>${c[1]}</p><div class="toolbar"><button class="btn secondary" onclick="hintChallenge(${i})">Show hint</button><button class="btn" onclick="solutionChallenge(${i})">Reveal solution</button><button class="btn secondary" onclick="markChallenge(${i})">Mark attempted</button></div><div id="hint${i}" class="small muted" hidden>Hint: Think about the DOM method or event that matches the task.</div><pre id="solution${i}" hidden>${c[2].replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre></div>`).join("");
-window.hintChallenge=i=>{let el=document.getElementById("hint"+i);el.hidden=!el.hidden};
-window.solutionChallenge=i=>{let el=document.getElementById("solution"+i);el.hidden=!el.hidden};
-window.markChallenge=i=>{attempted.add(i);save();document.getElementById("challengeList").children[i].querySelector(".tag").textContent="ATTEMPTED"};
-const projects=[
-["📝","To-Do List App","Add tasks, mark them complete, and delete them.","Build with createElement(), append(), events, and remove().","todo"],
-["🎨","Color Palette Generator","Generate random color swatches and copy their HEX values.","Build with arrays, style, createElement(), and click events.","colors"],
-["❓","Quiz Application","Answer multiple-choice questions and calculate a score.","Build with arrays, event listeners, and dynamic content.","quiz"],
-["🎓","Student Management","Add student names, search records, and remove entries.","Build with forms, arrays, filtering, and DOM creation.","students"],
-["🧮","Interactive Calculator","Create a basic calculator interface and display results.","Build with button events, input values, and text updates.","calculator"],
-["🌙","Dark / Light Mode","Switch the page theme and remember the selected mode.","Build with classList.toggle() and localStorage.","theme"]
+
+document.getElementById("challengeList").innerHTML = challenges.map((c, i) => `
+  <div class="card challenge">
+    <div class="tiletop">
+      <div class="challenge-meta">
+        <h3>${i + 1}. ${c.title}</h3>
+        <span class="tag ${c.difficulty === "Beginner" ? "easy" : "medium"}">${c.difficulty.toUpperCase()}</span>
+      </div>
+      <span class="tag ${attempted.has(i) ? "done" : ""}">${attempted.has(i) ? "✓ ATTEMPTED" : "PRACTICE"}</span>
+    </div>
+    <p style="margin-top:8px"><b>Goal:</b> ${c.goal}</p>
+    <div class="challenge-box">
+      <div><b>Steps:</b> ${c.steps}</div>
+      <div style="margin-top:4px"><b>Starter HTML:</b> <code>${c.starter.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></div>
+      <div style="margin-top:4px"><b>Expected Output:</b> ${c.expected}</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn secondary" onclick="hintChallenge(${i})">Show hint</button>
+      <button class="btn" onclick="solutionChallenge(${i})">Reveal solution</button>
+      <button class="btn secondary" onclick="markChallenge(${i})">Mark attempted ✓</button>
+    </div>
+    <div id="hint${i}" class="small" style="margin-top:10px;padding:10px;background:var(--soft-blue);border-radius:8px;color:var(--navy)" hidden>
+      <b>Hint:</b> ${c.hint}
+    </div>
+    <pre id="solution${i}" hidden>${c.solution.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+  </div>
+`).join("");
+
+window.hintChallenge = i => {
+  const el = document.getElementById("hint" + i);
+  el.hidden = !el.hidden;
+};
+
+window.solutionChallenge = i => {
+  const el = document.getElementById("solution" + i);
+  el.hidden = !el.hidden;
+};
+
+window.markChallenge = i => {
+  attempted.add(i);
+  save();
+  const tag = document.getElementById("challengeList").children[i].querySelector(".tiletop > .tag");
+  tag.textContent = "✓ ATTEMPTED";
+  tag.classList.add("done");
+};
+
+// 6 Mini Projects (Preserved demos + enhanced structured instructions)
+const projects = [
+  {
+    emoji: "📝",
+    title: "To-Do List App",
+    build: "An interactive task manager where users add tasks, mark them complete, and delete them.",
+    learn: "How to dynamically create list rows, handle button clicks, and remove DOM nodes.",
+    concepts: "createElement(), append(), addEventListener(), classList.toggle(), remove()",
+    steps: "1. Read text from #todoInput. 2. Create a row div with text, ✓ button, and × button. 3. Append to #todoItems."
+  },
+  {
+    emoji: "🎨",
+    title: "Color Palette Generator",
+    build: "A random HEX color generator that creates clickable swatches and copies color codes.",
+    learn: "How to generate random HEX strings, apply inline styles, and handle clipboard clicks.",
+    concepts: "for loops, createElement(), style.background, click events",
+    steps: "1. Generate 4 random 6-digit HEX codes. 2. Create colored swatch buttons. 3. Copy the HEX code on click."
+  },
+  {
+    emoji: "❓",
+    title: "Quiz Application",
+    build: "A quick interactive multiple-choice question card with instant answer feedback.",
+    learn: "How to inspect data-* attributes on clicked buttons and update feedback text.",
+    concepts: "querySelectorAll(), dataset, click events, textContent",
+    steps: "1. Listen for clicks on answer buttons. 2. Check data-answer. 3. Show 'Correct!' or 'Try again.'."
+  },
+  {
+    emoji: "🎓",
+    title: "Student Management",
+    build: "A student directory where you can add new student names and filter records live.",
+    learn: "How to combine element creation with live search filtering using the input event.",
+    concepts: "createElement(), append(), input event, hidden property",
+    steps: "1. Add student names as <p> items. 2. Listen to #studentSearch input. 3. Hide non-matching names."
+  },
+  {
+    emoji: "🧮",
+    title: "Interactive Calculator",
+    build: "A two-number arithmetic calculator supporting addition, subtraction, multiplication, and division.",
+    learn: "How to convert string input values into numbers and display calculated results.",
+    concepts: "Number(), .value, select dropdowns, click events, textContent",
+    steps: "1. Read #calcA, #calcOp, and #calcB. 2. Compute the result safely. 3. Display the answer in #calcResult."
+  },
+  {
+    emoji: "🌙",
+    title: "Dark / Light Mode",
+    build: "A live theme switcher card that toggles between light and dark color schemes.",
+    learn: "How to switch background and text colors dynamically on user interaction.",
+    concepts: "getElementById(), style manipulation, click events",
+    steps: "1. Select #themeDemo. 2. Check current theme colors on click. 3. Swap between light and dark styles."
+  }
 ];
-document.getElementById("projectGrid").innerHTML=projects.map((p,i)=>`<article class="card project"><div class="emoji">${p[0]}</div><h3>${i+1}. ${p[1]}</h3><p>${p[2]}</p><div class="small muted">${p[3]}</div><div class="projectdemo" id="project${i}"></div></article>`).join("");
-function makeProjectDemos(){
-document.getElementById("project0").innerHTML='<div class="row"><input class="field" id="todoInput" placeholder="Write a task"><button class="btn" id="todoAdd">Add</button></div><div id="todoItems"></div>';
-document.getElementById("todoAdd").onclick=()=>{let inp=document.getElementById("todoInput");if(!inp.value.trim())return;let row=document.createElement("div");row.className="todoitem";let s=document.createElement("span");s.textContent=inp.value;let actions=document.createElement("div");let done=document.createElement("button");done.className="btn secondary";done.textContent="✓";done.onclick=()=>row.classList.toggle("done");let del=document.createElement("button");del.className="btn danger";del.textContent="×";del.onclick=()=>row.remove();actions.append(done,del);row.append(s,actions);document.getElementById("todoItems").append(row);inp.value=""};
-document.getElementById("project1").innerHTML='<button class="btn" id="makeColors">Generate colors</button><div id="swatches" class="row" style="flex-wrap:wrap;margin-top:10px"></div>';
-document.getElementById("makeColors").onclick=()=>{let box=document.getElementById("swatches");box.innerHTML="";for(let i=0;i<4;i++){let color="#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");let s=document.createElement("button");s.title="Click to copy "+color;s.style.cssText=`background:${color};width:55px;height:45px;border-radius:8px`;s.onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(color);s.textContent="Copied"};box.append(s)}};
-document.getElementById("project2").innerHTML='<p id="miniQuestion">Which method selects an element by ID?</p><div class="toolbar"><button class="btn secondary" data-answer="wrong">querySelectorAll()</button><button class="btn secondary" data-answer="right">getElementById()</button></div><p id="miniQuizResult" class="small"></p>';
-document.querySelectorAll("#project2 button").forEach(b=>b.onclick=()=>document.getElementById("miniQuizResult").textContent=b.dataset.answer==="right"?"Correct! Well done.":"Try again.");
-document.getElementById("project3").innerHTML='<div class="row"><input class="field" id="studentInput" placeholder="Student name"><button class="btn" id="studentAdd">Add</button></div><input class="field" id="studentSearch" placeholder="Search students..." style="margin-top:7px"><div id="studentRecords"></div>';
-document.getElementById("studentAdd").onclick=()=>{let inp=document.getElementById("studentInput");if(!inp.value.trim())return;let p=document.createElement("p");p.textContent=inp.value;p.style.cssText="padding:6px;border-bottom:1px solid #e2e7f0;margin:3px";document.getElementById("studentRecords").append(p);inp.value=""};
-document.getElementById("studentSearch").oninput=e=>document.querySelectorAll("#studentRecords p").forEach(p=>p.hidden=!p.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
-document.getElementById("project4").innerHTML='<div class="row"><input class="field" id="calcA" type="number" placeholder="First number"><select class="field" id="calcOp" style="max-width:75px"><option>+</option><option>-</option><option>×</option><option>÷</option></select><input class="field" id="calcB" type="number" placeholder="Second"></div><button class="btn" id="calcRun" style="margin-top:7px">Calculate</button><b id="calcResult" style="display:block;margin-top:8px"></b>';
-document.getElementById("calcRun").onclick=()=>{let a=Number(document.getElementById("calcA").value),b=Number(document.getElementById("calcB").value),op=document.getElementById("calcOp").value;document.getElementById("calcResult").textContent=op==="+"?a+b:op==="-"?a-b:op==="×"?a*b:b===0?"Cannot divide by zero":a/b};
-document.getElementById("project5").innerHTML='<div id="themeDemo" style="padding:15px;border-radius:9px;background:#eef2ff">Theme preview</div><button class="btn" id="themeToggle" style="margin-top:8px">Toggle theme</button>';
-document.getElementById("themeToggle").onclick=()=>{let d=document.getElementById("themeDemo");d.style.background=d.style.background.includes("17, 32, 51")?"rgb(238, 242, 255)":"rgb(23, 32, 51)";d.style.color=d.style.color==="white"?"#172033":"white"};
-}makeProjectDemos();
-const questions=[
-["What does DOM stand for?",["Document Object Model","Data Object Method","Digital Ordinance Model"],0,"DOM means Document Object Model."],
-["Which method selects an element by ID?",["querySelectorAll()","getElementById()","getClass()"],1,"getElementById() selects an element by its id."],
-["Which property updates an element's text?",["innerText","fontSize","src"],0,"innerText or textContent updates text."],
-["How do you change text color?",["element.color = red","element.style.color = 'red'","element.textColor('red')"],1,"Use element.style.color = 'red'."],
-["Which method listens for a click?",["addEventListener()","getElementById()","innerHTML"],0,"addEventListener() attaches event handlers."],
-["Which method creates a new element?",["newElement()","document.createElement()","document.add()"],1,"document.createElement('p') creates a paragraph element."],
-["What does appendChild() do?",["Deletes a child","Adds a node to a parent","Changes CSS"],1,"appendChild() inserts a node at the end of a parent."],
-["Which property reads a text input's value?",["textContent","value","innerHTML"],1,"Input elements expose their current content through value."],
-["What does classList.toggle() do?",["Always adds a class","Always removes a class","Adds or removes a class"],2,"toggle() switches the class on or off."],
-["Which event is used when a form is submitted?",["submit","hover","loadText"],0,"Listen for the submit event on the form."]
-];let qi=0,score=0,answered=false;
-function renderQuiz(){let q=questions[qi];document.getElementById("qCount").textContent=`QUESTION ${qi+1} OF ${questions.length}`;document.getElementById("qBar").style.width=(qi/questions.length*100)+"%";document.getElementById("qText").textContent=q[0];document.getElementById("qOptions").innerHTML="";document.getElementById("qFeedback").textContent="";document.getElementById("qNext").disabled=true;document.getElementById("qNext").textContent=qi===questions.length-1?"See result →":"Next question →";answered=false;q[1].forEach((o,i)=>{let b=document.createElement("button");b.className="quizopt";b.textContent=o;b.onclick=()=>{if(answered)return;answered=true;if(i===q[2])score++;document.getElementById("qFeedback").textContent=(i===q[2]?"Correct! ":"Not quite. ")+q[3];document.getElementById("qFeedback").style.color=i===q[2]?"#0b956d":"#c44747";[...document.querySelectorAll(".quizopt")].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.style.borderColor="#0b956d"});document.getElementById("qNext").disabled=false};document.getElementById("qOptions").append(b)})}
-document.getElementById("qNext").onclick=()=>{if(qi<questions.length-1){qi++;renderQuiz()}else{best=Math.max(best,score);localStorage.setItem("domlab_best",best);document.getElementById("qText").textContent="Quiz completed!";document.getElementById("qOptions").innerHTML="";document.getElementById("qFeedback").textContent="";document.getElementById("qBar").style.width="100%";document.getElementById("qNext").disabled=true;document.getElementById("qScore").textContent=`Your score: ${score} / ${questions.length}`;updateStats()}};
-function renderProgress(){updateStats();document.getElementById("allProgress").style.width=(completed.size/lessons.length*100)+"%";document.getElementById("progressMessage").textContent=completed.size?`You have completed ${completed.size} of ${lessons.length} lessons. Keep going!`:"Complete a lesson to begin tracking your progress.";document.getElementById("progressList").innerHTML=lessons.map((l,i)=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span style="width:25px">${completed.has(i)?"✓":"○"}</span><span style="flex:1">${i+1}. ${l[0]}</span><span class="small muted">${completed.has(i)?"Completed":"Not completed"}</span></div>`).join("")}
-document.getElementById("resetProgress").onclick=()=>{if(confirm("Reset lesson and challenge progress on this browser?")){completed.clear();attempted.clear();save();renderProgress();renderLessons()}};
-fillInitial();
-function fillInitial(){renderLessons();renderQuiz();updateStats()}
-</script></body></html>
+
+document.getElementById("projectGrid").innerHTML = projects.map((p, i) => `
+  <article class="card project">
+    <div class="emoji">${p.emoji}</div>
+    <h3>${i + 1}. ${p.title}</h3>
+    <p class="small" style="color:var(--charcoal);margin-bottom:8px">${p.build}</p>
+    <div class="project-specs">
+      <div><b>What you learn:</b> ${p.learn}</div>
+      <div><b>DOM concepts:</b> <code>${p.concepts}</code></div>
+      <div><b>How it works:</b> ${p.steps}</div>
+    </div>
+    <div class="small muted" style="font-weight:700;margin-bottom:6px">Working Demonstration:</div>
+    <div class="projectdemo" id="project${i}"></div>
+  </article>
+`).join("");
+
+function makeProjectDemos() {
+  document.getElementById("project0").innerHTML = '<div class="row"><input class="field" id="todoInput" placeholder="Write a task"><button class="btn" id="todoAdd">Add</button></div><div id="todoItems"></div>';
+  document.getElementById("todoAdd").onclick = () => {
+    const inp = document.getElementById("todoInput");
+    if (!inp.value.trim()) return;
+    const row = document.createElement("div");
+    row.className = "todoitem";
+    const s = document.createElement("span");
+    s.textContent = inp.value;
+    const actions = document.createElement("div");
+    actions.style.display = "flex";
+    actions.style.gap = "6px";
+    const done = document.createElement("button");
+    done.className = "btn secondary";
+    done.textContent = "✓";
+    done.onclick = () => row.classList.toggle("done");
+    const del = document.createElement("button");
+    del.className = "btn danger";
+    del.textContent = "×";
+    del.onclick = () => row.remove();
+    actions.append(done, del);
+    row.append(s, actions);
+    document.getElementById("todoItems").append(row);
+    inp.value = "";
+  };
+
+  document.getElementById("project1").innerHTML = '<button class="btn" id="makeColors">Generate colors</button><div id="swatches" class="row" style="flex-wrap:wrap;margin-top:10px"></div>';
+  document.getElementById("makeColors").onclick = () => {
+    const box = document.getElementById("swatches");
+    box.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+      const color = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+      const s = document.createElement("button");
+      s.title = "Click to copy " + color;
+      s.textContent = color;
+      s.style.cssText = `background:${color};color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);padding:10px 12px;border-radius:8px;font-size:12px;font-weight:700`;
+      s.onclick = () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(color);
+        s.textContent = "Copied!";
+      };
+      box.append(s);
+    }
+  };
+
+  document.getElementById("project2").innerHTML = '<p id="miniQuestion" style="font-weight:600;margin-top:0">Which method selects an element by ID?</p><div class="toolbar"><button class="btn secondary" data-answer="wrong">querySelectorAll()</button><button class="btn secondary" data-answer="right">getElementById()</button></div><p id="miniQuizResult" class="small" style="font-weight:700;margin-top:8px"></p>';
+  document.querySelectorAll("#project2 button").forEach(b => b.onclick = () => {
+    const res = document.getElementById("miniQuizResult");
+    const ok = b.dataset.answer === "right";
+    res.style.color = ok ? "var(--green)" : "var(--red)";
+    res.textContent = ok ? "✓ Correct! Well done." : "Not quite — try again.";
+  });
+
+  document.getElementById("project3").innerHTML = '<div class="row"><input class="field" id="studentInput" placeholder="Student name"><button class="btn" id="studentAdd">Add</button></div><input class="field" id="studentSearch" placeholder="Search students..." style="margin-top:8px"><div id="studentRecords" style="margin-top:6px"></div>';
+  document.getElementById("studentAdd").onclick = () => {
+    const inp = document.getElementById("studentInput");
+    if (!inp.value.trim()) return;
+    const p = document.createElement("p");
+    p.textContent = inp.value;
+    p.style.cssText = "padding:6px 8px;border-bottom:1px solid var(--border);margin:2px 0";
+    document.getElementById("studentRecords").append(p);
+    inp.value = "";
+  };
+  document.getElementById("studentSearch").oninput = e => {
+    document.querySelectorAll("#studentRecords p").forEach(p => {
+      p.hidden = !p.textContent.toLowerCase().includes(e.target.value.toLowerCase());
+    });
+  };
+
+  document.getElementById("project4").innerHTML = '<div class="row"><input class="field" id="calcA" type="number" placeholder="First number"><select class="field" id="calcOp" style="max-width:75px"><option>+</option><option>-</option><option>×</option><option>÷</option></select><input class="field" id="calcB" type="number" placeholder="Second"></div><button class="btn" id="calcRun" style="margin-top:8px">Calculate</button><b id="calcResult" style="display:block;margin-top:8px;color:var(--navy)"></b>';
+  document.getElementById("calcRun").onclick = () => {
+    const a = Number(document.getElementById("calcA").value);
+    const b = Number(document.getElementById("calcB").value);
+    const op = document.getElementById("calcOp").value;
+    document.getElementById("calcResult").textContent =
+      "Result: " + (op === "+" ? a + b : op === "-" ? a - b : op === "×" ? a * b : b === 0 ? "Cannot divide by zero" : a / b);
+  };
+
+  document.getElementById("project5").innerHTML = '<div id="themeDemo" style="padding:16px;border-radius:9px;background:#eff6ff;color:#0f172a;border:1px solid #bfdbfe;font-weight:600">Theme preview</div><button class="btn" id="themeToggle" style="margin-top:8px">Toggle theme</button>';
+  document.getElementById("themeToggle").onclick = () => {
+    const d = document.getElementById("themeDemo");
+    const isDark = d.style.background.includes("15, 23, 42");
+    d.style.background = isDark ? "rgb(239, 246, 255)" : "rgb(15, 23, 42)";
+    d.style.color = isDark ? "#0f172a" : "#ffffff";
+  };
+}
+makeProjectDemos();
+
+// 10-Question Knowledge Quiz (With Retake Support)
+const questions = [
+  ["What does DOM stand for?", ["Document Object Model", "Data Object Method", "Digital Ordinance Model"], 0, "DOM stands for Document Object Model—the tree of objects JavaScript uses to control a webpage."],
+  ["Which method selects an element by its unique ID?", ["querySelectorAll()", "getElementById()", "getClass()"], 1, "document.getElementById('idName') selects an element by its id attribute."],
+  ["Which property updates plain text inside an element?", ["textContent", "fontSize", "src"], 0, "textContent (or innerText) updates plain text inside an element."],
+  ["How do you change an element's text color in JavaScript?", ["element.color = red", "element.style.color = 'red'", "element.textColor('red')"], 1, "Use element.style.color = 'red' to set inline CSS colors."],
+  ["Which method listens for a user click on a button?", ["addEventListener()", "getElementById()", "innerHTML"], 0, "addEventListener('click', fn) attaches a click handler."],
+  ["Which method creates a brand-new HTML element in memory?", ["newElement()", "document.createElement()", "document.add()"], 1, "document.createElement('p') creates a new paragraph element."],
+  ["What does appendChild() do?", ["Deletes a child element", "Adds a node to the end of a parent", "Changes CSS colors"], 1, "appendChild() inserts a node at the end of a parent element."],
+  ["Which property reads the text typed into an <input> field?", ["textContent", "value", "innerHTML"], 1, "Input elements store their current user value inside .value."],
+  ["What does classList.toggle() do?", ["Always adds a class", "Always removes a class", "Adds the class if missing, or removes it if present"], 2, "toggle() switches a CSS class on and off automatically."],
+  ["Which event fires when a <form> is submitted?", ["submit", "hover", "loadText"], 0, "Listen for the 'submit' event on the <form> element."]
+];
+
+let qi = 0;
+let score = 0;
+let answered = false;
+
+function renderQuiz() {
+  const q = questions[qi];
+  document.getElementById("qCount").textContent = `QUESTION ${qi + 1} OF ${questions.length}`;
+  document.getElementById("qBar").style.width = ((qi / questions.length) * 100) + "%";
+  document.getElementById("qText").textContent = q[0];
+  document.getElementById("qOptions").innerHTML = "";
+  document.getElementById("qFeedback").textContent = "";
+  document.getElementById("qScore").textContent = "";
+  document.getElementById("qNext").disabled = true;
+  document.getElementById("qNext").hidden = false;
+  document.getElementById("qRetake").hidden = true;
+  document.getElementById("qNext").textContent = qi === questions.length - 1 ? "See final score →" : "Next question →";
+  answered = false;
+
+  q[1].forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "quizopt";
+    b.textContent = o;
+    b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      if (i === q[2]) score++;
+      const fb = document.getElementById("qFeedback");
+      fb.textContent = (i === q[2] ? "✓ Correct! " : "✗ Not quite. ") + q[3];
+      fb.style.color = i === q[2] ? "var(--green)" : "var(--red)";
+      [...document.querySelectorAll(".quizopt")].forEach((x, j) => {
+        x.disabled = true;
+        if (j === q[2]) {
+          x.style.borderColor = "var(--green)";
+          x.style.background = "var(--green-bg)";
+        } else if (j === i) {
+          x.style.borderColor = "var(--red)";
+          x.style.background = "var(--red-bg)";
+        }
+      });
+      document.getElementById("qNext").disabled = false;
+    };
+    document.getElementById("qOptions").append(b);
+  });
+}
+
+document.getElementById("qNext").onclick = () => {
+  if (qi < questions.length - 1) {
+    qi++;
+    renderQuiz();
+  } else {
+    best = Math.max(best, score);
+    localStorage.setItem("domlab_best", best);
+    document.getElementById("qCount").textContent = "QUIZ COMPLETE";
+    document.getElementById("qText").textContent = "Great job completing the DOM Knowledge Check!";
+    document.getElementById("qOptions").innerHTML = "";
+    document.getElementById("qFeedback").textContent = "";
+    document.getElementById("qBar").style.width = "100%";
+    document.getElementById("qNext").hidden = true;
+    document.getElementById("qRetake").hidden = false;
+    document.getElementById("qScore").textContent = `Your score: ${score} / ${questions.length} (Best: ${best} / ${questions.length})`;
+    updateStats();
+  }
+};
+
+document.getElementById("qRetake").onclick = () => {
+  qi = 0;
+  score = 0;
+  renderQuiz();
+};
+
+// Learning Progress View
+function renderProgress() {
+  updateStats();
+  const pct = (completed.size / lessons.length) * 100;
+  document.getElementById("allProgress").style.width = pct + "%";
+
+  const nextUnfinished = lessons.findIndex((_, idx) => !completed.has(idx));
+  document.getElementById("currentPositionText").textContent =
+    nextUnfinished === -1
+      ? "Current learning position: All 25 lessons completed!"
+      : `Current learning position: Next up is Lesson ${nextUnfinished + 1} (${lessons[nextUnfinished].title})`;
+
+  document.getElementById("progressMessage").textContent = completed.size
+    ? `You have completed ${completed.size} of ${lessons.length} lessons (${Math.round(pct)}%). Keep up the momentum!`
+    : "Complete any lesson to begin tracking your progress.";
+
+  document.getElementById("progressList").innerHTML = lessons.map((l, i) => `
+    <div class="row" style="padding:9px 4px;border-bottom:1px solid var(--border);cursor:pointer" onclick="openLesson(${i})">
+      <span style="width:24px;font-weight:700;color:${completed.has(i) ? "var(--green)" : "var(--muted)"}">${completed.has(i) ? "✓" : "○"}</span>
+      <span style="flex:1;font-weight:600;color:var(--navy)">${i + 1}. ${l.title}</span>
+      <span class="tag ${completed.has(i) ? "done" : ""}">${completed.has(i) ? "Completed" : "Not completed"}</span>
+    </div>
+  `).join("");
+}
+
+document.getElementById("resetProgress").onclick = () => {
+  if (confirm("Reset lesson and challenge progress on this browser?")) {
+    completed.clear();
+    attempted.clear();
+    save();
+    renderProgress();
+    renderLessons(document.getElementById("lessonSearch").value);
+  }
+};
+
+// Initialize App
+renderCategoryBar();
+renderLessons();
+renderQuiz();
+updateStats();
+</script>
+</body>
+</html>
