@@ -125,14 +125,17 @@ document.getElementById("styleBtn").addEventListener("click", () => {
 });`},
 // 4 Click events
 {html:`<button id="button">Click me</button>
-<p id="output">Clicks: 0</p>`,
+<h2 id="output">Waiting for a click...</h2>`,
 js:`const button = document.getElementById("button");
 const output = document.getElementById("output");
 let clicks = 0;
 
+// This function runs every time the button is clicked.
 button.addEventListener("click", () => {
   clicks++;
-  output.textContent = "Clicks: " + clicks;
+  output.textContent = "Button clicked! Total clicks: " + clicks;
+  output.style.color = "seagreen";
+  alert("Button clicked!"); // popup message
 });`},
 // 5 Hide and show
 {html:`<p id="message">Now you see me!</p>
