@@ -164,29 +164,39 @@ document.getElementById("swapBtn").addEventListener("click", () => {
   document.getElementById("caption").textContent = photo.alt;
 });`},
 // 7 createElement
-{html:`<button id="createBtn">Create paragraph</button>
+{html:`<button id="createBtn">Create another paragraph</button>
 <div id="area"></div>`,
 js:`const area = document.getElementById("area");
+let count = 0;
 
-document.getElementById("createBtn").addEventListener("click", () => {
+function createParagraph() {
+  count++;
   const item = document.createElement("p");
-  item.textContent = "I was created with JS!";
+  item.textContent = "Paragraph " + count + " was created with JS!";
   area.appendChild(item);
-});`},
+}
+
+createParagraph(); // runs once, so you see output immediately
+document.getElementById("createBtn").addEventListener("click", createParagraph);`},
 // 8 Arrays
-{html:`<button id="buildBtn">Build student list</button>
-<ul id="students"></ul>`,
+{html:`<ul id="students"></ul>
+<button id="buildBtn">Build list</button>
+<button id="clearBtn">Clear</button>`,
 js:`const names = ["Ali", "Sara", "Zain"];
 const list = document.getElementById("students");
 
-document.getElementById("buildBtn").addEventListener("click", () => {
+function buildList() {
   list.textContent = ""; // clear old items first
   names.forEach(name => {
     const li = document.createElement("li");
     li.textContent = name;
     list.appendChild(li);
   });
-});`},
+}
+
+buildList(); // show the list immediately
+document.getElementById("buildBtn").addEventListener("click", buildList);
+document.getElementById("clearBtn").addEventListener("click", () => list.textContent = "");`},
 // 9 Remove elements
 {html:`<p id="note">This note can be removed.</p>
 <button id="removeBtn">Remove note</button>
@@ -390,12 +400,13 @@ form.addEventListener("submit", event => {
   form.reset();
 });`},
 // 23 DocumentFragment
-{html:`<button id="buildBtn">Build list</button>
-<ul id="list"></ul>`,
+{html:`<ul id="list"></ul>
+<button id="buildBtn">Build list</button>
+<button id="clearBtn">Clear</button>`,
 js:`const items = ["HTML", "CSS", "JavaScript", "DOM"];
 const list = document.getElementById("list");
 
-document.getElementById("buildBtn").addEventListener("click", () => {
+function buildList() {
   const fragment = document.createDocumentFragment();
   items.forEach(value => {
     const li = document.createElement("li");
@@ -404,7 +415,11 @@ document.getElementById("buildBtn").addEventListener("click", () => {
   });
   list.textContent = "";
   list.appendChild(fragment); // one insert into the page
-});`},
+}
+
+buildList(); // show the list immediately
+document.getElementById("buildBtn").addEventListener("click", buildList);
+document.getElementById("clearBtn").addEventListener("click", () => list.textContent = "");`},
 // 24 Event delegation
 {css:`li { cursor: pointer; } .done { text-decoration: line-through; color: gray; }`,
 html:`<p>Click an item to mark it done.</p>
@@ -426,6 +441,7 @@ document.getElementById("addBtn").addEventListener("click", () => {
 // 25 Dynamic table
 {css:`table { border-collapse: collapse; margin-top: 10px; } th, td { border: 1px solid #ccd; padding: 6px 14px; }`,
 html:`<button id="buildBtn">Generate table</button>
+<button id="clearBtn">Clear</button>
 <table>
   <thead><tr><th>Name</th><th>Course</th></tr></thead>
   <tbody id="tbody"></tbody>
@@ -436,7 +452,7 @@ js:`const students = [
 ];
 const tbody = document.getElementById("tbody");
 
-document.getElementById("buildBtn").addEventListener("click", () => {
+function buildTable() {
   tbody.textContent = "";
   students.forEach(student => {
     const row = document.createElement("tr");
@@ -447,7 +463,11 @@ document.getElementById("buildBtn").addEventListener("click", () => {
     });
     tbody.appendChild(row);
   });
-});`}
+}
+
+buildTable(); // show the table immediately
+document.getElementById("buildBtn").addEventListener("click", buildTable);
+document.getElementById("clearBtn").addEventListener("click", () => tbody.textContent = "");`}
 ];
 
 function buildPage(title,part){
@@ -474,7 +494,24 @@ ${part.js}
 </html>`;
 }
 const lessonStarter=i=>buildPage(lessons[i][0],lessonCode[i]);
-function runDocumentIntoFrame(code, frameId) { document.getElementById(frameId).srcdoc = code; }
+// Added to every preview so errors and console.log() are visible to students.
+function previewHelper(){
+  const show=(text,color)=>{
+    const add=()=>{const box=document.createElement("pre");box.className="lab-console";box.textContent=text;
+      box.style.cssText="white-space:pre-wrap;margin:8px 0;padding:8px;border-radius:6px;background:#f1f3f8;color:"+color;document.body.appendChild(box)};
+    document.body?add():addEventListener("DOMContentLoaded",add);
+  };
+  const log=console.log;
+  console.log=(...args)=>{log(...args);show("console: "+args.map(a=>{try{return typeof a==="object"&&!(a instanceof Node)?JSON.stringify(a):String(a)}catch(e){return String(a)}}).join(" "),"#172033")};
+  addEventListener("error",e=>{if(e.message)show("Error (line "+e.lineno+"): "+e.message,"#b42318")});
+}
+function runDocumentIntoFrame(code, frameId) {
+  const helper="<script>("+previewHelper+")()<\/script>";
+  const at=code.match(/<head[^>]*>|<!doctype[^>]*>/i);
+  const pos=at?at.index+at[0].length:0;
+  // Joined onto one line so error line numbers still match the editor.
+  document.getElementById(frameId).srcdoc=code.slice(0,pos)+helper.replace(/\n\s*/g," ")+code.slice(pos);
+}
 function runLessonEditor() { runDocumentIntoFrame(document.getElementById("lessonEditor").value, "lessonPreview"); }
 function openLesson(i){currentLesson=i;let l=lessons[i];document.getElementById("lessonNum").textContent="LESSON "+String(i+1).padStart(2,"0")+" / "+lessons.length;document.getElementById("lessonTitle").textContent=l[0];document.getElementById("lessonDesc").textContent=l[1];document.getElementById("lessonExplain").textContent=l[2];document.getElementById("lessonTip").textContent="Teaching tip: "+l[3];document.getElementById("lessonEditor").value=lessonStarter(i);runLessonEditor();document.getElementById("completeLesson").textContent=completed.has(i)?"✓ Completed":"Mark complete ✓";go("lessonDetail")}
 document.getElementById("runLessonCode").addEventListener("click",runLessonEditor);
@@ -598,7 +635,8 @@ s:`list.addEventListener('click', event => {
 });`}
 ];
 function challengeStarter(c){
-  return buildPage(c.t,{css:c.css,html:c.html,js:(c.setup?c.setup+"\n\n":"")+"// Task: "+c.d+"\n// Write your code below:\n"});
+  const blank=[0,1,7,10].includes(challenges.indexOf(c));
+  return buildPage(c.t,{css:c.css,html:(blank?"<p><em>Your result will appear below after you write code and press Run.</em></p>\n":"")+c.html,js:(c.setup?c.setup+"\n\n":"")+"// Task: "+c.d+"\n// Write your code below:\n"});
 }
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 document.getElementById("challengeList").innerHTML=challenges.map((c,i)=>`<div class="card challenge"><div class="tiletop"><h3>${i+1}. ${c.t}</h3><span class="tag">${attempted.has(i)?"ATTEMPTED":"PRACTICE"}</span></div><p>${c.d}</p><div class="toolbar"><button class="btn" onclick="editChallenge(${i})">Open editor</button><button class="btn secondary" onclick="hintChallenge(${i})">Show hint</button><button class="btn secondary" onclick="solutionChallenge(${i})">Reveal solution</button><button class="btn secondary" onclick="markChallenge(${i})">Mark attempted</button></div><div id="hint${i}" class="small muted" hidden>Hint: ${esc(c.h)}</div><pre id="solution${i}" hidden>${esc((c.setup?c.setup+"\n\n":"")+c.s)}</pre><div id="work${i}" hidden><textarea id="code${i}" class="single-editor" spellcheck="false" aria-label="Code for challenge ${i+1}"></textarea><div class="editor-actions"><button class="btn" onclick="runChallenge(${i})">▶ Run code</button><button class="btn secondary" onclick="resetChallenge(${i})">↺ Reset</button></div><iframe id="preview${i}" class="workspace-preview" title="Challenge ${i+1} preview" sandbox="allow-scripts allow-forms allow-modals"></iframe></div></div>`).join("");
