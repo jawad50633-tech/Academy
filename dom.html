@@ -69,7 +69,7 @@ const lessons=[
 ["Event delegation","Handle events from many child elements with one listener.","Attach a listener to a common parent and inspect event.target to find which child was clicked. This also works for children added later.","Use closest() to find the intended matching child safely."],
 ["Build a dynamic table","Generate rows and cells from an array of objects.","Loop over records, create tr and td elements, fill their text, and append them to a tbody.","Use textContent for data values rather than building HTML strings from untrusted data."]
 ];
-function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent=({dashboard:"Dashboard",lessons:"Lessons",lessonDetail:"Lesson",playground:"Code Playground",challenges:"Coding Challenges",projects:"Mini Projects",quiz:"Quizzes",progress:"My Progress"})[id];if(id==="progress")renderProgress();window.scrollTo(0,0)}
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent=({dashboard:"Dashboard",lessons:"Lessons",lessonDetail:"Lesson",playground:"Code Playground",challenges:"Coding Challenges",projects:"Mini Projects",quiz:"Quizzes",progress:"My Progress"})[id];if(id==="progress")renderProgress();if(id==="playground")runEditor();window.scrollTo(0,0)}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function loadSet(k){try{return new Set(JSON.parse(store.get(k)||"[]"))}catch(e){return new Set()}}
@@ -135,7 +135,6 @@ button.addEventListener("click", () => {
   clicks++;
   output.textContent = "Button clicked! Total clicks: " + clicks;
   output.style.color = "seagreen";
-  alert("Button clicked!"); // popup message
 });`},
 // 5 Hide and show
 {html:`<p id="message">Now you see me!</p>
@@ -513,10 +512,14 @@ function runDocumentIntoFrame(code, frameId) {
   const at=code.match(/<head[^>]*>|<!doctype[^>]*>/i);
   const pos=at?at.index+at[0].length:0;
   // Joined onto one line so error line numbers still match the editor.
-  document.getElementById(frameId).srcdoc=code.slice(0,pos)+helper.replace(/\n\s*/g," ")+code.slice(pos);
+  // A brand-new iframe for every run, so nothing is left over from the last one.
+  const old=document.getElementById(frameId);
+  const fresh=old.cloneNode(false);
+  fresh.srcdoc=code.slice(0,pos)+helper.replace(/\n\s*/g," ")+code.slice(pos);
+  old.replaceWith(fresh);
 }
 function runLessonEditor() { runDocumentIntoFrame(document.getElementById("lessonEditor").value, "lessonPreview"); }
-function openLesson(i){currentLesson=i;let l=lessons[i];document.getElementById("lessonNum").textContent="LESSON "+String(i+1).padStart(2,"0")+" / "+lessons.length;document.getElementById("lessonTitle").textContent=l[0];document.getElementById("lessonDesc").textContent=l[1];document.getElementById("lessonExplain").textContent=l[2];document.getElementById("lessonTip").textContent="Teaching tip: "+l[3];document.getElementById("lessonEditor").value=lessonStarter(i);runLessonEditor();document.getElementById("completeLesson").textContent=completed.has(i)?"✓ Completed":"Mark complete ✓";go("lessonDetail")}
+function openLesson(i){currentLesson=i;let l=lessons[i];document.getElementById("lessonNum").textContent="LESSON "+String(i+1).padStart(2,"0")+" / "+lessons.length;document.getElementById("lessonTitle").textContent=l[0];document.getElementById("lessonDesc").textContent=l[1];document.getElementById("lessonExplain").textContent=l[2];document.getElementById("lessonTip").textContent="Teaching tip: "+l[3];document.getElementById("lessonEditor").value=lessonStarter(i);document.getElementById("completeLesson").textContent=completed.has(i)?"✓ Completed":"Mark complete ✓";go("lessonDetail");runLessonEditor()}
 document.getElementById("runLessonCode").addEventListener("click",runLessonEditor);
 document.getElementById("resetLessonCode").addEventListener("click",()=>{document.getElementById("lessonEditor").value=lessonStarter(currentLesson);runLessonEditor();});
 document.getElementById("completeLesson").addEventListener("click",()=>{completed.add(currentLesson);save();document.getElementById("completeLesson").textContent="✓ Completed";renderLessons(document.getElementById("lessonSearch").value);});
@@ -539,7 +542,7 @@ topics.forEach(topic=>{const li=document.createElement("li");li.textContent=topi
 <\/script></body></html>`;
 function resetEditorValues(){document.getElementById("completeEditor").value=defaultCompleteCode;}
 function runEditor(){runDocumentIntoFrame(document.getElementById("completeEditor").value,"codePreview");}
-resetEditorValues();runEditor();document.getElementById("runEditors").addEventListener("click",runEditor);document.getElementById("resetEditors").addEventListener("click",()=>{resetEditorValues();runEditor();});
+resetEditorValues();document.getElementById("runEditors").addEventListener("click",runEditor);document.getElementById("resetEditors").addEventListener("click",()=>{resetEditorValues();runEditor();});
 const challenges=[
 {t:"Create a heading",d:"Use createElement() to create an h2 with the text “My first dynamic heading” and append it to #container.",h:"createElement('h2'), set textContent, then appendChild() it.",
 html:`<div id="container" class="card"></div>`,
