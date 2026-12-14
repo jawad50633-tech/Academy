@@ -82,5 +82,20 @@ if($page==='receipts'){
 if($page==='reports'){
  $from=$_GET['from']??date('Y-m-01');$to=$_GET['to']??date('Y-m-d');$q=$pdo->prepare("SELECT fee_category,COUNT(*) transactions,COALESCE(SUM(amount),0) total FROM fee_transactions WHERE status='valid' AND payment_date BETWEEN ? AND ? GROUP BY fee_category");$q->execute([$from,$to]);$rows=$q->fetchAll();$sum=0;?><div class="panel"><div class="panel-head"><h3>Financial Reports</h3><button class="btn" onclick="window.print()">Print Report</button></div><form class="searchbar"><input type="hidden" name="page" value="reports"><label>From <input type="date" name="from" value="<?=h($from)?>"></label><label>To <input type="date" name="to" value="<?=h($to)?>"></label><button class="btn primary">Apply</button></form><div class="table-wrap"><table><thead><tr><th>Fee Category</th><th>Transactions</th><th>Collected</th></tr></thead><tbody><?php foreach($rows as $x):$sum+=(float)$x['total'];?><tr><td><?=h(ucfirst($x['fee_category']))?> Fee</td><td><?=$x['transactions']?></td><td><?=money($x['total'])?></td></tr><?php endforeach;?><tr><th colspan="2">Total Collection</th><th><?=money($sum)?></th></tr></tbody></table></div><p class="muted small">Report period: <?=h($from)?> to <?=h($to)?>. Voided transactions are excluded.</p><a class="btn" href="export.php?from=<?=urlencode($from)?>&to=<?=urlencode($to)?>">Export CSV</a></div><?php
 }
-if($page==='settings'){?><div class="panel"><h3>Winter Classes Fee Configuration</h3><div class="fee-breakdown"><div><span>Course Duration</span><b>2 Months</b></div><div><span>One-Time Admission Fee</span><b>Rs. 1,000</b></div><div><span>Total Course Fee</span><b>Rs. 8,000</b></div><div><span>Total Payable</span><b>Rs. 9,000</b></div></div><p class="muted small">These fee values are fixed in the current release. Contact your developer before changing them because existing account calculations depend on these amounts.</p><h3>Security</h3><p>Use a strong administrator password. Keep database credentials private and maintain regular database backups.</p></div><?php }
+if ($page === 'settings') {
+?>
+<div class="panel">
+  <h3>Winter Classes Fee Configuration</h3>
+  <div class="fee-breakdown">
+    <div><span>Course Duration</span><b>2 Months</b></div>
+    <div><span>One-Time Admission Fee</span><b>Rs. 1,000</b></div>
+    <div><span>Total Course Fee</span><b>Rs. 8,000</b></div>
+    <div><span>Total Payable</span><b>Rs. 9,000</b></div>
+  </div>
+  <p class="muted small">These fee values are fixed in the current release. Contact your developer before changing them because existing account calculations depend on these amounts.</p>
+  <h3>Security</h3>
+  <p>Use a strong administrator password. Keep database credentials private and maintain regular database backups.</p>
+</div>
+<?php
+}
 page_footer();
