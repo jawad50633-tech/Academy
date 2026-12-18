@@ -2,6 +2,37 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 require_login();
 
+// Per-student fixed discounts apply to the course fee only (base course fee: Rs. 8,000).
+$pdo->exec("CREATE TABLE IF NOT EXISTS student_course_discounts (
+    student_id INT NOT NULL PRIMARY KEY,
+    discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    remarks VARCHAR(255) NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_by VARCHAR(120) NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+function aifla_course_discount(PDO $pdo, int $studentId): float {
+    $q = $pdo->prepare('SELECT discount_amount FROM student_course_discounts WHERE student_id=?');
+    $q->execute([$studentId]);
+    return min(8000.0, max(0.0, (float)($q->fetchColumn() ?: 0)));
+}
+
+function aifla_student_totals(PDO $pdo, int $studentId): array {
+    $totals = student_totals($pdo, $studentId);
+    $discount = aifla_course_discount($pdo, $studentId);
+    $coursePayable = max(0.0, 8000.0 - $discount);
+    $coursePaid = (float)($totals['course'] ?? 0);
+    $admissionDue = max(0.0, 1000.0 - (float)($totals['admission'] ?? 0));
+    $courseDue = max(0.0, $coursePayable - $coursePaid);
+    $totals['course_discount'] = $discount;
+    $totals['course_payable'] = $coursePayable;
+    $totals['total_payable'] = 1000.0 + $coursePayable;
+    $totals['admission_due'] = $admissionDue;
+    $totals['course_due'] = $courseDue;
+    $totals['balance'] = $admissionDue + $courseDue;
+    return $totals;
+}
+
 $page = $_GET['page'] ?? 'dashboard';
 $allowed = ['dashboard','students','admission','student','collect','receipts','receipt','reports','settings','edit_fee'];
 if (!in_array($page, $allowed, true)) $page = 'dashboard';
@@ -51,6 +82,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect_page('student', ['id' => $id]);
         }
 
+        if ($action === 'save_course_discount') {
+            $sid = (int)($_POST['student_id'] ?? 0);
+            $discount = (float)($_POST['discount_amount'] ?? 0);
+            $remarks = trim($_POST['discount_remarks'] ?? '');
+            if ($sid <= 0) throw new RuntimeException('Invalid student.');
+            if ($discount < 0 || $discount > 8000) {
+                throw new RuntimeException('Course discount must be between Rs. 0 and Rs. 8,000.');
+            }
+            $q = $pdo->prepare('SELECT id FROM students WHERE id=?');
+            $q->execute([$sid]);
+            if (!$q->fetch()) throw new RuntimeException('Student not found.');
+
+            if ($discount <= 0) {
+                $pdo->prepare('DELETE FROM student_course_discounts WHERE student_id=?')->execute([$sid]);
+            } else {
+                $q = $pdo->prepare("INSERT INTO student_course_discounts(student_id,discount_amount,remarks,updated_by)
+                    VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE discount_amount=VALUES(discount_amount),
+                    remarks=VALUES(remarks),updated_by=VALUES(updated_by)");
+                $q->execute([$sid, $discount, $remarks, $_SESSION['admin_name'] ?? 'Administrator']);
+            }
+            log_activity($pdo, 'Course discount updated', 'Student ID ' . $sid . ' / ' . money($discount));
+            redirect_page('student', ['id' => $sid]);
+        }
+
         if ($action === 'collect_fee') {
             $sid = (int)($_POST['student_id'] ?? 0);
             $category = $_POST['fee_category'] ?? '';
@@ -65,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $q->execute([$sid]);
             if (!$q->fetch()) throw new RuntimeException('Student not found.');
 
-            $tot = student_totals($pdo, $sid);
+            $tot = aifla_student_totals($pdo, $sid);
             $due = $category === 'admission' ? $tot['admission_due'] : $tot['course_due'];
             if ($amount > $due + 0.001) {
                 throw new RuntimeException('Payment exceeds the outstanding amount for this category (' . money($due) . ').');
@@ -127,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $q->execute([$sid]);
             if (!$q->fetch()) throw new RuntimeException('Student not found.');
 
-            $categoryLimit = $category === 'admission' ? 1000 : 8000;
+            $categoryLimit = $category === 'admission' ? 1000.0 : aifla_student_totals($pdo, $sid)['course_payable'];
 
             $q = $pdo->prepare("
                 SELECT COALESCE(SUM(amount),0)
@@ -233,7 +288,7 @@ function alert_messages(string $error, string $success = ''): void {
 }
 
 function student_row(PDO $pdo, array $s): void {
-    $t = student_totals($pdo, (int)$s['id']);
+    $t = aifla_student_totals($pdo, (int)$s['id']);
 ?>
 <tr>
     <td><b><?=h($s['registration_no'])?></b></td>
@@ -265,9 +320,9 @@ if ($page === 'receipt') {
         exit;
     }
 
-    $t = student_totals($pdo, (int)$r['student_id']);
+    $t = aifla_student_totals($pdo, (int)$r['student_id']);
     $cat = $r['fee_category'];
-    $categoryTotal = $cat === 'admission' ? 1000 : 8000;
+    $categoryTotal = $cat === 'admission' ? 1000 : $t['course_payable'];
     $paidBefore = max(0, $categoryTotal - ($cat === 'admission' ? $t['admission_due'] : $t['course_due']) - (float)$r['amount']);
     $due = $t['balance'];
 ?>
@@ -312,7 +367,8 @@ if ($page === 'receipt') {
         <span><?=h(amount_words((float)$r['amount']))?></span>
     </div>
     <div class="receipt-totals">
-        <div><span>Total payable</span><b>Rs. 9,000</b></div>
+        <div><span>Total payable</span><b><?=money($t['total_payable'])?></b></div>
+        <?php if ($t['course_discount'] > 0): ?><div><span>Course discount</span><b><?=money($t['course_discount'])?></b></div><?php endif; ?>
         <div><span>Previously paid (category)</span><b><?=money($paidBefore)?></b></div>
         <div><span>Current payment</span><b><?=money($r['amount'])?></b></div>
         <div><span>Overall remaining</span><b><?=money($due)?></b></div>
@@ -362,7 +418,7 @@ if ($page === 'dashboard') {
     $outstanding = 0;
     $fully = $partial = $unpaid = 0;
     foreach ($pdo->query("SELECT id FROM students WHERE active=1") as $x) {
-        $t = student_totals($pdo, (int)$x['id']);
+        $t = aifla_student_totals($pdo, (int)$x['id']);
         $outstanding += $t['balance'];
         $st = status_label($t);
         if ($st === 'Fully Paid') $fully++;
@@ -465,7 +521,7 @@ if ($page === 'admission' || $page === 'student') {
 </div>
 <?php
     } elseif ($edit) {
-        $t = student_totals($pdo, $sid);
+        $t = aifla_student_totals($pdo, $sid);
         $q = $pdo->prepare("SELECT * FROM fee_transactions WHERE student_id=? ORDER BY payment_date DESC,id DESC");
         $q->execute([$sid]);
         $tx = $q->fetchAll();
@@ -482,7 +538,7 @@ if ($page === 'admission' || $page === 'student') {
     </div>
 </div>
 <div class="stats-grid three">
-    <div class="stat-card"><span>Total Payable</span><strong>Rs. 9,000</strong></div>
+    <div class="stat-card"><span>Total Payable</span><strong><?=money($t['total_payable'])?></strong></div>
     <div class="stat-card"><span>Total Paid</span><strong><?=money($t['paid'])?></strong></div>
     <div class="stat-card"><span>Remaining</span><strong><?=money($t['balance'])?></strong></div>
 </div>
@@ -490,8 +546,20 @@ if ($page === 'admission' || $page === 'student') {
     <div class="panel-head"><h3>Fee Breakdown</h3><span class="status"><?=h(status_label($t))?></span></div>
     <div class="fee-breakdown">
         <div><span>Admission Fee</span><b>Rs. 1,000</b><small>Paid <?=money($t['admission'])?> · Due <?=money($t['admission_due'])?></small></div>
-        <div><span>Course Fee (2 Months)</span><b>Rs. 8,000</b><small>Paid <?=money($t['course'])?> · Due <?=money($t['course_due'])?></small></div>
+        <div><span>Course Fee (2 Months)</span><b><?=money($t['course_payable'])?></b><?php if ($t['course_discount'] > 0): ?><small>Original Rs. 8,000 · Discount <?=money($t['course_discount'])?></small><?php endif; ?><small>Paid <?=money($t['course'])?> · Due <?=money($t['course_due'])?></small></div>
     </div>
+</div>
+<div class="panel form-panel">
+    <div class="panel-head"><h3>Course Fee Discount</h3><span class="tag">Fixed amount</span></div>
+    <p class="muted small">This discount applies only to the Rs. 8,000 course fee. The Rs. 1,000 admission fee is not discounted.</p>
+    <form method="post" class="form-grid">
+        <?=csrf_field()?>
+        <input type="hidden" name="action" value="save_course_discount">
+        <input type="hidden" name="student_id" value="<?=$sid?>">
+        <div class="field"><label>Discount Amount (Rs.)</label><input type="number" name="discount_amount" min="0" max="8000" step="1" value="<?=h($t['course_discount'])?>" required><small>Enter 0 to remove the discount. Maximum Rs. 8,000.</small></div>
+        <div class="field"><label>Remarks (optional)</label><input name="discount_remarks" maxlength="255" placeholder="e.g. Scholarship / special concession"></div>
+        <div class="field span2"><button class="btn primary" type="submit">Save Course Discount</button></div>
+    </form>
 </div>
 <div class="panel">
     <div class="panel-head"><h3>Payment Ledger</h3></div>
@@ -612,7 +680,7 @@ if ($page === 'collect') {
                 <?php endforeach; ?>
             </select>
         </div>
-        <?php if ($selected): $t = student_totals($pdo, $sid); ?>
+        <?php if ($selected): $t = aifla_student_totals($pdo, $sid); ?>
             <div class="fee-summary span2">
                 <div><small>Student</small><b><?=h($selected['student_name'])?></b></div>
                 <div><small>Total Paid</small><b><?=money($t['paid'])?></b></div>
@@ -826,7 +894,7 @@ if ($page === 'settings') {
         <div><span>Total Course Fee</span><b>Rs. 8,000</b></div>
         <div><span>Total Payable</span><b>Rs. 9,000</b></div>
     </div>
-    <p class="muted small">These fee values are fixed in the current release. Contact your developer before changing them because existing account calculations depend on these amounts.</p>
+    <p class="muted small">A fixed-amount discount can be assigned to an individual student from that student's fee ledger. Discounts reduce only the course fee; the admission fee remains Rs. 1,000.</p>
     <h3>Security</h3>
     <p>Use a strong administrator password. Keep database credentials private and maintain regular database backups.</p>
 </div>
