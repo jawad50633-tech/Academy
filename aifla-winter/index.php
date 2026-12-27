@@ -677,15 +677,30 @@ if ($page === 'admission' || $page === 'student') {
 /* MANAGE STUDENTS */
 if ($page === 'students') {
     $search = trim($_GET['q'] ?? '');
-    $sql = "SELECT * FROM students WHERE active=1";
-    $args = [];
+$statusFilter = $_GET['status'] ?? 'all';
 
+$allowedStatuses = ['all', 'fully_paid', 'partially_paid', 'unpaid'];
+
+if (!in_array($statusFilter, $allowedStatuses, true)) {
+    $statusFilter = 'all';
+}
+
+$sql = "SELECT * FROM students WHERE active=1";
+$args = [];
     if ($search !== '') {
-        $sql .= " AND (student_name LIKE ? OR father_name LIKE ? OR registration_no LIKE ? OR phone LIKE ?)";
-        $like = "%$search%";
-        $args = [$like,$like,$like,$like];
-    }
+    $sql .= " AND (student_name LIKE ? OR father_name LIKE ? OR registration_no LIKE ? OR phone LIKE ?)";
+    $like = "%$search%";
+    $args = array_merge($args, [$like, $like, $like, $like]);
+}
 
+// Filter students according to their payment status.
+if ($statusFilter !== 'all') {
+    $sql .= " AND id IN (
+        SELECT s.id
+        FROM students s
+        WHERE s.active=1
+    )";
+}
     $countSql = preg_replace('/SELECT \* FROM students/', 'SELECT COUNT(*) FROM students', $sql);
     $cq = $pdo->prepare($countSql);
     $cq->execute($args);
@@ -696,18 +711,60 @@ if ($page === 'students') {
     $totalPages = max(1, (int)ceil($totalRows / $perPage));
     $offset = ($currentPage - 1) * $perPage;
 
-    $sql .= " ORDER BY id DESC LIMIT " . $perPage . " OFFSET " . $offset;
-    $q = $pdo->prepare($sql);
-    $q->execute($args);
-    $rows = $q->fetchAll();
+    $sql .= " ORDER BY id DESC";
+$q = $pdo->prepare($sql);
+$q->execute($args);
+$allRows = $q->fetchAll();
+
+// Apply calculated payment status.
+$filteredRows = [];
+
+foreach ($allRows as $student) {
+    $t = aifla_student_totals($pdo, (int)$student['id']);
+    $studentStatus = status_label($t);
+
+    if (
+        $statusFilter === 'all' ||
+        ($statusFilter === 'fully_paid' && $studentStatus === 'Fully Paid') ||
+        ($statusFilter === 'partially_paid' && $studentStatus === 'Partially Paid') ||
+        ($statusFilter === 'unpaid' && $studentStatus === 'Unpaid')
+    ) {
+        $filteredRows[] = $student;
+    }
+}
+
+$totalRows = count($filteredRows);
+$totalPages = max(1, (int)ceil($totalRows / $perPage));
+$currentPage = min($currentPage, $totalPages);
+
+$offset = ($currentPage - 1) * $perPage;
+$rows = array_slice($filteredRows, $offset, $perPage);
 ?>
 <div class="panel">
     <div class="panel-head"><h3>Registered Students</h3><a class="btn primary" href="index.php?page=admission">+ Register Student</a></div>
-    <form class="searchbar">
-        <input type="hidden" name="page" value="students">
-        <input name="q" value="<?=h($search)?>" placeholder="Search name, father, registration or phone">
-        <button class="btn">Search</button>
-    </form>
+    <form class="searchbar" method="GET">
+    <input type="hidden" name="page" value="students">
+
+    <input
+        type="text"
+        name="q"
+        value="<?=h($search)?>"
+        placeholder="Search name, father, registration or phone"
+    >
+
+    <select name="status">
+        <option value="all" <?=$statusFilter==='all'?'selected':''?>>All Students</option>
+        <option value="fully_paid" <?=$statusFilter==='fully_paid'?'selected':''?>>Fully Paid</option>
+        <option value="partially_paid" <?=$statusFilter==='partially_paid'?'selected':''?>>Partially Paid</option>
+        <option value="unpaid" <?=$statusFilter==='unpaid'?'selected':''?>>Unpaid</option>
+    </select>
+
+    <button class="btn primary" type="submit">
+        <i class="bi bi-funnel"></i> Apply Filter
+    </button>
+
+    <a href="index.php?page=students" class="btn">Reset</a>
+</form>
     <div class="table-wrap">
     <table>
         <thead><tr><th>Registration</th><th>Student</th><th>Contact</th><th>Admission</th><th>Total Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
@@ -720,7 +777,7 @@ if ($page === 'students') {
     <?php if ($totalPages > 1): ?>
     <div class="pagination">
         <?php for ($pg=1; $pg<=$totalPages; $pg++): ?>
-            <a class="btn tiny <?=$pg===$currentPage?'primary':''?>" href="index.php?page=students&q=<?=urlencode($search)?>&p=<?=$pg?>"><?=$pg?></a>
+            <a class="btn tiny <?=$pg===$currentPage?'primary':''?>" href="index.php?page=students&q=<?=urlencode($search)?>&status=<?=urlencode($statusFilter)?>&p=<?=$pg?>"><?=$pg?></a>
         <?php endfor; ?>
     </div>
     <?php endif; ?>
