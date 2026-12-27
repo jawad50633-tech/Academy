@@ -110,3 +110,88 @@
     if (visible && !frame) frame = requestAnimationFrame(draw);
   }).observe(hero);
 })();
+
+/* Motion for the rest of the page */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  const style = document.createElement('style');
+  style.textContent = `
+  .nav-brand img,.footer-brand img{animation:m-halo 3s ease-in-out infinite}
+  @keyframes m-halo{50%{box-shadow:0 0 0 6px rgba(242,198,109,.28)}}
+  .nav-links a{position:relative}
+  .nav-links a:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:#f2c66d;transform:scaleX(0);transition:transform .3s}
+  .nav-links a:hover:after,.nav-links a.active:after{transform:scaleX(1)}
+  .nav-cta,.btn-primary{position:relative;overflow:hidden}
+  .nav-cta:before,.btn-primary:before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:m-sweep 3.5s infinite}
+  @keyframes m-sweep{40%,100%{left:130%}}
+  .team-avatar{animation:m-avatar 4s ease-in-out infinite}
+  @keyframes m-avatar{50%{transform:rotate(180deg) scale(1.1);box-shadow:0 0 0 7px rgba(167,139,250,.2)}}
+  .course-tags span{animation:m-bob 3s ease-in-out infinite}
+  .course-tags span:nth-child(even){animation-delay:-1.5s}
+  @keyframes m-bob{50%{transform:translateY(-4px)}}
+  .card-link span:last-child{animation:m-nudge 1.4s ease-in-out infinite}
+  @keyframes m-nudge{50%{transform:translate(4px,-4px)}}
+  .cta-section,footer{background-size:250% 250%;animation:m-flow 9s ease infinite alternate}
+  .cta-section{background-image:linear-gradient(120deg,#1a2540,#35508c,#4b3f86,#1a2540)}
+  footer{background-image:linear-gradient(120deg,#141e35,#243058,#141e35)}
+  @keyframes m-flow{to{background-position:100% 100%}}
+  .team-section,#courses{position:relative;isolation:isolate}
+  .m-blob{position:absolute;z-index:-1;width:220px;height:220px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(74,144,226,.22),transparent 70%);animation:m-drift 11s ease-in-out infinite alternate}
+  @keyframes m-drift{to{translate:80px 90px;scale:1.4}}
+  `;
+  document.head.appendChild(style);
+
+  $$('.team-section,#courses').forEach((section) => {
+    [['4%', '0'], ['55%', '55%']].forEach(([top, left], i) => {
+      const blob = document.createElement('span');
+      blob.className = 'm-blob';
+      blob.style.cssText = `top:${top};left:${left};animation-delay:-${i * 5}s`;
+      section.appendChild(blob);
+    });
+  });
+
+  // Headings, features and footer columns animate in as they appear
+  const enter = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const i = [...el.parentElement.children].indexOf(el);
+    const from = el.matches('.section-title')
+      ? { clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-30px)' }
+      : { opacity: 0, transform: 'translateY(35px) scale(.92)' };
+    el.animate(
+      [from, { clipPath: 'inset(0 0 0 0)', opacity: 1, transform: 'none' }],
+      { duration: 900, delay: i * 120, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }
+    );
+    enter.unobserve(el);
+  }), { threshold: 0.2 });
+  $$('.section-title,.section-label,.feature,.cta-inner h2,.footer-grid>div').forEach((el) => enter.observe(el));
+
+  // 3D tilt on cards, following mouse or finger
+  $$('.course-card,.team-card,.about-visual').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg) translateY(-5px)`;
+    });
+    ['pointerleave', 'pointercancel', 'pointerup'].forEach((type) =>
+      card.addEventListener(type, () => (card.style.transform = ''))
+    );
+  });
+
+  // Sparks on click or tap
+  addEventListener('pointerdown', (e) => {
+    for (let i = 0; i < 10; i++) {
+      const dot = document.createElement('span');
+      dot.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:6px;height:6px;border-radius:50%;z-index:2000;pointer-events:none;background:${i % 2 ? '#4a90e2' : '#f2c66d'}`;
+      document.body.appendChild(dot);
+      const a = (i / 10) * Math.PI * 2;
+      dot.animate(
+        [{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * 45}px,${Math.sin(a) * 45}px) scale(0)`, opacity: 0 }],
+        { duration: 600, easing: 'ease-out' }
+      ).onfinish = () => dot.remove();
+    }
+  });
+})();
