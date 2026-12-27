@@ -280,5 +280,6 @@ const navItems=[...navLinks.querySelectorAll('a')];
 const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navItems.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
 sections.forEach(section=>activeObserver.observe(section));
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
