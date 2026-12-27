@@ -674,57 +674,326 @@ if ($page === 'admission' || $page === 'student') {
     }
 }
 
+
 /* MANAGE STUDENTS */
 if ($page === 'students') {
+
+    // Search and filter inputs
     $search = trim($_GET['q'] ?? '');
+    $statusFilter = $_GET['status'] ?? 'all';
+
+    $allowedStatuses = [
+        'all',
+        'fully_paid',
+        'partially_paid',
+        'unpaid'
+    ];
+
+    if (!in_array($statusFilter, $allowedStatuses, true)) {
+        $statusFilter = 'all';
+    }
+
+    // Build student query
     $sql = "SELECT * FROM students WHERE active=1";
     $args = [];
 
+    // Search by name, father name, registration or phone
     if ($search !== '') {
-        $sql .= " AND (student_name LIKE ? OR father_name LIKE ? OR registration_no LIKE ? OR phone LIKE ?)";
+        $sql .= " AND (
+            student_name LIKE ?
+            OR father_name LIKE ?
+            OR registration_no LIKE ?
+            OR phone LIKE ?
+        )";
+
         $like = "%$search%";
-        $args = [$like,$like,$like,$like];
+        $args = [$like, $like, $like, $like];
     }
 
-    $countSql = preg_replace('/SELECT \* FROM students/', 'SELECT COUNT(*) FROM students', $sql);
-    $cq = $pdo->prepare($countSql);
-    $cq->execute($args);
-    $totalRows = (int)$cq->fetchColumn();
+    $sql .= " ORDER BY id DESC";
 
-    $perPage = 20;
-    $currentPage = max(1, (int)($_GET['p'] ?? 1));
-    $totalPages = max(1, (int)ceil($totalRows / $perPage));
-    $offset = ($currentPage - 1) * $perPage;
-
-    $sql .= " ORDER BY id DESC LIMIT " . $perPage . " OFFSET " . $offset;
     $q = $pdo->prepare($sql);
     $q->execute($args);
-    $rows = $q->fetchAll();
+    $allRows = $q->fetchAll();
+
+    // Apply dynamic payment status filtering
+    // Uses existing discount-aware student totals.
+    $filteredRows = [];
+
+    foreach ($allRows as $student) {
+
+        $totals = aifla_student_totals(
+            $pdo,
+            (int)$student['id']
+        );
+
+        $studentStatus = status_label($totals);
+
+        $matchesStatus = false;
+
+        switch ($statusFilter) {
+
+            case 'fully_paid':
+                $matchesStatus = ($studentStatus === 'Fully Paid');
+                break;
+
+            case 'partially_paid':
+                $matchesStatus = ($studentStatus === 'Partially Paid');
+                break;
+
+            case 'unpaid':
+                $matchesStatus = ($studentStatus === 'Unpaid');
+                break;
+
+            default:
+                $matchesStatus = true;
+                break;
+        }
+
+        if ($matchesStatus) {
+            $filteredRows[] = $student;
+        }
+    }
+
+    // Pagination after filtering
+    $totalRows = count($filteredRows);
+
+    $perPage = 20;
+
+    $totalPages = max(
+        1,
+        (int)ceil($totalRows / $perPage)
+    );
+
+    $currentPage = max(
+        1,
+        min((int)($_GET['p'] ?? 1), $totalPages)
+    );
+
+    $offset = ($currentPage - 1) * $perPage;
+
+    $rows = array_slice(
+        $filteredRows,
+        $offset,
+        $perPage
+    );
+
+    // Calculate summary counts for the current search results
+    $fullyPaidCount = 0;
+    $partiallyPaidCount = 0;
+    $unpaidCount = 0;
+
+    foreach ($allRows as $student) {
+
+        $totals = aifla_student_totals(
+            $pdo,
+            (int)$student['id']
+        );
+
+        $studentStatus = status_label($totals);
+
+        if ($studentStatus === 'Fully Paid') {
+            $fullyPaidCount++;
+        } elseif ($studentStatus === 'Partially Paid') {
+            $partiallyPaidCount++;
+        } else {
+            $unpaidCount++;
+        }
+    }
 ?>
+
 <div class="panel">
-    <div class="panel-head"><h3>Registered Students</h3><a class="btn primary" href="index.php?page=admission">+ Register Student</a></div>
-    <form class="searchbar">
-        <input type="hidden" name="page" value="students">
-        <input name="q" value="<?=h($search)?>" placeholder="Search name, father, registration or phone">
-        <button class="btn">Search</button>
+
+    <div class="panel-head">
+        <div>
+            <h3>Registered Students</h3>
+            <p class="muted small">
+                Manage admissions and track student fee payments.
+            </p>
+        </div>
+
+        <a class="btn primary" href="index.php?page=admission">
+            <i class="bi bi-plus-lg"></i>
+            Register Student
+        </a>
+    </div>
+
+    <!-- Payment Status Summary -->
+    <div class="stats-grid three">
+
+        <div class="stat-card">
+            <span>Fully Paid</span>
+            <strong><?=$fullyPaidCount?></strong>
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div class="stat-card">
+            <span>Partially Paid</span>
+            <strong><?=$partiallyPaidCount?></strong>
+            <i class="bi bi-clock-history"></i>
+        </div>
+
+        <div class="stat-card">
+            <span>Unpaid</span>
+            <strong><?=$unpaidCount?></strong>
+            <i class="bi bi-exclamation-circle"></i>
+        </div>
+
+    </div>
+
+    <!-- Search and Filter -->
+    <form method="GET" class="searchbar">
+
+        <input
+            type="hidden"
+            name="page"
+            value="students"
+        >
+
+        <input
+            type="text"
+            name="q"
+            value="<?=h($search)?>"
+            placeholder="Search name, father, registration or phone"
+        >
+
+        <select name="status">
+
+            <option value="all"
+                <?=$statusFilter === 'all' ? 'selected' : ''?>>
+                All Students
+            </option>
+
+            <option value="fully_paid"
+                <?=$statusFilter === 'fully_paid' ? 'selected' : ''?>>
+                Fully Paid
+            </option>
+
+            <option value="partially_paid"
+                <?=$statusFilter === 'partially_paid' ? 'selected' : ''?>>
+                Partially Paid
+            </option>
+
+            <option value="unpaid"
+                <?=$statusFilter === 'unpaid' ? 'selected' : ''?>>
+                Unpaid
+            </option>
+
+        </select>
+
+        <button class="btn primary" type="submit">
+            <i class="bi bi-funnel"></i>
+            Apply Filter
+        </button>
+
+        <a href="index.php?page=students" class="btn">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Reset
+        </a>
+
     </form>
+
+    <!-- Results Information -->
+    <div class="panel-head">
+
+        <span class="muted small">
+            Showing <?=count($rows)?> of <?=$totalRows?> students
+        </span>
+
+        <span class="tag">
+            Page <?=$currentPage?> of <?=$totalPages?>
+        </span>
+
+    </div>
+
+    <!-- Students Table -->
     <div class="table-wrap">
-    <table>
-        <thead><tr><th>Registration</th><th>Student</th><th>Contact</th><th>Admission</th><th>Total Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody>
-        <?php foreach ($rows as $s) student_row($pdo, $s); ?>
-        <?php if (!$rows) echo '<tr><td colspan="8" class="empty">No matching students.</td></tr>'; ?>
-        </tbody>
-    </table>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Registration</th>
+                    <th>Student</th>
+                    <th>Contact</th>
+                    <th>Admission</th>
+                    <th>Total Paid</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php foreach ($rows as $s): ?>
+
+                    <?php student_row($pdo, $s); ?>
+
+                <?php endforeach; ?>
+
+                <?php if (!$rows): ?>
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            <i class="bi bi-search"></i>
+                            <br>
+                            No students found matching your search or filter.
+                        </td>
+                    </tr>
+
+                <?php endif; ?>
+
+            </tbody>
+
+        </table>
+
     </div>
+
+    <!-- Pagination -->
     <?php if ($totalPages > 1): ?>
-    <div class="pagination">
-        <?php for ($pg=1; $pg<=$totalPages; $pg++): ?>
-            <a class="btn tiny <?=$pg===$currentPage?'primary':''?>" href="index.php?page=students&q=<?=urlencode($search)?>&p=<?=$pg?>"><?=$pg?></a>
-        <?php endfor; ?>
-    </div>
+
+        <div class="pagination">
+
+            <?php if ($currentPage > 1): ?>
+
+                <a class="btn tiny"
+                   href="index.php?page=students&q=<?=urlencode($search)?>&status=<?=urlencode($statusFilter)?>&p=<?=$currentPage - 1?>">
+                    <i class="bi bi-chevron-left"></i>
+                    Previous
+                </a>
+
+            <?php endif; ?>
+
+            <?php for ($pg = 1; $pg <= $totalPages; $pg++): ?>
+
+                <a
+                    class="btn tiny <?=$pg === $currentPage ? 'primary' : ''?>"
+                    href="index.php?page=students&q=<?=urlencode($search)?>&status=<?=urlencode($statusFilter)?>&p=<?=$pg?>"
+                >
+                    <?=$pg?>
+                </a>
+
+            <?php endfor; ?>
+
+            <?php if ($currentPage < $totalPages): ?>
+
+                <a class="btn tiny"
+                   href="index.php?page=students&q=<?=urlencode($search)?>&status=<?=urlencode($statusFilter)?>&p=<?=$currentPage + 1?>">
+                    Next
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+            <?php endif; ?>
+
+        </div>
+
     <?php endif; ?>
+
 </div>
+
+<?php
+}
 <?php
 }
 
