@@ -9,7 +9,7 @@ define('DB_HOST', 'sql208.infinityfree.com');
 define('DB_NAME', 'if0_40816501_winter_2');
 define('DB_USER', 'if0_40816501');
 define('DB_PASS', 'lirW3R3fNvdaIU');
-define('APP_NAME', 'AI FUTURE LEADERS ACADEMY');
+define('APP_NAME', 'AI FUTURE LEADERS ACADEMY 2');
 define('BASE_URL', ''); // Example: https://example.com/winter
 define('UPLOAD_DIR', __DIR__ . '/uploads/photos/');
 define('TIMEZONE', 'Asia/Karachi');
