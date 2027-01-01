@@ -245,9 +245,9 @@ body { min-width: 320px; }
 <section class="content-section team-section" id="team">
   <div class="section-header"><div><div class="section-label">03 / The people behind AIFLA</div><h2 class="section-title">Meet Our <span>Team</span></h2><p class="section-sub">Educators and technology professionals committed to helping learners grow.</p></div></div>
   <div class="team-grid">
-    <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Prof. Muhammad Ali</h3><span class="team-role">AI Educationist & Director</span><p>Former Principal, Government General M. Musa College, Quetta. Dedicated to promoting Quality education with future-ready skills</p></article>
+    <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Prof. Muhammad Ali</h3><span class="team-role">AI Educationist & Director AIFLA</span><p>Former Principal, Government General M. Musa College, Quetta. Dedicated to promoting Quality education with future-ready skills</p></article>
     <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Miss Iqra Mukhtar</h3><span class="team-role">AI Enthusiast & instructor</span><p>Enthusiastic educator, passionate about building innovative applications and inspiring the next generation of tech leaders</p></article>
-    <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Syed Danial Asghar Zaidi</h3><span class="team-role">AI Engineer & Expert Instructor</span><p>AI Engineer and lecturer at NUST Quetta with international academic experience at Beijing Institute of Technology, China.</p></article>
+    <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Syed Danial Asghar Zaidi</h3><span class="team-role">AI Engineer & Founder AIFLA</span><p>AI Engineer and lecturer at NUST Quetta with international academic experience at Beijing Institute of Technology, China.</p></article>
     <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Miss Batool Agha</h3><span class="team-role">AI & Digital Creation Instructor</span><p>Passionate Educator dedicated to bridging Technology and education to embrace the possibilites of Artificial Intelligence.</p></article>
     <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Muhammad Jawad</h3><span class="team-role">DevSecOps Engineer & Instructor</span><p>Information technology graduate with tech experience, With a strong interest in emerging technologies and education, he combines professional industry experience with a passion for teaching.</p></article>
     <article class="team-card reveal"><div class="team-avatar">✦</div><h3>Miss Sukaina Ali</h3><span class="team-role">AI & Digital Skills Instructor</span><p>An enthusiastic educator with a passion for technology and student development. Her focus is on creating an engaging learning environment where students can build confidence and apply technology in real-world scenarios.</p></article>
@@ -280,5 +280,6 @@ const navItems=[...navLinks.querySelectorAll('a')];
 const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navItems.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
 sections.forEach(section=>activeObserver.observe(section));
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
