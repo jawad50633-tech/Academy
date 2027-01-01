@@ -303,7 +303,7 @@ function page_header(string $title, string $active): void {
 </head>
 <body>
 <aside class="sidebar">
-    <div class="side-brand"><div class="brand-mark smallmark">A</div><div><b>AIFLA</b><small>WINTER PORTAL</small></div></div>
+    <div class="side-brand"><div class="brand-mark smallmark">A</div><div><b>AIFLA</b><small>WINTER PORTAL batch 2</small></div></div>
     <div class="nav-label">DASHBOARD</div>
     <a class="<?=$active==='dashboard'?'active':''?>" href="index.php"><i class="bi bi-grid"></i> Overview</a>
     <div class="nav-label">ADMISSIONS</div>
@@ -330,7 +330,7 @@ function page_header(string $title, string $active): void {
 function page_footer(): void {
 ?>
 </section>
-<footer class="footer">© <?=date('Y')?> AI FUTURE LEADERS ACADEMY · Winter Classes</footer>
+<footer class="footer">© <?=date('Y')?> AI FUTURE LEADERS ACADEMY · Winter Classes batch 2</footer>
 </main>
 </body>
 </html>
